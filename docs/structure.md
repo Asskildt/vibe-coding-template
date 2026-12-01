@@ -8,6 +8,8 @@ The goal: a person or an agent opens the repo, reads the folder names, and knows
 belongs and what it may depend on, without reading the code first.
 
 ## Dependency direction
+For projects with `core/` and `modules/` (tier B and up). A tier A project has one package and no
+modules, so only the cohesion rules below apply.
 
 ```
 modules/*   →   core/        allowed

@@ -47,6 +47,7 @@ These apply to every task.
 11. **Suggest, don't perform, the irreversible.** For actions that are hard to reverse or have broad impact (deleting data, production changes, migrations against real data), the default is to suggest and ask for confirmation — not to execute. Local, reversible changes (editing files, running tests) can be done freely.
 12. **Branch workflow:** {Describe what applies — does the agent work directly on the working branch, or create feature branches? Never push to `main`/production without an explicit request. Suggested default for parallel agent tasks: `docs/ai-workflow.md`, "Git for agents". Delete this line if the project is simple enough that it doesn't matter.}
 13. **Short file, details in their own files.** Rule 5's size guidance applies here too, and this file has one more reason: every line loads in every session, and long instruction files are followed less reliably. It holds the overview and the rules that apply everywhere. Deep detail (API reference, data model, migration pipeline, domain knowledge) lives under `docs/`, linked from here. Move out sections only some tasks need and leave a pointer that says when to read them.
+14. **An agent never approves or merges its own work.** A person or a separate review does that. Roles: `docs/ai-workflow.md`, "Roles".
 
 ---
 
@@ -99,7 +100,7 @@ frontend/app/
 module, not wherever is easiest. Easy to navigate for a person and an agent from names alone.
 Details and checks: `docs/structure.md`.
 
-- **Dependency direction.** `core/` never imports from `modules/`. A module imports another module only through its public export (one index file), never its internal files. No import cycles.
+- **Dependency direction** (when the project has `core/` and `modules/`). `core/` never imports from `modules/`. A module imports another module only through its public export (one index file), never its internal files. No import cycles.
 - **Folder width.** At 10 or more files at the same level, consider grouping into subfolders by responsibility, not by type (no `utils/` or `helpers/`).
 - **Cohesive files, few comments:** rules 5 and 6.
 - **Enforcement scales with structure tier** (A to C in `docs/structure.md`): review, then lint rules, then CI boundary checks. Recommendations, not requirements.
@@ -115,7 +116,8 @@ Rules 4, 6 and 10 set the baseline. Also:
 - **No speculative code.** No options, parameters, fallbacks or abstractions for needs that don't exist yet.
 - **No defense against impossible states.** If types or validation rule it out, don't check again.
 - **Catch only what you can handle.** No try/catch that just logs and rethrows.
-- **Reuse before writing.** Search for an existing helper before adding one.
+- **Reuse before writing, in this order:** what the project and platform already have, then configuration, then generation (`docs/foundations.md`, "API contract"), then an established library (cleared under rule 7), then your own code. Never write your own OAuth, JWT validation, encryption or password hashing.
+- **Use the project's existing CI/CD pipelines and infrastructure modules** instead of writing new ones.
 - **No unrequested artifacts:** summary `.md` files, demo scripts, extra READMEs.
 - **Cut pass on the diff.** Before reporting done, reread it and delete what the task doesn't need.
 
@@ -180,10 +182,10 @@ like this file and `docs/*`. "Writing — Precision Over Volume" applies everywh
 ## Security
 
 - **Auth:** explicit. A dev bypass requires a named flag that cannot be combined with production.
-- **Tenant/user isolation:** every `update`/`delete`/`findFirst` against a table with an owner ID has it in the `where` — even when the ID comes from an earlier scoped read. That makes the rule greppable. Prefer RLS at the database level where the platform supports it. With Firebase or Supabase, see `docs/security.md`.
+- **Tenant/user isolation** (projects with a database): every `update`/`delete`/`findFirst` against a table with an owner ID has it in the `where` — even when the ID comes from an earlier scoped read. That makes the rule greppable. Prefer RLS at the database level where the platform supports it. With Firebase or Supabase, see `docs/security.md`.
 - **Secrets:** environment variables only, never in code. Don't echo secret values in responses.
 - **Local agent credentials:** token or credential files for agents (e.g. a dev token under `.agent/`) are gitignored before first use.
-- **CORS:** allow-list, never wildcard in production.
+- **CORS** (projects with a backend): allow-list, never wildcard in production.
 - **Input:** sanitize and validate everything from outside. Parameterized queries, never string interpolation in SQL.
 
 ---
@@ -242,8 +244,8 @@ of contents. `docs/design/` and `docs/standards/` already have their own.}
 
 **While building (living truth):**
 
-- `docs/architecture.md` (layers, modules), `docs/domain.md` (terms, business rules), `docs/data-model.md`, `docs/api-reference.md` — short templates, filled in and kept current as the project grows
-- `docs/ai-workflow.md` — model routing by capability class, token economy, conductor vs orchestrator, delegating to subagents
+- `docs/architecture.md` (layers, modules), `docs/domain.md` (terms, business rules), `docs/data-model.md`, `docs/api-reference.md` — short templates, filled in and kept current as the project grows. `docs/deployment.md` — how the app is actually published (the living counterpart of `planning/05-deploy-strategy.md`)
+- `docs/ai-workflow.md` — roles of agent and human, model routing by capability class, token economy, conductor vs orchestrator, delegating to subagents
 - `docs/decisions/` — ADRs ("why X over Y"), starting with the context-engineering source
 - `docs/traps.md` / `docs/known-limitations.md` — moved out of this file when those sections grow
 - Described under "Read on Demand": `docs/code-style.md`, `docs/testing.md`, `docs/backend.md`, `docs/structure.md`, `docs/adopting.md`, `docs/security.md`, `docs/design/` (with `tokens.md`, `components.md`, `layouts.md`, `accessibility.md`, `seo.md`, `ai-tells.md`), `docs/standards/` (with `watchlist.md`)

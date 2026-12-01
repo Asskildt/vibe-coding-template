@@ -23,9 +23,12 @@ any code exists, scaled so a weekend script can skip it entirely.
 | **`docs/structure.md`** | Dependency direction, folder width and checks by project size. Read before creating files or crossing module boundaries. |
 | **`docs/design/`** | Design system in three tiers: tokens, components, layout shells with skeletons, accessibility, SEO. Read before building UI. |
 | **`docs/standards/`** | How new standards are adopted, weighted by cost to switch away, plus the watchlist and a quarterly review. |
-| **`docs/ai-workflow.md`** | How to work with the agent: model routing by capability class, token economy, when to drive step-by-step vs hand off a whole task, and how to delegate to subagents. |
+| **`docs/deployment.md`** | A short template for how the app is actually published: environments, pipeline, secrets, rollback, who can publish. |
+| **`docs/ai-workflow.md`** | How to work with the agent: roles of agent and human, model routing by capability class, token economy, when to drive step-by-step vs hand off a whole task, and how to delegate to subagents. |
 | **`.agent/`** | Reusable context: `skills/` (procedural knowledge, loaded on demand) and `examples/` (real code from the project). |
 | **`.github/PULL_REQUEST_TEMPLATE.md`** | A PR checklist that keeps docs in sync. The one mechanism that stops context from rotting. |
+
+There is no `CONTRIBUTING.md`. A team with outside contributors can add one. The PR template and `AGENTS.md` already cover agents.
 
 This table is a simplified entry point. For the complete, authoritative file map, see the
 References section at the bottom of [`AGENTS.md`](AGENTS.md). That's the one kept in sync as files

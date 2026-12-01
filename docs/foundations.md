@@ -1,6 +1,7 @@
 # Foundations
 > Read before adding configuration, logging, an API endpoint, or frontend data fetching. Rules for
-> every project, independent of framework. Larger projects extend them: see
+> every project, independent of framework. The API contract applies when the project has an API
+> (with Firebase or Supabase, see [`security.md`](security.md)). Larger projects extend them: see
 > [`planning/03-extension-points.md`](planning/03-extension-points.md). Secrets and input
 > validation: "Security" in `AGENTS.md`. Request flow and error shape: [`backend.md`](backend.md).
 

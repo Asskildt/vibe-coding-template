@@ -7,6 +7,21 @@
 > - **Owner:** {name / role}
 > - **Last updated:** {YYYY-MM-DD}
 
+## Roles
+Who does what. The rules behind it are rule 1 (commits), rule 3 (ask, don't guess), rule 11
+(irreversible actions) and rule 14 (no self-approval) in `AGENTS.md`.
+| Activity | Agent | Human |
+|---|---|---|
+| Generate code | Yes | Reviews |
+| Write tests | Yes | Reviews |
+| Update documentation | Yes | Reviews |
+| Propose architecture changes | Yes | Decides |
+| Open pull requests | Yes, within agreed scope | Reviews |
+| Approve its own code | No | Yes |
+| Change production infrastructure | Only within explicitly approved scope | Authorizes |
+| Publish to production | Through the approved process | Accountable |
+A small solo project may collapse the human roles into one person who reviews, decides and is
+accountable. The agent still doesn't approve its own work.
 ## Model routing — by capability class, not by name
 
 Route work to a class of model, not a named one. **Model names date themselves; capability classes

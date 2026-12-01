@@ -19,7 +19,7 @@
 - **Constants:** UPPER_SNAKE_CASE
 
 ## Thin Routes / Thin Components
-Routes parse input, call the service, return the result — no db calls directly in route files.
+Projects with a backend: routes parse input, call the service, return the result — no db calls directly in route files.
 Components rendered in lists receive data as props, they don't fetch it themselves (see `docs/backend.md`).
 
 ## Refactoring and cleanup

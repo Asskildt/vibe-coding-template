@@ -9,6 +9,9 @@
 > This extends rule 12 in `AGENTS.md` (branch workflow): that rule covers how you branch
 > internally; this file covers *where the code actually lands* when it deploys.
 >
+> Once the project deploys, the living description (what actually runs) goes in
+> [`../deployment.md`](../deployment.md).
+>
 > - **Owner:** {name / role}
 > - **Last updated:** {YYYY-MM-DD}
 

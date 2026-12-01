@@ -15,7 +15,7 @@ test when you fix a bug a test would have caught. Test behavior, not implementat
 ## Definition of Done
 A task is done when all of this holds — not before:
 
-- [ ] Code compiles / builds without errors (`{npm run build}`)
+- [ ] Code compiles / builds without errors (`{npm run build}`), if the project has a build step
 - [ ] Existing tests are green (`{npm run test:run}`)
 - [ ] No new linting errors (`{npm run lint}`)
 - [ ] Documentation touched by the change is updated in the same session
