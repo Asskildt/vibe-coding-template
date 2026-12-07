@@ -9,7 +9,7 @@
 
 ## Roles
 Who does what. The rules behind it are rule 1 (commits), rule 3 (ask, don't guess), rule 11
-(irreversible actions) and rule 14 (no self-approval) in `AGENTS.md`. Rule 1 (no commit without a request) is met when the user's task explicitly asks for a commit or a PR. Within that task, the agent commits and opens the PR. Otherwise it asks.
+(irreversible actions) and rule 14 (no self-approval) in `AGENTS.md`.
 | Activity | Agent | Human |
 |---|---|---|
 | Generate code | Yes | Reviews |
@@ -25,20 +25,13 @@ accountable. The agent still doesn't approve its own work.
 ## Model routing — by capability class, not by name
 
 Route work to a class of model, not a named one. **Model names date themselves; capability classes
-don't.** Map the classes to whatever models your tools actually offer in the one table below, and
-update *only that table* when a provider ships something new. The routing rules underneath never
-change.
+don't.** The repo describes the classes and the routing rules below. Concrete model names belong in
+the user's global instructions (for example Kiro steering, `~/.claude/CLAUDE.md`, or Cursor user
+rules), which change when a provider ships something new. A table in the repo that maps classes to
+names is optional. The repo owns the benchmark tasks (see "When a new model arrives" below).
 
-The choice of model itself belongs in the user's global instructions (for example Kiro steering,
-`~/.claude/CLAUDE.md`, or Cursor user rules). The repo owns the benchmark tasks (see "When a new model
-arrives" below).
-
-### The mapping (the one place that changes)
-
-| Class | Your current model | Notes |
-|-------|--------------------|-------|
-| **High-reasoning** | {e.g. the strongest model your tool offers} | Slow, expensive, best judgment. |
-| **Fast / cheap** | {e.g. a smaller, faster model} | Quick, cheap, good at well-specified work. |
+- **High-reasoning:** slow, expensive, best judgment.
+- **Fast / cheap:** quick, cheap, good at well-specified work.
 
 **When a new model arrives:**
 
@@ -170,7 +163,7 @@ A suggested default for rule 12 in `AGENTS.md`. Replace it if the project works 
 
 ## Verification threshold
 
-Ties directly to the Definition of Done in `docs/testing.md`. One addition specific to model routing:
+The Definition of Done in `docs/testing.md` applies. One addition specific to model routing:
 
 **The cheaper the model used to generate something, the stricter the verification before it ships.**
 Fast-class output following a pattern still has to compile, pass existing tests, and clear lint —

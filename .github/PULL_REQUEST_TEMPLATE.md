@@ -8,12 +8,8 @@
 
 ## Definition of Done
 
-(from `docs/testing.md` — all must hold before merge)
+All items in `docs/testing.md` ("Definition of Done") hold before merge. PR-only items:
 
-- [ ] Builds without errors
-- [ ] Existing tests are green
-- [ ] No new lint errors
-- [ ] No dead code or replaced files left behind
 - [ ] Rebased on the latest `main`
 - [ ] Refactoring only: net lines without tests and translations: {+/- N}. An increase is explained in the notes.
 

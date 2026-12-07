@@ -5,15 +5,7 @@
 > to a repo with backend and frontend. Start small; add sections when the project needs them.
 >
 > English is used for section titles and directives; Norwegian only where the domain is Norwegian
-> (user-facing copy, writing examples). Domain-language content lives in `docs/`.
->
-> **This file loads into every interaction** and costs tokens each time. Delete a section rather
-> than keep it "just in case"; move long details into their own files (rule 13).
->
-> **Treat this file as code.** Keep these fields current so it doesn't rot:
->
-> - **Owner:** {name / role}
-> - **Last updated:** {YYYY-MM-DD}
+> (user-facing copy). Domain-language content lives in `docs/`.
 >
 > Delete this blockquote once the template is in use.
 
@@ -34,7 +26,7 @@
 
 These apply to every task.
 
-1. **Never commit without an explicit request.** `git status` and `git diff` are fine. `git add` and `git commit` require the user to ask. When a task is done, ask: "Want me to create a commit for this?" and suggest a message.
+1. **Never commit without an explicit request.** `git status` and `git diff` are fine. `git add` and `git commit` require the user to ask. When a task is done, ask: "Want me to create a commit for this?" and suggest a message. A task that explicitly asks for a commit or a PR covers it: commit and open the PR within that task.
 2. **Stop instead of hammering.** After two or three failed attempts at the *same* error, stop patching and diagnose the root cause. Still unsure: describe the problem and what you tried, and hand back to the user. **If you repeat the same mistake (a forgotten pattern, a broken convention), propose a docs update (`docs/` or this file), not just a fix. It is usually missing context.**
 3. **Ask, don't guess.** If a decision isn't covered by existing docs or patterns, ask rather than improvise. Never guess at domain logic, numbers, or legal requirements.
 4. **Simplicity first.** Build clean, separated modules at the lowest complexity that works. Don't introduce a generic abstraction before three concrete cases have shown what it must handle. See "Code — Proportional Diffs".
@@ -46,7 +38,7 @@ These apply to every task.
 10. **Replace means delete.** When you replace something, delete the old version in the same change — including its tests and unused helper files. Don't leave dead code around "just in case". Git remembers what was there.
 11. **Suggest, don't perform, the irreversible.** For actions that are hard to reverse or have broad impact (deleting data, production changes, migrations against real data), the default is to suggest and ask for confirmation — not to execute. Local, reversible changes (editing files, running tests) can be done freely.
 12. **Branch workflow:** {Describe what applies — does the agent work directly on the working branch, or create feature branches? Never push to `main`/production without an explicit request. Suggested default for parallel agent tasks: `docs/ai-workflow.md`, "Git for agents". Delete this line if the project is simple enough that it doesn't matter.}
-13. **Short file, details in their own files.** Every line loads in every session, and long instruction files are followed less reliably. It holds the overview and the rules that apply everywhere. Deep detail (API reference, data model, migration pipeline, domain knowledge) lives under `docs/`, linked from here. Move out sections only some tasks need and leave a pointer that says when to read them.
+13. **Short file, details in their own files.** Every line loads in every session, and long instruction files are followed less reliably. This file holds the overview and the rules that apply everywhere. Deep detail lives under `docs/`. Move out sections only some tasks need and leave a pointer that says when to read them. Delete a section rather than keep it "just in case".
 14. **An agent never approves or merges its own work.** A person or a separate review does that. Roles: `docs/ai-workflow.md`, "Roles".
 
 ---
@@ -68,33 +60,7 @@ These apply to every task.
 
 ## Directory Structure
 
-> An *example* layout; replace it with your real one. The template's own files are listed under
-> "Read on Demand".
-
-{Show the actual structure with one line of explanation per folder. Keep it readable on one screen.}
-
-```
-backend/src/
-├── index.ts                # Entry point and global router
-├── core/                   # Infrastructure: db, middleware, config, shared types
-│   ├── db/                 # connection, schema, migrations, seed
-│   ├── middleware/         # auth, tenant, error handling, audit
-│   └── errors.ts / types.ts
-└── modules/                # Domain logic, one folder per domain
-    └── {domain}/
-        ├── index.ts        # Public export, the only file other modules import
-        ├── *.routes.ts     # Routes + API definitions (thin)
-        ├── *.schemas.ts    # Validation (in/out)
-        └── *.service.ts    # Domain logic (all db interaction)
-
-frontend/app/
-├── layouts/                # Layouts
-├── pages/                  # File-based routing
-├── components/ui/          # Primitives (Button, Input)
-├── components/patterns/    # Compositions of ui/ (FormField, DataTable)
-├── composables/ (hooks/)   # Shared logic
-└── lib/                    # Utilities
-```
+{Show the actual structure with one line of explanation per folder. Keep it readable on one screen. An example layout: `docs/structure.md`.}
 
 **Principle:** Each folder and file has one area of responsibility. New code goes in the right
 module, not wherever is easiest. Easy to navigate for a person and an agent from names alone.
@@ -116,30 +82,29 @@ Details and checks: `docs/structure.md`.
 - **Reuse before writing, in this order:** what the project and platform already have, then configuration, then generation (`docs/foundations.md`, "API contract"), then an established library (cleared under rule 7), then your own code. Never write your own OAuth, JWT validation, encryption or password hashing.
 - **Use the project's existing CI/CD pipelines and infrastructure modules** instead of writing new ones.
 - **No unrequested artifacts:** summary `.md` files, demo scripts, extra READMEs.
-- **Cut pass on the diff.** Before reporting done, reread it and delete what the task doesn't need.
 
 ---
 
 ## Read on Demand
 
-The index of files outside this one (rule 13). Read the file when the task matches:
+Rule 13's index. Read the file when the task matches:
 
-- Before planning a new project: `docs/planning/README.md` (when the planning chain applies, and the skip-it exit). Then in order: `00-brief.md`, `01-stack-decision.md`, `02-architecture.md` (a frozen sketch, distinct from the living `docs/architecture.md`), `03-extension-points.md`, `04-milestones.md`, `05-deploy-strategy.md`.
-- Before writing or reviewing code: `docs/code-style.md` (TypeScript, naming, thin routes and components, UI token rules).
-- Before writing tests, running checks, or reporting a task as done: `docs/testing.md` (test rules, Definition of Done, what not to spend time on).
-- Before writing code that hits a database or renders lists, or defines API responses and errors: `docs/backend.md` (request flow, performance rules, state and immutability, agent-navigable errors).
-- Before adding configuration, logging, an API endpoint or frontend data fetching: `docs/foundations.md` (config in one place, logging, API contract, server vs UI state).
-- Before creating files, folders or cross-module imports: `docs/structure.md` (dependency direction, folder width, checks by project size). Adopting the template in an existing project: `docs/adopting.md`. Firebase or Supabase: `docs/security.md`.
-- Before building or changing UI: `docs/design/README.md` (tiers and your system), then the file for the task: `tokens.md` (tokens, themes), `components.md`, `layouts.md` (page shells and skeletons), `accessibility.md`. Public pages also `seo.md`.
-- Before writing text that users or visitors read (UI copy, error messages, generated content, a public README): `docs/design/ai-tells.md`.
-- Before adopting a new standard, format or tool: `docs/standards/README.md` (weigh by cost to switch away) and `docs/standards/watchlist.md`. Optional.
-- Before changing the database schema: `.agents/skills/migrate-database/SKILL.md` (steps and migration-pipeline traps). Only if the project has a database. The skill ships as an example: fill it in, or delete it together with this line.
-- Before building a feature that calls a language model: `docs/ai-features.md` (smallest mechanism, structured output, traceability, prompt injection). Only if the project has such features.
-- Before putting a number, date, quote or named institution in a doc or on the site: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
-- Before delegating work, choosing a model or splitting work across agents: `docs/ai-workflow.md` (roles of agent and human, model routing by capability class, token economy, delegating to subagents).
-- Project knowledge, kept current as the project grows: `docs/architecture.md` (layers, modules), `docs/domain.md` (terms, business rules), `docs/data-model.md`, `docs/api-reference.md`, and `docs/deployment.md` (how the app is actually published, the living counterpart of `planning/05-deploy-strategy.md`).
-- Why a choice was made: `docs/decisions/` (ADRs, "why X over Y"). Ideas not taken in now: `docs/ideas.md`.
-- Reusable context (tool support varies, see `.agents/README.md`): `.agents/skills/` (procedures loaded when a task matches; `.agents/skills/README.md` explains what a skill is) and `.agents/examples/` (real patterns copied from the codebase, not invented ideal code).
+- Planning a new project: `docs/planning/README.md`, then `00-brief.md` to `05-deploy-strategy.md` in order.
+- Writing or reviewing code: `docs/code-style.md`.
+- Writing tests, running checks, or reporting a task as done: `docs/testing.md`.
+- Code that hits a database, renders lists, or defines API responses and errors: `docs/backend.md`.
+- Configuration, logging, an API endpoint or frontend data fetching: `docs/foundations.md`.
+- Creating files, folders or cross-module imports: `docs/structure.md`. Adopting the template in an existing project: `docs/adopting.md`. Firebase or Supabase: `docs/security.md`.
+- Building or changing UI: `docs/design/README.md`, then the file for the task (`tokens.md`, `components.md`, `layouts.md`, `accessibility.md`, and `seo.md` for public pages).
+- Text that users or visitors read (UI copy, error messages, generated content, a public README): `docs/design/ai-tells.md`.
+- Adopting a new standard, format or tool: `docs/standards/README.md` and `docs/standards/watchlist.md`. Optional.
+- Changing the database schema: `.agents/skills/migrate-database/SKILL.md`. Only with a database. The skill ships as an example: fill it in, or delete it together with this line.
+- A feature that calls a language model: `docs/ai-features.md`. Only if the project has one.
+- A number, date, quote or named institution in a doc or on the site: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
+- Delegating work, choosing a model or splitting work across agents: `docs/ai-workflow.md`.
+- Project knowledge, kept current: `docs/architecture.md`, `docs/domain.md`, `docs/data-model.md`, `docs/api-reference.md`, `docs/deployment.md`.
+- Why a choice was made: `docs/decisions/`. Ideas not taken in now: `docs/ideas.md`.
+- Skills and examples (tool support varies): `.agents/README.md`, `.agents/skills/`, `.agents/examples/`.
 
 ---
 
@@ -149,16 +114,13 @@ Applies to all text you write: replies, docs, commit messages, PR text, comments
 goal is text people read to the end.
 
 - **Answer first.** Result or conclusion in the first sentence; background after, only if needed.
-- **One point per paragraph, said once.** Two sentences making the same point: delete one.
-- **Every sentence adds something the reader lacks.** Cut sentences that announce («Her er ...»), restate, or summarize what was just said.
-- **Concrete over general.** A number, name, path or example: not «raskere», but «800 ms → 120 ms».
+- **Say each point once.** Cut sentences that announce ("Here is ..."), restate, or summarize what was just said.
+- **Concrete over general.** A number, name, path or example: not "faster", but "800 ms → 120 ms".
 - **Assessments: problems first, plainly.** No praise padding around the findings.
-- **Stop when done.** No closing summary, no «si fra hvis ...», no offers of further variants.
-- **Don't narrate process or list your changes** unless asked.
-- **Length follows content, not effort.** A short question gets a short answer.
-- **Structure follows the reader's need.** No fixed template. Answer first; scannable headings only in longer docs.
+- **Stop when done.** No closing summary, no "let me know if ...", no offers of further variants. Don't narrate process or list your changes unless asked.
+- **Length and structure follow content.** A short question gets a short answer. No fixed template; scannable headings only in longer docs.
 - **Editing someone else's text: change only what was asked.** A language wash fixes errors and keeps the author's words, rhythm and quirks. It is not a rewrite.
-- **Cut pass before finishing.** Reread and delete what the reader doesn't need.
+- **Cut pass before finishing.** Reread the diff and the text, and delete what the task or the reader doesn't need.
 
 ---
 
@@ -205,9 +167,8 @@ List the real ones so the boundary is greppable, not guessed.
 
 ## Known Limitations
 
-> Technical debt that exists in the code, with the reason it stands. **Update this section when
-> you discover something, or when something is fixed.** Prefer striking through resolved items
-> over deleting them, so the history stays visible.
+> Technical debt that exists in the code, with the reason it stands. Add an item when you
+> discover one. Delete it when it is fixed (rule 10).
 
-- {Example: «Ingen ekte auth ennå — dev-bypass gjelder til JWT er koblet på.»}
+- {Example: "No real auth yet. The dev bypass applies until JWT is wired in."}
 

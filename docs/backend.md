@@ -1,6 +1,6 @@
 # Backend Rules — Performance, Data & Agent-Navigable APIs
 
-> Moved out of `AGENTS.md` (rule 13). Read it before writing code that hits a database, renders
+> Read it before writing code that hits a database, renders
 > lists, or defines API responses and errors. The list-fetching and state rules apply to the
 > frontend too. Adapt to the stack; delete what doesn't apply.
 

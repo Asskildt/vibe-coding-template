@@ -31,7 +31,7 @@ Each prompt below pulls in one part of the template and leaves the rest.
 #### Writing rules
 
 ```text
-I want the writing rules from github.com/Asskildt/vibe-coding-template. Read the section "Writing — Precision Over Volume" in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/AGENTS.md and the section "Avoid AI signals in user-facing text" in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/ai-tells.md. Then put the rules where your instructions live. In a coding agent, add them to my project's AGENTS.md or CLAUDE.md. In a chat assistant, condense them into custom instructions that fit the character limit: keep the rules, drop the explanations. The examples in the AI-signal list are Norwegian, so adapt them to my language. Show me the result before you save or add anything.
+I want the writing rules from github.com/Asskildt/vibe-coding-template. Read the section "Writing — Precision Over Volume" in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/AGENTS.md and the section "Avoid AI signals in user-facing text" in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/ai-tells.md. Then put the rules where your instructions live. In a coding agent, add them to my project's AGENTS.md or CLAUDE.md. In a chat assistant, condense them into custom instructions that fit the character limit: keep the rules, drop the explanations. The examples in the AI-signal list are English, so adapt them to my language. Show me the result before you save or add anything.
 ```
 
 #### Code discipline

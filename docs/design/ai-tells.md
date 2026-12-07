@@ -32,13 +32,13 @@ interfaces — recognizable precisely because they're the default reach, not a c
 ## Avoid AI signals in user-facing text
 
 Text that humans read (UI error messages, descriptions, generated content) loses credibility with
-language-model tics. Check for these (examples in Norwegian, since that's the user-facing language):
+language-model tics. Check for these (examples in English; the same patterns appear in any language):
 
-- **Em dash (—)** in prose: use a period, comma, or «og»/«men».
-- **«Ikke bare X, men også Y»** and similar rhetorical pairs.
-- **Rhetorical setups:** «Resultatet? ...», «Hva betyr dette? Jo, ...».
-- **Clichés:** «det er verdt å nevne», «i en verden hvor», «kort sagt», «spiller en viktig rolle».
-- **Overblown qualifiers:** «essensielt», «avgjørende», «robust», «helhetlig».
+- **Em dash (—)** in prose: use a period, comma, or "and"/"but".
+- **"Not just X, but Y"** and similar rhetorical pairs.
+- **Rhetorical setups:** "The result? ...", "What does this mean? Well, ...".
+- **Clichés:** "it's worth noting", "in a world where", "in short", "plays a crucial role".
+- **Overblown qualifiers:** "essential", "crucial", "robust", "holistic".
 - **Marketing buzzwords** and the aphoristic "Not a feature. A platform." cadence.
 - **Reflexive lists of three** when the content has two or four items.
 - **Uniform rhythm:** every sentence the same length and shape. Vary it.

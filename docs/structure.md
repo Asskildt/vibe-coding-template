@@ -7,6 +7,30 @@
 The goal: a person or an agent opens the repo, reads the folder names, and knows where code
 belongs and what it may depend on, without reading the code first.
 
+## Example layout
+An example; replace it with the project's real one.
+```
+backend/src/
+├── index.ts                # Entry point and global router
+├── core/                   # Infrastructure: db, middleware, config, shared types
+│   ├── db/                 # connection, schema, migrations, seed
+│   ├── middleware/         # auth, tenant, error handling, audit
+│   └── errors.ts / types.ts
+└── modules/                # Domain logic, one folder per domain
+    └── {domain}/
+        ├── index.ts        # Public export, the only file other modules import
+        ├── *.routes.ts     # Routes + API definitions (thin)
+        ├── *.schemas.ts    # Validation (in/out)
+        └── *.service.ts    # Domain logic (all db interaction)
+
+frontend/app/
+├── layouts/                # Layouts
+├── pages/                  # File-based routing
+├── components/ui/          # Primitives (Button, Input)
+├── components/patterns/    # Compositions of ui/ (FormField, DataTable)
+├── composables/ (hooks/)   # Shared logic
+└── lib/                    # Utilities
+```
 ## Dependency direction
 For projects with `core/` and `modules/` (tier B and up). A tier A project has one package and no
 modules, so only the cohesion rules below apply.
