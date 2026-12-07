@@ -15,8 +15,7 @@ path most tools scan.
 - **Tools without skills support** can still read the files as plain docs. `AGENTS.md` points to
   each skill under "Read on Demand" for that reason.
 
-The point is progressive disclosure: load procedure only when the task needs it. Record your tool's
-mapping in a short ADR if it's non-obvious.
+Record your tool's mapping in a short ADR if it's non-obvious.
 
 ## Layout
 
@@ -28,4 +27,5 @@ mapping in a short ADR if it's non-obvious.
 └── examples/               # Real code copied from this project, not invented ideals
 ```
 
-See the README in each subfolder for what goes there and when.
+See the README in each subfolder for what goes there and when. How skills load and when to write
+one: `skills/README.md`.

@@ -28,7 +28,7 @@ Route work to a class of model, not a named one. **Model names date themselves; 
 don't.** The repo describes the classes and the routing rules below. Concrete model names belong in
 the user's global instructions (for example Kiro steering, `~/.claude/CLAUDE.md`, or Cursor user
 rules), which change when a provider ships something new. A table in the repo that maps classes to
-names is optional. The repo owns the benchmark tasks (see "When a new model arrives" below).
+names is optional.
 
 - **High-reasoning:** slow, expensive, best judgment.
 - **Fast / cheap:** quick, cheap, good at well-specified work.
@@ -37,18 +37,7 @@ names is optional. The repo owns the benchmark tasks (see "When a new model arri
 
 - **New generation, same provider:** upgrade and watch the first runs.
 - **New provider or model family:** quality is harder to predict. Before using it where mistakes are
-  expensive, run a benchmark on a few tasks that already have an approved result (two is a
-  starting point, not a rule).
-
-A benchmark is optional and works by hand: take the original brief and the commit before the work,
-run the new model from there in a separate worktree or branch, and compare its diff and report with
-the approved ones. Judge with the same model every time so results are comparable. Look at findings
-that match the approved result, findings that are missing, wrong claims, broken project rules, and
-cost and time. It needs committed work: without commits there is nothing to compare against.
-
-In a tool with workflows (Kiro), this can be a benchmark-only workflow where the step under test
-inherits the model chosen at start. Say in its description that it is for benchmarking only, so an
-orchestrator doesn't pick it for ordinary work.
+  expensive, run it on a few tasks that already have an approved result and compare.
 
 ### Routing rules (stable)
 
@@ -99,6 +88,8 @@ Two ways to work, and the choice depends on how well-defined the task is.
 - Migrations, test generation, mechanical refactors across many files.
 - Work where the acceptance criteria are checkable without your judgment mid-flight.
 
+Without background agents, write the brief and acceptance criteria, then run the task in a separate session.
+
 The decision rule: **if you can write down the acceptance criteria completely before it starts,
 orchestrate. If the criteria only become clear as you go, conduct.**
 
@@ -130,12 +121,10 @@ Without subagents or workflows: run each step in its own session with a written 
   review step. A dedicated read-only reviewer agent is optional. For source requirements, point at
   `.agents/skills/verify-sources/SKILL.md`. Without subagents, run the review as a separate pass or
   session that reads the checklist, never in the session that wrote the code.
-- **Put repeated brief text in a local recipe.** If the same lines appear in every brief, move
-  them into a reusable instruction: a skill, slash
-  command, prompt file or saved workflow template, depending on the tool. Keep general ones global, in the user's home
-  folder, with no project knowledge. Keep project ones local in the repo (`.agents/`, see
-  `.agents/README.md`), carrying the project's rules and verification commands. Without such a
-  feature, keep the text in a file in the repo and point to it from each brief.
+- **Put repeated brief text in a local recipe.** Move lines that repeat in every brief into a skill,
+  slash command, prompt file or saved workflow template. Keep general ones in the user's home
+  folder, project ones in the repo (`.agents/`) with the project's rules and verification commands.
+  Without such a feature, keep the text in a repo file and point to it from each brief.
 - **Set the model per step.** A step without an explicit model often inherits the session's, which
   is usually the most expensive. Route each step by the classes above.
 - **A subagent's finding is a claim, not a fact.** Check it against the source before it feeds the
@@ -169,9 +158,8 @@ The Definition of Done in `docs/testing.md` applies. One addition specific to mo
 Fast-class output following a pattern still has to compile, pass existing tests, and clear lint —
 and it earns *less* benefit of the doubt on logic than high-reasoning output does. A green check
 comes from a test or a runnable command, never from "it looks right".
-**Check mechanical consistency with a script, not a reviewer.** Whatever can be checked against a
-canonical list is checked by a deterministic script, in pre-commit or CI. Example: a check of "ID + name"
-against the master list.
+**Check mechanical consistency with a script, not a reviewer.** Anything that can be checked against
+a canonical list (for example ID + name against a master list) is checked by a script in pre-commit or CI.
 
 ---
 

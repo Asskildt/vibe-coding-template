@@ -1,13 +1,9 @@
----
-name: migrate-database
-description: Example skill, fill it in or delete it. Steps and traps for changing the database schema. Use when the schema changes, and generate, review and run migrations instead of hand-writing SQL.
----
-
-# Skill: migrate the database
-
-> **Example skill — fill in for your project, or delete it and its line under "Read on Demand" in `AGENTS.md`.** Shows the shape: exact steps, the order,
-> and the traps that cost hours if unknown. Delete the `{...}` placeholders once filled.
-
+# Skill example: migrate the database
+> **Skeleton, not a skill yet.** To use it, fill in the `{...}` placeholders, move it to
+> `.agents/skills/migrate-database/SKILL.md`, and add this frontmatter at the top: `name:
+> migrate-database` (equal to the folder name) and a `description` with the trigger, such as "Steps
+> and traps for changing the database schema. Use when the schema changes." Or delete it and its
+> line under "Read on Demand" in `AGENTS.md`.
 ## When to use
 
 When the schema changes. Do not hand-write SQL migrations — generate, review, then run.

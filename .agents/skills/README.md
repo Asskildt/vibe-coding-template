@@ -51,30 +51,10 @@ single task instead of the whole project. See
 for where this pattern comes from.
 
 ## Format
-
-One folder per skill, each with a `SKILL.md`:
-
-```
-skills/
-└── migrate-database/
-    └── SKILL.md
-```
-
-Keep each `SKILL.md` focused on *how to do this one task in this project* — the exact commands, the
-order, the traps. Link out to `docs/` for background rather than restating it.
-
-**[`migrate-database/SKILL.md`](migrate-database/SKILL.md) is the reference example for structure.**
-Read it to see the shape a skill takes: frontmatter (`name` equal to the folder name, `description` with the trigger), steps, traps, verify.
-
-**It is also a placeholder for content, not a fixed inventory.** Replace or delete it once you have
-a real, recurring task worth capturing. It's an example of the *pattern*, not a starter kit.
+One folder per skill with a `SKILL.md` (frontmatter: `name` equal to the folder name, `description`
+with the trigger). Keep it focused on *how to do this one task in this project*: the exact commands,
+the order, the traps. Link out to `docs/` for background rather than restating it.
+[`../examples/migrate-database.md`](../examples/migrate-database.md) shows the shape. It is a
+skeleton, not a skill: fill it in or delete it.
 [`verify-sources/SKILL.md`](verify-sources/SKILL.md) is the template's one general-purpose skill;
 delete it if the project publishes no factual claims.
-
-## A note on tool support
-
-This is one convention for organizing procedural knowledge, not a standard every AI tool
-understands natively. Some tools have their own skills mechanism; others have none at all. Check
-what your tool actually supports — and if it needs a different format, treat `.agents/skills/` as the
-source you translate *from*, not something every tool reads directly. See
-[`../README.md`](../README.md).

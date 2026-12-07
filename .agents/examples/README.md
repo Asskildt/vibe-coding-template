@@ -17,6 +17,8 @@ A handful of canonical files that answer "how do we do X in *this* project?":
 The first real backend module and the first real page or component are the natural candidates:
 build them carefully (`docs/planning/04-milestones.md`), then add them here.
 
+`migrate-database.md` is the one exception: a skeleton of a skill, kept here so tools don't load it
+as one.
 ## Rules
 
 - **Specs in `docs/` are not examples.** The shell skeletons in `docs/design/layouts.md` describe

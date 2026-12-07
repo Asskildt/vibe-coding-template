@@ -98,7 +98,7 @@ Rule 13's index. Read the file when the task matches:
 - Building or changing UI: `docs/design/README.md`, then the file for the task (`tokens.md`, `components.md`, `layouts.md`, `accessibility.md`, and `seo.md` for public pages).
 - Text that users or visitors read (UI copy, error messages, generated content, a public README): `docs/design/ai-tells.md`.
 - Adopting a new standard, format or tool: `docs/standards/README.md` and `docs/standards/watchlist.md`. Optional.
-- Changing the database schema: `.agents/skills/migrate-database/SKILL.md`. Only with a database. The skill ships as an example: fill it in, or delete it together with this line.
+- Changing the database schema: `.agents/examples/migrate-database.md`. Only with a database. It is a skeleton for a skill: fill it in, or delete it together with this line.
 - A feature that calls a language model: `docs/ai-features.md`. Only if the project has one.
 - A number, date, quote or named institution in a doc or on the site: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
 - Delegating work, choosing a model or splitting work across agents: `docs/ai-workflow.md`.

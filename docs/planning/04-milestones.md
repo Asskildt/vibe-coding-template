@@ -39,10 +39,7 @@ here stops them from creeping in early.}
 A phase is done on the same terms as any task (the Definition of Done in `docs/testing.md`). A phase is not "done" because the code exists — it's done when a test or runnable command
 proves it.
 
-> **Milestones vs a living roadmap.** This file is planning *before* — a frozen build order. Once
-> the project is in flight, ongoing steering (what's next, what's parked, loose ideas) is a
-> different, living document. Add a `docs/roadmap.md` for that when you're actually running the
-> project and this frozen list no longer reflects reality — not now.
+> This file is a frozen build order. Once the project is running, keep what's next in a living document instead.
 
 ---
 

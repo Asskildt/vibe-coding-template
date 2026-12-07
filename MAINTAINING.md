@@ -35,9 +35,14 @@ The template's own parked ideas, in the format of `docs/ideas.md`.
 
 - **Idea and source:** A separate folder (for example `docs/optional/`) for content that is not needed in every project. Raised while reviewing external input.
 - **Date:** 2026-12-07
-- **Why not now:** There is one candidate, the benchmark section in `docs/ai-workflow.md`, and rule 4 requires three concrete cases.
+- **Why not now:** There is one candidate, "Benchmarking a new model" below, and rule 4 requires three concrete cases.
 - **Becomes relevant when:** There are three candidates.
 
+### Benchmarking a new model
+- **Idea and source:** A procedure for trying a new model family on finished work. Take the original brief and the commit before the work, run the new model from there in a separate worktree or branch, and compare its diff and report with the approved ones. Judge with the same model every time so results are comparable. Look at findings that match the approved result, findings that are missing, wrong claims, broken project rules, and cost and time. It needs committed work: without commits there is nothing to compare against. In a tool with workflows (Kiro), it can be a benchmark-only workflow where the step under test inherits the model chosen at start. Say in its description that it is for benchmarking only, so an orchestrator doesn't pick it for ordinary work. Moved out of `docs/ai-workflow.md`.
+- **Date:** 2026-12-07
+- **Why not now:** It has been used once, in one project. `docs/ai-workflow.md` keeps the short rule.
+- **Becomes relevant when:** It has been used in several projects.
 ### Skills for benchmarking and starting an experiment
 
 - **Idea and source:** Turn benchmarking a new model and starting an experiment into skills. Raised during the skills review.

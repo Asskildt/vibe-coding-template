@@ -21,7 +21,7 @@ I want to start a new project (roughly: what it is). Use github.com/Asskildt/vib
 ### Existing project
 
 ```text
-I have an existing project and want to adopt the conventions from github.com/Asskildt/vibe-coding-template where they fit. First read the conventions there, at least AGENTS.md, docs/structure.md, docs/adopting.md, docs/backend.md, docs/design/README.md, docs/ai-workflow.md, and docs/planning/README.md. Then read my project properly: not just the top-level files, but the real structure, the main modules, config, and any existing docs, so your read is grounded in how it actually works. Then talk it through with me: propose which conventions are worth adopting and which don't fit, and whether to copy files in (including docs/decisions/) or just borrow ideas. Follow docs/adopting.md for the order of work. Don't change anything until we've agreed.
+I have an existing project and want to adopt the conventions from github.com/Asskildt/vibe-coding-template where they fit. First read AGENTS.md and docs/adopting.md there, and whatever docs/adopting.md points to when it applies. Then read my project properly: not just the top-level files, but the real structure, the main modules, config, and any existing docs, so your read is grounded in how it actually works. Then talk it through with me: propose which conventions are worth adopting and which don't fit, and whether to copy files in (including docs/decisions/) or just borrow ideas. Follow docs/adopting.md for the order of work. Don't change anything until we've agreed.
 ```
 
 ### Take just one part
