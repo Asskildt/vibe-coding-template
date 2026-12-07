@@ -6,8 +6,8 @@
 
 Public pages only. App screens behind login get `noindex` or are simply not linked or listed. The
 canonical URL, `lang`, JSON-LD and server-rendered content are in the [accessibility baseline](accessibility.md).
-- Title: unique per page, under about 60 characters, most specific phrase first, site name last.
-- Meta description: 150-160 characters, written for people, not keywords.
+- Title: unique per page, about 60 characters is a common rule of thumb (Google sets no limit, and the display is cut by screen width), most specific phrase first, site name last.
+- Meta description: roughly 150-160 characters as a rule of thumb. Google gives no limit and shortens the snippet to fit the screen width ([Google](https://developers.google.com/search/docs/appearance/snippet)). Write it for people, not keywords.
 - Open Graph and Twitter Card: `og:title`, `og:description`, `og:url`, `og:image`, `og:image:alt`,
   and `twitter:card` set to `summary_large_image`. Image URLs are absolute. The image is
   1200x630 with text that stays readable as a small thumbnail.
@@ -23,8 +23,8 @@ canonical URL, `lang`, JSON-LD and server-rendered content are in the [accessibi
 ## Links: new tab or same tab
 
 Opening external links in a new tab is a UX/product choice, not an accessibility best practice — the
-accepted guidance (WCAG 3.2.5, an AAA criterion) only asks that you *warn* the user, not that you do
-it. So decide it deliberately:
+accepted guidance (WCAG 3.2.5, an AAA criterion) only requires that changes of context happen on
+user request, or that there is a way to turn them off ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/change-on-request.html)). So decide it deliberately:
 
 **Open in a new tab when the user is likely not done with your site — not by a blanket rule.** A
 link that continues their journey elsewhere (a linked repo they'll return from, a reference doc)

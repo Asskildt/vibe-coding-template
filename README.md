@@ -87,7 +87,7 @@ docs/adopting.md for the order of work. Don't change anything until we've agreed
   Everything else loads on demand. Tokens aren't free.
 - **Describe the decision, not the fleeting answer.** Stack, deploy target, and model choices are
   written as decision frameworks, not fixed answers that rot.
-- **Tool-agnostic by default.** `AGENTS.md` is the single source. Codex reads it natively;
+- **Tool-agnostic by default.** `AGENTS.md` is the single source. Codex reads it natively.
   `CLAUDE.md` and `GEMINI.md` import it with `@AGENTS.md`. Check that it actually loads: `/context`
   in Claude Code, `/memory show` in Gemini CLI. Skills support varies by tool, see
   [`.agents/README.md`](.agents/README.md).

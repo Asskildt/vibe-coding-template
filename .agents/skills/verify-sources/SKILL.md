@@ -15,13 +15,12 @@ Before any claim with a number, an institution, a date, or a quote goes on the s
 
 ## Steps
 
-1. Find the source. Read it directly, via `web_fetch` or a search with a hit in the source text
+1. Find the source. Read it directly, by fetching the page or through a search with a hit in the source text
    itself, not in an AI-generated summary of the source.
 2. Check that the source actually says what the claim says, with the same numbers and wording.
 3. If the claim is plausible but not verifiable within reasonable time, leave it out rather than
    include it "to be thorough".
 4. If the source contradicts your expectation, change the claim, not the source.
-
 5. If a point can't be resolved, list the sources you checked, with dates. No hit is not proof that
    something doesn't exist.
 6. Separate what is decided (law, regulation, ruling) from what is expected (white paper, press

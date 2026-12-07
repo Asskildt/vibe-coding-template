@@ -37,7 +37,7 @@ are the structure tiers A to C in [`../structure.md`](../structure.md).
 ## The rule this produces
 
 Build the simplest solution **today**, but choose interfaces and a data model that don't force a
-rewrite when directions 1–2 of the five actually happen. Deliberately ignore the other 3–4.
+rewrite when either of the two likeliest directions in the table actually happens. Deliberately ignore the rest.
 
 This is a *refinement* of "simplicity first", not a contradiction. That rule already says: don't
 introduce an abstraction before three concrete cases have shown what it must handle. This file is

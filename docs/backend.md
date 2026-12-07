@@ -28,6 +28,7 @@ concrete cases show what it must handle (rule 4). Folder layout and dependency d
 ---
 
 ## Performance — Concrete Rules
+The numbers and absolute rules here are defaults. The project sets its own values.
 
 Follow these for all new code that hits a database or renders lists.
 
@@ -87,6 +88,7 @@ An error should tell the next attempt what to do. Include:
 Make `hint` required at the type level if possible, so the compiler catches errors that lack it.
 
 ### Predictable Patterns — No Exceptions
+These are defaults too. Change them once, in the project, and keep them uniform.
 - All list endpoints: the same pagination wrapper.
 - All errors: the same `error` shape.
 - All dates: ISO 8601 (`YYYY-MM-DD`).

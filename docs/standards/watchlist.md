@@ -40,7 +40,7 @@
 | CSS anchor positioning | Not Baseline as a whole. Core is in all three engines, parts are still pending | Low as enhancement | same | Baseline Newly |
 | `@scope`, `light-dark()`, relative color syntax, container style queries | Baseline Newly (all engines, under 30 months) | Low | same | Baseline Widely. Until then, only behind `@supports` |
 | Other design-system MCP servers (e.g. for Storybook) | Not researched | Low | n/a | Next review |
-| Agent skills folder name | The spec doesn't prescribe a folder. `.agents/skills/` is described as a widely adopted convention. This template uses `.agents/skills/`. Which agent clients scan which folder is **unverified**, and Claude Code documents only `.claude/skills/` | Low (move one folder and update links) | [agentskills.io client guide](https://agentskills.io/client-implementation/adding-skills-support.md) (P) | Next review. Verify which clients scan `.agents/skills/` |
+| Agent skills folder name | The spec doesn't prescribe a folder. `.agents/skills/` is described as a widely adopted convention. This template uses `.agents/skills/`. Codex, Copilot, Cursor, Gemini CLI and Kiro CLI 3.7.1+ document that they read `.agents/skills/`. Claude Code documents only `.claude/skills/` | Low (move one folder and update links) | [agentskills.io client guide](https://agentskills.io/client-implementation/adding-skills-support.md) (P) | 2026-12-07. Check Claude Code support at the next review |
 
 ## Unverified (do not state as fact)
 

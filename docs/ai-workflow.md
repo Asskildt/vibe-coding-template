@@ -9,7 +9,7 @@
 
 ## Roles
 Who does what. The rules behind it are rule 1 (commits), rule 3 (ask, don't guess), rule 11
-(irreversible actions) and rule 14 (no self-approval) in `AGENTS.md`.
+(irreversible actions) and rule 14 (no self-approval) in `AGENTS.md`. Rule 1 (no commit without a request) is met when the user's task explicitly asks for a commit or a PR. Within that task, the agent commits and opens the PR. Otherwise it asks.
 | Activity | Agent | Human |
 |---|---|---|
 | Generate code | Yes | Reviews |
@@ -115,6 +115,8 @@ Most agent tools can now hand a task to a subagent that works in its own context
 the result (subagents in Claude Code, Codex, Gemini CLI and Cursor, workflows in Kiro). The formats
 differ and change often. These patterns don't.
 
+Without subagents or workflows: run each step in its own session with a written brief, and review in a new session, not the one that wrote the code.
+
 - **Delegate breadth, do precision yourself.** Broad reading, investigation and independent
   subtasks go to a subagent, which keeps the main session's context clean. A one-line fix costs
   more to brief than to do.
@@ -133,7 +135,7 @@ differ and change often. These patterns don't.
   session that reads the checklist, never in the session that wrote the code.
 - **Put repeated brief text in a local recipe.** If the same lines appear in every brief, move
   them into a reusable instruction: a skill, slash
-  command, prompt file or recipe, depending on the tool. Keep general ones global, in the user's home
+  command, prompt file or saved workflow template, depending on the tool. Keep general ones global, in the user's home
   folder, with no project knowledge. Keep project ones local in the repo (`.agents/`, see
   `.agents/README.md`), carrying the project's rules and verification commands. Without such a
   feature, keep the text in a file in the repo and point to it from each brief.
@@ -156,6 +158,7 @@ A suggested default for rule 12 in `AGENTS.md`. Replace it if the project works 
 
 - **One worktree per parallel task.** Each agent task that runs in parallel gets its own git worktree, so it doesn't disturb a person working in the main folder.
 - **Dependent tasks build on each other.** Branch the second task from the first and merge in order.
+- **A person or a separate review merges.** The agent that wrote the change never merges it (rule 14).
 - **Rebase after each merge.** The tasks still open rebase on the new `main` before they continue.
 - **Hands off other worktrees.** An agent never moves or deletes a worktree it didn't create.
 - **Core changes for an experiment go first.** Make them as a separate change with its own tests, so they stand if the experiment is deleted. The experiment builds on it in its own commits or branch.
@@ -170,9 +173,8 @@ Fast-class output following a pattern still has to compile, pass existing tests,
 and it earns *less* benefit of the doubt on logic than high-reasoning output does. A green check
 comes from a test or a runnable command, never from "it looks right".
 **Check mechanical consistency with a script, not a reviewer.** Whatever can be checked against a
-canonical list is checked by a deterministic script, in pre-commit or CI. Example: a bulk rename
-produced doubled names ("high rate, high rate") and exposed a wrong ID. A check of "ID + name"
-against the master list would have stopped both without a model.
+canonical list is checked by a deterministic script, in pre-commit or CI. Example: a check of "ID + name"
+against the master list.
 
 ---
 

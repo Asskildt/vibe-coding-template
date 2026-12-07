@@ -5,6 +5,7 @@
 > yours.
 
 ## TypeScript
+Numbers and absolute rules in this file are defaults. The project sets its own.
 - Strict mode. Avoid `any`.
 - Use a validation library (e.g. Zod) for 100% of runtime validation, and derive types from the schemas (`z.infer`) rather than writing them twice.
 - APIs strictly typed.

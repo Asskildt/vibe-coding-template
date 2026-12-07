@@ -236,7 +236,7 @@ List the real ones so the boundary is greppable, not guessed.
 
 The index of the template's own files, loaded on demand (rule 13). {Keep this list current as docs
 change. Once `docs/` passes six to eight files or gains subfolders, add a `docs/README.md` table
-of contents. `docs/design/` and `docs/standards/` already have their own.}
+of contents (not created yet). `docs/design/` and `docs/standards/` already have their own.}
 
 **Before building (planning phase — see the threshold in `docs/planning/README.md`):**
 
@@ -248,7 +248,7 @@ of contents. `docs/design/` and `docs/standards/` already have their own.}
 - `docs/ai-workflow.md` — roles of agent and human, model routing by capability class, token economy, conductor vs orchestrator, delegating to subagents
 - `docs/decisions/` — ADRs ("why X over Y"), starting with the context-engineering source
 - `docs/ideas.md` — parked ideas with a reason and a condition; reviewed in the quarterly review
-- `docs/traps.md` / `docs/known-limitations.md` — moved out of this file when those sections grow
+- `docs/traps.md` / `docs/known-limitations.md` — do not exist yet. Create them and move the sections out of this file when they grow
 - Described under "Read on Demand": `docs/code-style.md`, `docs/testing.md`, `docs/backend.md`, `docs/structure.md`, `docs/adopting.md`, `docs/security.md`, `docs/design/` (with `tokens.md`, `components.md`, `layouts.md`, `accessibility.md`, `seo.md`, `ai-tells.md`), `docs/standards/` (with `watchlist.md`)
 
 **Reusable context (tool support varies — see `.agents/README.md`):**

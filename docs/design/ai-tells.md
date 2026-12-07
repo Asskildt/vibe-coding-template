@@ -2,8 +2,6 @@
 
 > Read before shipping a UI change. Part of the [design system](README.md).
 
-## Avoid AI Tells
-
 Check a UI change against these before shipping. They're the patterns that recur across generated
 interfaces — recognizable precisely because they're the default reach, not a considered choice.
 
