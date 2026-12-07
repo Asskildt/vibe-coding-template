@@ -17,10 +17,20 @@ Before any claim with a number, an institution, a date, or a quote goes on the s
    include it "to be thorough".
 4. If the source contradicts your expectation, change the claim, not the source.
 
+5. If a point can't be resolved, list the sources you checked, with dates. No hit is not proof that
+   something doesn't exist.
+6. Separate what is decided (law, regulation, ruling) from what is expected (white paper, press
+   release). Write expectations as expectations, with the source.
+7. Mark a derived value (for example a rate calculated by a rule in a regulation) as derived, with
+   the rule as the source.
+
 ## Traps
 
 - A model that can't find a real answer tends to construct a plausible one, with precise numbers
   and a formal citation that exist nowhere. Precision makes a fabricated claim more convincing.
+- A public page that needs JavaScript can often be read as raw HTML with embedded JSON, or through
+  the API it calls. Try that before discarding the source. This applies to publicly available
+  content only, never to getting around access restrictions.
 - A summary or snippet of a source is not the source. Open the page.
 
 ## Verify

@@ -36,6 +36,23 @@ change.
 | **High-reasoning** | {e.g. the strongest model your tool offers} | Slow, expensive, best judgment. |
 | **Fast / cheap** | {e.g. a smaller, faster model} | Quick, cheap, good at well-specified work. |
 
+**When a new model arrives:**
+
+- **New generation, same provider:** upgrade and watch the first runs.
+- **New provider or model family:** quality is harder to predict. Before using it where mistakes are
+  expensive, run a benchmark on a few tasks that already have an approved result (two is a
+  starting point, not a rule).
+
+A benchmark is optional and works by hand: take the original brief and the commit before the work,
+run the new model from there in a separate worktree or branch, and compare its diff and report with
+the approved ones. Judge with the same model every time so results are comparable. Look at findings
+that match the approved result, findings that are missing, wrong claims, broken project rules, and
+cost and time. It needs committed work: without commits there is nothing to compare against.
+
+In a tool with workflows (Kiro), this can be a benchmark-only workflow where the step under test
+inherits the model chosen at start. Say in its description that it is for benchmarking only, so an
+orchestrator doesn't pick it for ordinary work.
+
 ### Routing rules (stable)
 
 **High-reasoning class** — planning, architecture, hard debugging:
@@ -108,6 +125,18 @@ differ and change often. These patterns don't.
   The coder starts from findings instead of searching.
 - **Implement and review in a loop, reviewer last.** The reviewer's verdict ends the loop, so a
   rejection always goes back to the coder. Cap the number of rounds.
+- **Give the reviewer the project's checklist.** A general reviewer checks that the task was done
+  and the tests pass. It misses the project's own quality rules, such as sources for facts, legal
+  precision or design rules. Keep those rules as a checklist file in the repo and name it in the
+  review step. A dedicated read-only reviewer agent is optional. For source requirements, point at
+  `.agent/skills/verify-sources/SKILL.md`. Without subagents, run the review as a separate pass or
+  session that reads the checklist, never in the session that wrote the code.
+- **Put repeated brief text in a local recipe.** If the same lines appear in every brief, move
+  them into a reusable instruction: a skill, slash
+  command, prompt file or recipe, depending on the tool. Keep general ones global, in the user's home
+  folder, with no project knowledge. Keep project ones local in the repo (`.agent/`, see
+  `.agent/README.md`), carrying the project's rules and verification commands. Without such a
+  feature, keep the text in a file in the repo and point to it from each brief.
 - **Set the model per step.** A step without an explicit model often inherits the session's, which
   is usually the most expensive. Route each step by the classes above.
 - **A subagent's finding is a claim, not a fact.** Check it against the source before it feeds the
@@ -116,7 +145,10 @@ differ and change often. These patterns don't.
   that error gets copied into every file the next step writes. Research needs a check too, not
   just code.
 - **Parallel only when independent.** Branches that touch the same files conflict. Split by file
-  or module, or run them in sequence.
+  or module, or run them in sequence. Derived and collecting files (changelogs, hashes, lockfiles,
+  golden files, indexes) count as the same file even when the topic files differ. Use separate
+  worktrees, or let one session own them. An agent never logs or approves changes it didn't make:
+  it stops and asks. With one chat agent, this means one task at a time.
 
 ## Git for agents
 
@@ -136,6 +168,10 @@ Ties directly to the Definition of Done in `docs/testing.md`. One addition speci
 Fast-class output following a pattern still has to compile, pass existing tests, and clear lint —
 and it earns *less* benefit of the doubt on logic than high-reasoning output does. A green check
 comes from a test or a runnable command, never from "it looks right".
+**Check mechanical consistency with a script, not a reviewer.** Whatever can be checked against a
+canonical list is checked by a deterministic script, in pre-commit or CI. Example: a bulk rename
+produced doubled names ("high rate, high rate") and exposed a wrong ID. A check of "ID + name"
+against the master list would have stopped both without a model.
 
 ---
 

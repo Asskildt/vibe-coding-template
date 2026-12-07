@@ -26,4 +26,6 @@ Don't reshape the project in one pass. Work in small steps, each one reviewable 
    the build when the number goes up. Lower the limit whenever the count drops. Never raise it.
    Use the project's existing tooling, or a small script, before adding a dependency (rule 7).
 
+Model choice belongs in the user's global instructions (for example Kiro steering, `~/.claude/CLAUDE.md`, or Cursor user rules), while the repo owns the benchmark tasks (see "When a new model arrives" in `docs/ai-workflow.md`).
+
 For UI values, see "Migrating an existing UI" in `docs/design/tokens.md`.
