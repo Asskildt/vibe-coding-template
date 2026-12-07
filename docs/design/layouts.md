@@ -24,7 +24,7 @@ copy-pasted markup. List the project's shells under "Your system" in [`README.md
 
 These are structure specs, not project code: framework-independent HTML with landmarks, a skip
 link and named slots. Adapt them to the stack and project. When the project has its own shells,
-those replace these skeletons, and `.agent/examples/` points to the real code. Width, gutters and
+those replace these skeletons, and `.agents/examples/` points to the real code. Width, gutters and
 breakpoints go in `{Shell}.css`, with tokens only.
 
 **AppShell**

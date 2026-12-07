@@ -7,7 +7,7 @@
 ## Context
 
 This template splits agent context into a small always-loaded core (`AGENTS.md`) and a larger set
-of load-on-demand files (`docs/`, `.agent/`). That split is not arbitrary — it comes from a
+of load-on-demand files (`docs/`, `.agents/`). That split is not arbitrary — it comes from a
 specific framing of what "context" is made of. This ADR records the source so the reasoning never
 has to be reconstructed or guessed at later.
 
@@ -28,7 +28,7 @@ The framing comes from a report read directly (primary source, not a summary of 
 
 **Verified:** 2026-08-30, read directly against the primary source (the uploaded PDF, `Day_1_v3.pdf`),
 pp. 15–16 — not against an AI-generated summary, per the `verify-sources` skill
-(`.agent/skills/verify-sources/SKILL.md`). Title, authors, and the May 2026 date were
+(`.agents/skills/verify-sources/SKILL.md`). Title, authors, and the May 2026 date were
 cross-checked against the public Kaggle listing.
 
 ## Decision
@@ -41,7 +41,7 @@ lives in this repo. Each type maps to a concrete location:
 | **Instructions** | `AGENTS.md`                           | Rules and working method, needed in *every* task, so always loaded. |
 | **Knowledge**    | `docs/*.md`                           | Architecture, data model, domain, API. Loaded only when a task needs it. |
 | **Memory**       | `docs/decisions/` (ADRs) + `docs/known-limitations.md` | Long-term memory: why things are the way they are, so it isn't rediscovered each time. |
-| **Examples**     | `.agent/examples/`                    | Real code from the project, not invented ideal code. |
+| **Examples**     | `.agents/examples/`                    | Real code from the project, not invented ideal code. |
 | **Tools**        | MCP config / API definitions          | With precise prose about *when* each tool applies. |
 | **Guardrails**   | Hooks / lint rules + the Security section of `AGENTS.md` | Enforced automatically where possible. |
 
@@ -52,7 +52,7 @@ from the report, and it's what rule 13 in `AGENTS.md` enforces in practice.
 
 ## Consequences
 
-- The folder layout (`docs/`, `docs/decisions/`, `.agent/skills/`, `.agent/examples/`) is a direct
+- The folder layout (`docs/`, `docs/decisions/`, `.agents/skills/`, `.agents/examples/`) is a direct
   expression of this mapping. Changing the layout means revisiting this ADR.
 - Other planning and context files reference *this* document instead of restating the six types, so
   the premise lives in one place and doesn't drift.

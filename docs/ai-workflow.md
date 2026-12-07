@@ -79,7 +79,7 @@ budget:
 
 - **Keep `AGENTS.md` tight.** It's static context, loaded every time (rule 13). Trim rather than
   hoard.
-- **Use `.agent/skills/` for task-specific procedure** instead of pushing everything into the static
+- **Use `.agents/skills/` for task-specific procedure** instead of pushing everything into the static
   file. A skill loads only when its task comes up — progressive disclosure.
 - **Link, don't paste.** Point at a `docs/` file or a summary instead of re-pasting a whole file
   into the conversation. Re-pasting the same file repeatedly is the most common quiet token leak.
@@ -129,13 +129,13 @@ differ and change often. These patterns don't.
   and the tests pass. It misses the project's own quality rules, such as sources for facts, legal
   precision or design rules. Keep those rules as a checklist file in the repo and name it in the
   review step. A dedicated read-only reviewer agent is optional. For source requirements, point at
-  `.agent/skills/verify-sources/SKILL.md`. Without subagents, run the review as a separate pass or
+  `.agents/skills/verify-sources/SKILL.md`. Without subagents, run the review as a separate pass or
   session that reads the checklist, never in the session that wrote the code.
 - **Put repeated brief text in a local recipe.** If the same lines appear in every brief, move
   them into a reusable instruction: a skill, slash
   command, prompt file or recipe, depending on the tool. Keep general ones global, in the user's home
-  folder, with no project knowledge. Keep project ones local in the repo (`.agent/`, see
-  `.agent/README.md`), carrying the project's rules and verification commands. Without such a
+  folder, with no project knowledge. Keep project ones local in the repo (`.agents/`, see
+  `.agents/README.md`), carrying the project's rules and verification commands. Without such a
   feature, keep the text in a file in the repo and point to it from each brief.
 - **Set the model per step.** A step without an explicit model often inherits the session's, which
   is usually the most expensive. Route each step by the classes above.

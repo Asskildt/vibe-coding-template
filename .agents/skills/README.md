@@ -7,7 +7,7 @@
 
 ## Skills vs `docs/` — the distinction that matters
 
-| | `docs/*.md` | `.agent/skills/` |
+| | `docs/*.md` | `.agents/skills/` |
 |---|---|---|
 | **Kind of knowledge** | Declarative — what things *are*, why a decision was made | Procedural — *how* you do a specific, recurring task |
 | **Example** | "Here's what the data model looks like" | "Here's how you migrate the database, step by step, including the traps" |
@@ -33,7 +33,7 @@ If it's none of these — a one-off, or something you'd *explain* rather than *d
 enough procedures that reading them all at once gets unwieldy. As a rule of thumb, under five or six
 procedures, a single file in `docs/` (or one per procedure under `docs/`) is simpler than this
 machinery — and if your tool doesn't auto-load skills, a `docs/` procedure is all you'd get anyway.
-Reach for `.agent/skills/` when the count grows past that, not before.
+Reach for `.agents/skills/` when the count grows past that, not before.
 
 ## How loading works
 
@@ -64,7 +64,7 @@ Keep each `SKILL.md` focused on *how to do this one task in this project* — th
 order, the traps. Link out to `docs/` for background rather than restating it.
 
 **[`migrate-database/SKILL.md`](migrate-database/SKILL.md) is the reference example for structure.**
-Read it to see the shape a skill takes: name, when-to-use trigger, steps, traps, verify.
+Read it to see the shape a skill takes: frontmatter (`name` equal to the folder name, `description` with the trigger), steps, traps, verify.
 
 **It is also a placeholder for content, not a fixed inventory.** Replace or delete it once you have
 a real, recurring task worth capturing. It's an example of the *pattern*, not a starter kit.
@@ -75,6 +75,6 @@ delete it if the project publishes no factual claims.
 
 This is one convention for organizing procedural knowledge, not a standard every AI tool
 understands natively. Some tools have their own skills mechanism; others have none at all. Check
-what your tool actually supports — and if it needs a different format, treat `.agent/skills/` as the
+what your tool actually supports — and if it needs a different format, treat `.agents/skills/` as the
 source you translate *from*, not something every tool reads directly. See
 [`../README.md`](../README.md).

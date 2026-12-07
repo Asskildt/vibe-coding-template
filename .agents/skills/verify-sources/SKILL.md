@@ -1,3 +1,8 @@
+---
+name: verify-sources
+description: Verify sources for factual claims. Use before any number, statistic, quote, date or named institution goes on the site or into a doc, in content-heavy or public projects.
+---
+
 # Skill: verify sources for factual claims
 
 > For content-heavy or public projects that publish claims humans are meant to trust: numbers,

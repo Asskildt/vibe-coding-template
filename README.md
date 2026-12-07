@@ -25,7 +25,7 @@ any code exists, scaled so a weekend script can skip it entirely.
 | **`docs/standards/`** | How new standards are adopted, weighted by cost to switch away, plus the watchlist and a quarterly review. |
 | **`docs/deployment.md`** | A short template for how the app is actually published: environments, pipeline, secrets, rollback, who can publish. |
 | **`docs/ai-workflow.md`** | How to work with the agent: roles of agent and human, model routing by capability class, token economy, when to drive step-by-step vs hand off a whole task, and how to delegate to subagents. |
-| **`.agent/`** | Reusable context: `skills/` (procedural knowledge, loaded on demand) and `examples/` (real code from the project). |
+| **`.agents/`** | Reusable context: `skills/` (procedural knowledge, loaded on demand) and `examples/` (real code from the project). |
 | **`.github/PULL_REQUEST_TEMPLATE.md`** | A PR checklist that keeps docs in sync. The one mechanism that stops context from rotting. |
 
 There is no `CONTRIBUTING.md`. A team with outside contributors can add one. The PR template and `AGENTS.md` already cover agents.
@@ -90,7 +90,7 @@ docs/adopting.md for the order of work. Don't change anything until we've agreed
 - **Tool-agnostic by default.** `AGENTS.md` is the single source. Codex reads it natively;
   `CLAUDE.md` and `GEMINI.md` import it with `@AGENTS.md`. Check that it actually loads: `/context`
   in Claude Code, `/memory show` in Gemini CLI. Skills support varies by tool, see
-  [`.agent/README.md`](.agent/README.md).
+  [`.agents/README.md`](.agents/README.md).
 
 ## Language
 

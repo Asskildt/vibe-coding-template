@@ -1,6 +1,6 @@
 # Data model
 > Entities, relations and invariants. Update it in the same change as a schema change (rule 8).
-> Migration steps: `.agent/skills/migrate-database/SKILL.md`.
+> Migration steps: `.agents/skills/migrate-database/SKILL.md`.
 
 ## Entities
 {One line per entity: what it is, its owner column (`tenantId`/`userId`) and its source of truth.}

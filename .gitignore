@@ -12,5 +12,8 @@ node_modules/
 # Logs
 *.log
 
-# Workflow artifacts
-.agents/
+# Workflow artifacts. Only skills, examples and the README under .agents/ are tracked.
+.agents/*
+!.agents/README.md
+!.agents/skills/
+!.agents/examples/

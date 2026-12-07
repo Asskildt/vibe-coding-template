@@ -23,4 +23,4 @@ The HTML page at https://vibe.asskildt.eu/ is canonical. The markdown version ha
 - [docs/deployment.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/deployment.md): How the app is actually published: environments, pipeline, secrets, rollback
 - [docs/ai-workflow.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/ai-workflow.md): Roles of agent and human, model routing, token economy, conductor versus orchestrator, and delegating to subagents
 - [docs/planning/README.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/planning/README.md): When the planning chain applies, and when to skip it
-- [.agent/skills/verify-sources/SKILL.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/.agent/skills/verify-sources/SKILL.md): Source checks for factual claims
+- [.agents/skills/verify-sources/SKILL.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/.agents/skills/verify-sources/SKILL.md): Source checks for factual claims

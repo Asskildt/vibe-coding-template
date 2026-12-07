@@ -43,7 +43,7 @@ I want the code discipline rules from github.com/Asskildt/vibe-coding-template, 
 #### Fact-checking
 
 ```text
-I want the source-checking routine from github.com/Asskildt/vibe-coding-template. Read https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/.agent/skills/verify-sources/SKILL.md. Add it to my project in the form my tool supports: a skill file if it has skills, otherwise a short section in my instruction file. Adapt the trigger to the kinds of claims my project publishes. Ask me before you add anything.
+I want the source-checking routine from github.com/Asskildt/vibe-coding-template. Read https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/.agents/skills/verify-sources/SKILL.md. Add it to my project in the form my tool supports: a skill file if it has skills, otherwise a short section in my instruction file. Adapt the trigger to the kinds of claims my project publishes. Ask me before you add anything.
 ```
 
 #### Agent-friendly APIs

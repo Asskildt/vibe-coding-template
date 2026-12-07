@@ -16,7 +16,7 @@
 | WCAG 2.2 AA as target | W3C Recommendation. 2.2 conformance also meets 2.0 and 2.1 | Low | [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) (P) | `design/accessibility.md` |
 | Norwegian ICT accessibility regulation | Private web solutions must meet WCAG 2.0 A and AA (minus 1.2.3 to 1.2.5). Public bodies follow EN 301 549 and need an accessibility statement | Not optional | [Lovdata FOR-2013-06-21-732](https://lovdata.no/dokument/SF/forskrift/2013-06-21-732) (P), [uutilsynet.no](https://www.uutilsynet.no/regelverk/) (P) | `design/accessibility.md` |
 | AGENTS.md | Stewarded by the Agentic AI Foundation (Linux Foundation). Plain Markdown, no required fields | Low | [agents.md](https://agents.md/) (P), [Linux Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) (P) | `AGENTS.md` |
-| Agent Skills (`SKILL.md`) | Donated to the Agentic AI Foundation 2026-10-22. Folder with `SKILL.md` plus optional `scripts/`, `references/`, `assets/` | Low to medium | [agentskills.io spec](https://agentskills.io/specification) (P) | `.agent/skills/` |
+| Agent Skills (`SKILL.md`) | Donated to the Agentic AI Foundation 2026-10-22. Folder with `SKILL.md` plus optional `scripts/`, `references/`, `assets/` | Low to medium | [agentskills.io spec](https://agentskills.io/specification) (P) | `.agents/skills/` |
 | CSS Baseline Widely: `@layer`, container queries, `:has()`, `color-mix()`, `oklch()`, nesting, subgrid | Baseline Widely available | Low | [web-features](https://registry.npmjs.org/web-features) v3.46.0 (P), [web.dev/baseline](https://web.dev/baseline) (P) | `design/tokens.md` |
 | Machine checks for structure and hardcoded values | ESLint, Stylelint, `eslint-plugin-boundaries`, `dependency-cruiser`, `knip` have recent npm releases. For `knip` and `ls-lint` only the version was checked | Low to medium | npm registry (P), [ESLint max-lines](https://eslint.org/docs/latest/rules/max-lines) (P), [Stylelint color-no-hex](https://stylelint.io/user-guide/rules/color-no-hex) (P) | `structure.md`, `design/tokens.md` |
 
@@ -40,7 +40,7 @@
 | CSS anchor positioning | Not Baseline as a whole. Core is in all three engines, parts are still pending | Low as enhancement | same | Baseline Newly |
 | `@scope`, `light-dark()`, relative color syntax, container style queries | Baseline Newly (all engines, under 30 months) | Low | same | Baseline Widely. Until then, only behind `@supports` |
 | Other design-system MCP servers (e.g. for Storybook) | Not researched | Low | n/a | Next review |
-| Agent skills folder name | The spec doesn't prescribe a folder. `.agents/skills/` is described as a widely adopted convention. This template uses `.agent/skills/`. Which agent clients scan which folder is **unverified** | Low (move one folder and update links) | [agentskills.io client guide](https://agentskills.io/client-implementation/adding-skills-support.md) (P) | Next review. Decide whether to rename |
+| Agent skills folder name | The spec doesn't prescribe a folder. `.agents/skills/` is described as a widely adopted convention. This template uses `.agents/skills/`. Which agent clients scan which folder is **unverified**, and Claude Code documents only `.claude/skills/` | Low (move one folder and update links) | [agentskills.io client guide](https://agentskills.io/client-implementation/adding-skills-support.md) (P) | Next review. Verify which clients scan `.agents/skills/` |
 
 ## Unverified (do not state as fact)
 

@@ -134,8 +134,8 @@ Moved out of this file (rule 13). Read the file when the task matches:
 - Before creating files, folders or cross-module imports: `docs/structure.md` (dependency direction, folder width, checks by project size). Adopting the template in an existing project: `docs/adopting.md`. Firebase or Supabase: `docs/security.md`.
 - Before building or changing UI: `docs/design/README.md` (tiers and your system), then the file for the task: `tokens.md` (tokens, themes), `components.md`, `layouts.md` (page shells and skeletons), `accessibility.md`, `ai-tells.md`. Public pages also `seo.md`.
 - Before adopting a new standard, format or tool, and at the quarterly review: `docs/standards/README.md` (weigh by cost to switch away) and `docs/standards/watchlist.md`.
-- Before changing the database schema: `.agent/skills/migrate-database/SKILL.md` (steps and migration-pipeline traps). Only if the project has a database. The skill ships as an example: fill it in, or delete it together with this line.
-- Before putting a number, date, quote or named institution in a doc or on the site: `.agent/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
+- Before changing the database schema: `.agents/skills/migrate-database/SKILL.md` (steps and migration-pipeline traps). Only if the project has a database. The skill ships as an example: fill it in, or delete it together with this line.
+- Before putting a number, date, quote or named institution in a doc or on the site: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
 
 ---
 
@@ -184,7 +184,7 @@ like this file and `docs/*`. "Writing — Precision Over Volume" applies everywh
 - **Auth:** explicit. A dev bypass requires a named flag that cannot be combined with production.
 - **Tenant/user isolation** (projects with a database): every `update`/`delete`/`findFirst` against a table with an owner ID has it in the `where` — even when the ID comes from an earlier scoped read. That makes the rule greppable. Prefer RLS at the database level where the platform supports it. With Firebase or Supabase, see `docs/security.md`.
 - **Secrets:** environment variables only, never in code. Don't echo secret values in responses.
-- **Local agent credentials:** token or credential files for agents (e.g. a dev token under `.agent/`) are gitignored before first use.
+- **Local agent credentials:** token or credential files for agents (e.g. a dev token file) are gitignored before first use.
 - **CORS** (projects with a backend): allow-list, never wildcard in production.
 - **Input:** sanitize and validate everything from outside. Parameterized queries, never string interpolation in SQL.
 
@@ -250,7 +250,7 @@ of contents. `docs/design/` and `docs/standards/` already have their own.}
 - `docs/traps.md` / `docs/known-limitations.md` — moved out of this file when those sections grow
 - Described under "Read on Demand": `docs/code-style.md`, `docs/testing.md`, `docs/backend.md`, `docs/structure.md`, `docs/adopting.md`, `docs/security.md`, `docs/design/` (with `tokens.md`, `components.md`, `layouts.md`, `accessibility.md`, `seo.md`, `ai-tells.md`), `docs/standards/` (with `watchlist.md`)
 
-**Reusable context (tool support varies — see `.agent/README.md`):**
+**Reusable context (tool support varies — see `.agents/README.md`):**
 
-- `.agent/skills/` — procedural knowledge loaded only when a task matches; e.g. `verify-sources` (source checks for factual claims); see `.agent/skills/README.md` for what a skill *is*
-- `.agent/examples/` — real patterns copied from the codebase, not invented ideal code
+- `.agents/skills/` — procedural knowledge loaded only when a task matches; e.g. `verify-sources` (source checks for factual claims); see `.agents/skills/README.md` for what a skill *is*
+- `.agents/examples/` — real patterns copied from the codebase, not invented ideal code
