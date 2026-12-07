@@ -1,8 +1,9 @@
 # 01 — Stack decision
 
-> **A decision framework, not a fixed answer.** This template deliberately does *not* recommend a
-> language or framework — that would rot, and it would violate "simplicity first". Instead, answer
-> the questions below for *this* project, then record the outcome as an ADR in `docs/decisions/`.
+> **A decision framework, not a fixed answer.** This template does *not* recommend a language or
+> framework — that would rot, and it would violate "simplicity first". It does list common
+> languages as starting points (see "Common languages" below), without ranking them. Answer the
+> questions below for *this* project, then record the outcome as an ADR in `docs/decisions/`.
 > The questions are the durable part; the answer is specific to you.
 >
 > - **Owner:** {name / role}
@@ -46,6 +47,31 @@ from a favourite framework.
    isn't keeping up manually — concrete threshold: you check against it more than once a week, or
    you keep hitting the same tell across sessions. Adopting it is a dependency decision like any
    other (rule 7), not a default inclusion.
+
+## Common languages
+
+Starting points, not a ranking. The language is rarely the deciding factor. Types, a compiler and
+fast tests are the checks the agent works against, and the team's experience and the ecosystem
+usually weigh more (questions 2 and 6).
+
+| Language | Typical use | Trade-off |
+|---|---|---|
+| TypeScript / JavaScript | Web front ends, Node.js back ends; runs in every browser | One language across front and back end. TypeScript types are removed at runtime, so input still needs validation. |
+| Python | Scientific and numeric work, scripting, business applications | Quick to write and a large library set. Dynamic typing and slower execution than compiled languages. |
+| Go | Network services and command-line tools | Fast compile, simple concurrency, small language. Fewer language features than most of the others. |
+| Rust | Performance-critical services, embedded, WebAssembly, command-line tools | Memory safety without a garbage collector. Steeper learning curve and slower compile. |
+| Java | Back-end services on the JVM | Portable runtime and a mature ecosystem. More verbose than newer JVM languages. |
+| Kotlin | Back-end services on the JVM, shared code across mobile platforms | Concise and interoperable with Java. Smaller ecosystem of its own, and it depends on the JVM toolchain. |
+| C# | Web and cloud services (ASP.NET Core), desktop, games (Unity) | Broad .NET platform with strong tooling. Tied to the .NET ecosystem. |
+| Swift | Apple-platform apps, also servers and embedded | Safe by default, native on Apple platforms. Smaller ecosystem outside Apple platforms. |
+
+Sources, read 2026-12-07: language documentation at [typescriptlang.org](https://www.typescriptlang.org/),
+[python.org/about/apps](https://www.python.org/about/apps/), [go.dev/doc](https://go.dev/doc/),
+[rust-lang.org](https://rust-lang.org/), [kotlinlang.org](https://kotlinlang.org/),
+[learn.microsoft.com (C#)](https://learn.microsoft.com/en-us/dotnet/csharp/tour-of-csharp/what-you-can-build)
+and [swift.org/about](https://www.swift.org/about/). The Java row rests on Java's portable-runtime
+design (Oracle, [Java Language Environment](https://www.oracle.com/java/technologies/introduction-to-java.html))
+and Kotlin's documented Java interoperability. Re-check when you use the table. It ages.
 
 ## Decision (write as an ADR)
 

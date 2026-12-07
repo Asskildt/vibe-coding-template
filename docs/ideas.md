@@ -13,13 +13,6 @@ Reviewed together with the quarterly review (see `docs/standards/README.md`). Wh
 
 ---
 
-## Programming language recommendation
-
-- **Idea and source:** Recommend a language in the template. External input.
-- **Date:** 2026-12-07
-- **Why not now:** Rejected. `docs/planning/01-stack-decision.md` deliberately does not recommend a language, and the claims had no sources.
-- **Becomes relevant when:** The template changes that position.
-
 ## Folder for optional content
 
 - **Idea and source:** A separate folder (for example `docs/optional/`) for content that is not needed in every project. Raised while reviewing external input.
