@@ -46,7 +46,7 @@ These apply to every task.
 10. **Replace means delete.** When you replace something, delete the old version in the same change — including its tests and unused helper files. Don't leave dead code around "just in case". Git remembers what was there.
 11. **Suggest, don't perform, the irreversible.** For actions that are hard to reverse or have broad impact (deleting data, production changes, migrations against real data), the default is to suggest and ask for confirmation — not to execute. Local, reversible changes (editing files, running tests) can be done freely.
 12. **Branch workflow:** {Describe what applies — does the agent work directly on the working branch, or create feature branches? Never push to `main`/production without an explicit request. Suggested default for parallel agent tasks: `docs/ai-workflow.md`, "Git for agents". Delete this line if the project is simple enough that it doesn't matter.}
-13. **Short file, details in their own files.** Rule 5's size guidance applies here too, and this file has one more reason: every line loads in every session, and long instruction files are followed less reliably. It holds the overview and the rules that apply everywhere. Deep detail (API reference, data model, migration pipeline, domain knowledge) lives under `docs/`, linked from here. Move out sections only some tasks need and leave a pointer that says when to read them.
+13. **Short file, details in their own files.** Every line loads in every session, and long instruction files are followed less reliably. It holds the overview and the rules that apply everywhere. Deep detail (API reference, data model, migration pipeline, domain knowledge) lives under `docs/`, linked from here. Move out sections only some tasks need and leave a pointer that says when to read them.
 14. **An agent never approves or merges its own work.** A person or a separate review does that. Roles: `docs/ai-workflow.md`, "Roles".
 
 ---
@@ -102,14 +102,11 @@ Details and checks: `docs/structure.md`.
 
 - **Dependency direction** (when the project has `core/` and `modules/`). `core/` never imports from `modules/`. A module imports another module only through its public export (one index file), never its internal files. No import cycles.
 - **Folder width.** At 10 or more files at the same level, consider grouping into subfolders by responsibility, not by type (no `utils/` or `helpers/`).
-- **Cohesive files, few comments:** rules 5 and 6.
 - **Enforcement scales with structure tier** (A to C in `docs/structure.md`): review, then lint rules, then CI boundary checks. Recommendations, not requirements.
 
 ---
 
 ## Code — Proportional Diffs
-
-Rules 4, 6 and 10 set the baseline. Also:
 
 - **Diff size follows the task.** A bug fix touches the bug.
 - **No drive-by changes.** Don't reformat, rename or "improve" lines outside the task.
@@ -125,18 +122,24 @@ Rules 4, 6 and 10 set the baseline. Also:
 
 ## Read on Demand
 
-Moved out of this file (rule 13). Read the file when the task matches:
+The index of files outside this one (rule 13). Read the file when the task matches:
 
+- Before planning a new project: `docs/planning/README.md` (when the planning chain applies, and the skip-it exit). Then in order: `00-brief.md`, `01-stack-decision.md`, `02-architecture.md` (a frozen sketch, distinct from the living `docs/architecture.md`), `03-extension-points.md`, `04-milestones.md`, `05-deploy-strategy.md`.
 - Before writing or reviewing code: `docs/code-style.md` (TypeScript, naming, thin routes and components, UI token rules).
 - Before writing tests, running checks, or reporting a task as done: `docs/testing.md` (test rules, Definition of Done, what not to spend time on).
 - Before writing code that hits a database or renders lists, or defines API responses and errors: `docs/backend.md` (request flow, performance rules, state and immutability, agent-navigable errors).
 - Before adding configuration, logging, an API endpoint or frontend data fetching: `docs/foundations.md` (config in one place, logging, API contract, server vs UI state).
 - Before creating files, folders or cross-module imports: `docs/structure.md` (dependency direction, folder width, checks by project size). Adopting the template in an existing project: `docs/adopting.md`. Firebase or Supabase: `docs/security.md`.
-- Before building or changing UI: `docs/design/README.md` (tiers and your system), then the file for the task: `tokens.md` (tokens, themes), `components.md`, `layouts.md` (page shells and skeletons), `accessibility.md`, `ai-tells.md`. Public pages also `seo.md`.
-- Before adopting a new standard, format or tool, and at the quarterly review: `docs/standards/README.md` (weigh by cost to switch away) and `docs/standards/watchlist.md`.
+- Before building or changing UI: `docs/design/README.md` (tiers and your system), then the file for the task: `tokens.md` (tokens, themes), `components.md`, `layouts.md` (page shells and skeletons), `accessibility.md`. Public pages also `seo.md`.
+- Before writing text that users or visitors read (UI copy, error messages, generated content, a public README): `docs/design/ai-tells.md`.
+- Before adopting a new standard, format or tool: `docs/standards/README.md` (weigh by cost to switch away) and `docs/standards/watchlist.md`. Optional.
 - Before changing the database schema: `.agents/skills/migrate-database/SKILL.md` (steps and migration-pipeline traps). Only if the project has a database. The skill ships as an example: fill it in, or delete it together with this line.
 - Before building a feature that calls a language model: `docs/ai-features.md` (smallest mechanism, structured output, traceability, prompt injection). Only if the project has such features.
 - Before putting a number, date, quote or named institution in a doc or on the site: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
+- Before delegating work, choosing a model or splitting work across agents: `docs/ai-workflow.md` (roles of agent and human, model routing by capability class, token economy, delegating to subagents).
+- Project knowledge, kept current as the project grows: `docs/architecture.md` (layers, modules), `docs/domain.md` (terms, business rules), `docs/data-model.md`, `docs/api-reference.md`, and `docs/deployment.md` (how the app is actually published, the living counterpart of `planning/05-deploy-strategy.md`).
+- Why a choice was made: `docs/decisions/` (ADRs, "why X over Y"). Ideas not taken in now: `docs/ideas.md`.
+- Reusable context (tool support varies, see `.agents/README.md`): `.agents/skills/` (procedures loaded when a task matches; `.agents/skills/README.md` explains what a skill is) and `.agents/examples/` (real patterns copied from the codebase, not invented ideal code).
 
 ---
 
@@ -156,27 +159,6 @@ goal is text people read to the end.
 - **Structure follows the reader's need.** No fixed template. Answer first; scannable headings only in longer docs.
 - **Editing someone else's text: change only what was asked.** A language wash fixes errors and keeps the author's words, rhythm and quirks. It is not a rewrite.
 - **Cut pass before finishing.** Reread and delete what the reader doesn't need.
-
----
-
-## User-Facing Text — Avoid AI Signals
-
-Text that humans read (UI error messages, descriptions, generated content) loses credibility with
-language-model tics. Check for these (examples in Norwegian, since that's the user-facing language):
-
-- **Em dash (—)** in prose: use a period, comma, or «og»/«men».
-- **«Ikke bare X, men også Y»** and similar rhetorical pairs.
-- **Rhetorical setups:** «Resultatet? ...», «Hva betyr dette? Jo, ...».
-- **Clichés:** «det er verdt å nevne», «i en verden hvor», «kort sagt», «spiller en viktig rolle».
-- **Overblown qualifiers:** «essensielt», «avgjørende», «robust», «helhetlig».
-- **Reflexive lists of three** when the content has two or four items.
-- **Uniform rhythm:** every sentence the same length and shape. Vary it.
-- **Semicolons** in prose: split into two sentences.
-- **Decorative emoji** in running text.
-
-**Scope:** this list covers text a *user or visitor* reads: UI copy, generated content, public-facing
-docs like the repo `README` and a landing page. It doesn't apply to code comments or internal docs
-like this file and `docs/*`. "Writing — Precision Over Volume" applies everywhere.
 
 ---
 
@@ -213,13 +195,11 @@ List the real ones so the boundary is greppable, not guessed.
 
 ## Traps
 
-> Things that cost hours if you don't know about them. Fill in the real ones as they surface —
+> Things that cost hours if you don't know about them. Fill in the real ones as they surface:
 > a problem that's known but not written down disappears. Write the concrete consequence, not
 > just the rule.
 
-- {Example: «Rå SQL må ligge i `drizzle/`, ellers kjører migrasjonen aldri — uten feilmelding.»}
-- Promptene i `web/index.html` viser til AGENTS.md-seksjoner og filstier ved navn. Gir du en seksjon nytt navn eller flytter en fil, slutter promptene å virke uten feilmelding. Oppdater dem i samme endring.
-  `web/index.md` er generert: kjør `scripts/build-index-md.py`, aldri rediger for hånd. `--check` (kjøres av pre-commit-hooken) sjekker også at stier og siterte overskrifter i promptene finnes. `web/llms.txt` vedlikeholdes fortsatt for hånd og oppdateres i samme endring.
+- {Example: "Raw SQL must live in `drizzle/`, otherwise the migration never runs, with no error."}
 
 ---
 
@@ -231,28 +211,3 @@ List the real ones so the boundary is greppable, not guessed.
 
 - {Example: «Ingen ekte auth ennå — dev-bypass gjelder til JWT er koblet på.»}
 
----
-
-## References
-
-The index of the template's own files, loaded on demand (rule 13). {Keep this list current as docs
-change. Once `docs/` passes six to eight files or gains subfolders, add a `docs/README.md` table
-of contents (not created yet). `docs/design/` and `docs/standards/` already have their own.}
-
-**Before building (planning phase — see the threshold in `docs/planning/README.md`):**
-
-- `docs/planning/README.md` — when the planning chain applies, and the skip-it exit. Then in order: `00-brief.md` (what, for whom, why now), `01-stack-decision.md` (framework for choosing a stack), `02-architecture.md` (frozen rough sketch, distinct from the living `docs/architecture.md`), `03-extension-points.md`, `04-milestones.md`, `05-deploy-strategy.md`
-
-**While building (living truth):**
-
-- `docs/architecture.md` (layers, modules), `docs/domain.md` (terms, business rules), `docs/data-model.md`, `docs/api-reference.md` — short templates, filled in and kept current as the project grows. `docs/deployment.md` — how the app is actually published (the living counterpart of `planning/05-deploy-strategy.md`)
-- `docs/ai-workflow.md` — roles of agent and human, model routing by capability class, token economy, conductor vs orchestrator, delegating to subagents
-- `docs/decisions/` — ADRs ("why X over Y"), starting with the context-engineering source
-- `docs/ideas.md` — parked ideas with a reason and a condition; reviewed in the quarterly review
-- `docs/traps.md` / `docs/known-limitations.md` — do not exist yet. Create them and move the sections out of this file when they grow
-- Described under "Read on Demand": `docs/code-style.md`, `docs/testing.md`, `docs/backend.md`, `docs/structure.md`, `docs/adopting.md`, `docs/security.md`, `docs/design/` (with `tokens.md`, `components.md`, `layouts.md`, `accessibility.md`, `seo.md`, `ai-tells.md`), `docs/standards/` (with `watchlist.md`)
-
-**Reusable context (tool support varies — see `.agents/README.md`):**
-
-- `.agents/skills/` — procedural knowledge loaded only when a task matches; e.g. `verify-sources` (source checks for factual claims); see `.agents/skills/README.md` for what a skill *is*
-- `.agents/examples/` — real patterns copied from the codebase, not invented ideal code

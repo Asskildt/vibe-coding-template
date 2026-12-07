@@ -3,8 +3,8 @@
 > Status of the standards the template depends on or follows. Rules for adding and moving rows are
 > in [`README.md`](README.md). Re-check every row each quarter.
 >
-> - **Last verified:** 2026-11-15 (first entry, from the research behind the design-system and
->   structure rules)
+> - **Last verified:** 2026-12-07 for the `web-features` version. Other rows 2026-11-15 (first entry,
+>   from the research behind the design-system and structure rules)
 > - **Switching cost:** Low = delete a file. Medium = days to swap. High = shapes the codebase.
 > - **Source quality:** P = primary (spec, vendor docs, law, registry). S = secondary.
 >   **Unverified** = could not be confirmed. Don't state it as fact.
@@ -14,10 +14,10 @@
 | Standard | Status | Cost | Source | Used in |
 |---|---|---|---|---|
 | WCAG 2.2 AA as target | W3C Recommendation. 2.2 conformance also meets 2.0 and 2.1 | Low | [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) (P) | `design/accessibility.md` |
-| Norwegian ICT accessibility regulation | Private web solutions must meet WCAG 2.0 A and AA (minus 1.2.3 to 1.2.5). Public bodies follow EN 301 549 and need an accessibility statement | Not optional | [Lovdata FOR-2013-06-21-732](https://lovdata.no/dokument/SF/forskrift/2013-06-21-732) (P), [uutilsynet.no](https://www.uutilsynet.no/regelverk/) (P) | `design/accessibility.md` |
+| Norwegian ICT accessibility regulation | Private web solutions must meet WCAG 2.0 A and AA (minus 1.2.3 to 1.2.5). Public bodies follow EN 301 549 and need an accessibility statement | Required when the service falls under the regulation's § 2 | [Lovdata FOR-2013-06-21-732](https://lovdata.no/dokument/SF/forskrift/2013-06-21-732) (P), [uutilsynet.no](https://www.uutilsynet.no/regelverk/) (P) | `design/accessibility.md` |
 | AGENTS.md | Stewarded by the Agentic AI Foundation (Linux Foundation). Plain Markdown, no required fields | Low | [agents.md](https://agents.md/) (P), [Linux Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) (P) | `AGENTS.md` |
 | Agent Skills (`SKILL.md`) | Donated to the Agentic AI Foundation 2026-10-22. Folder with `SKILL.md` plus optional `scripts/`, `references/`, `assets/` | Low to medium | [agentskills.io spec](https://agentskills.io/specification) (P) | `.agents/skills/` |
-| CSS Baseline Widely: `@layer`, container queries, `:has()`, `color-mix()`, `oklch()`, nesting, subgrid | Baseline Widely available | Low | [web-features](https://registry.npmjs.org/web-features) v3.46.0 (P), [web.dev/baseline](https://web.dev/baseline) (P) | `design/tokens.md` |
+| CSS Baseline Widely: `@layer`, container queries, `:has()`, `color-mix()`, `oklch()`, nesting, subgrid | Baseline Widely available | Low | [web-features](https://registry.npmjs.org/web-features) v3.49.0 (P), [web.dev/baseline](https://web.dev/baseline) (P) | `design/tokens.md` |
 | Machine checks for structure and hardcoded values | ESLint, Stylelint, `eslint-plugin-boundaries`, `dependency-cruiser`, `knip` have recent npm releases. For `knip` and `ls-lint` only the version was checked | Low to medium | npm registry (P), [ESLint max-lines](https://eslint.org/docs/latest/rules/max-lines) (P), [Stylelint color-no-hex](https://stylelint.io/user-guide/rules/color-no-hex) (P) | `structure.md`, `design/tokens.md` |
 
 ## Optional (adopt by project tier or need)

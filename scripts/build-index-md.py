@@ -3,8 +3,9 @@
 
 Usage:
   python3 scripts/build-index-md.py          write web/index.md
-  python3 scripts/build-index-md.py --check  exit 1 if web/index.md is out of date, or if a prompt
-                                             names a file or quoted heading that doesn't exist
+  python3 scripts/build-index-md.py --check  exit 1 if web/index.md is out of date, if a prompt
+                                             names a file or quoted heading that doesn't exist, or
+                                             if a path in web/llms.txt doesn't exist
 """
 import html
 import re
@@ -190,6 +191,12 @@ def check_prompts():
     return problems
 
 
+LLMS = ROOT / "web" / "llms.txt"
+LLMS_PATH = re.compile(r"\]\(https://raw\.githubusercontent\.com/Asskildt/vibe-coding-template/main/([^)\s]+)\)")
+def check_llms():
+    """Return problems: paths listed in web/llms.txt that don't exist in the repo."""
+    paths = LLMS_PATH.findall(LLMS.read_text(encoding="utf-8"))
+    return [f"llms.txt: file not found: {p}" for p in paths if not (ROOT / p).is_file()]
 def build():
     conv = Converter()
     conv.feed(SRC.read_text(encoding="utf-8"))
@@ -202,7 +209,7 @@ def main():
     content = build()
     if "--check" in sys.argv[1:]:
         current = OUT.read_bytes().decode("utf-8") if OUT.exists() else None
-        problems = check_prompts()
+        problems = check_prompts() + check_llms()
         if current != content:
             problems.append("web/index.md is out of date. Run: python3 scripts/build-index-md.py")
         print("\n".join(problems))

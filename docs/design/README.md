@@ -16,7 +16,7 @@
 | [`layouts.md`](layouts.md) | Creating a page or screen. Has shell skeletons |
 | [`accessibility.md`](accessibility.md) | Any UI work. It is the correctness floor for every tier |
 | [`seo.md`](seo.md) | Public pages, sharing previews, external links |
-| [`ai-tells.md`](ai-tells.md) | Before shipping a UI change |
+| [`ai-tells.md`](ai-tells.md) | Before shipping a UI change, or writing text users read |
 
 ## Tiers
 

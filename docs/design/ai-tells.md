@@ -1,6 +1,6 @@
 # Avoid AI tells
 
-> Read before shipping a UI change. Part of the [design system](README.md).
+> Read before shipping a UI change, and before writing text that users or visitors read. Part of the [design system](README.md).
 
 Check a UI change against these before shipping. They're the patterns that recur across generated
 interfaces — recognizable precisely because they're the default reach, not a considered choice.
@@ -29,9 +29,25 @@ interfaces — recognizable precisely because they're the default reach, not a c
 - Bounce/elastic easing on dialogs and cards
 - Image scale/rotate on hover, used as decoration rather than purposeful interaction
 
-**Copy** — see the "User-Facing Text — Avoid AI Signals" section in `AGENTS.md`. The same tells
-(em-dash overuse, marketing buzzwords, aphoristic "Not a feature. A platform." cadence) apply to
-interface copy. One source, not duplicated here.
+## Avoid AI signals in user-facing text
+
+Text that humans read (UI error messages, descriptions, generated content) loses credibility with
+language-model tics. Check for these (examples in Norwegian, since that's the user-facing language):
+
+- **Em dash (—)** in prose: use a period, comma, or «og»/«men».
+- **«Ikke bare X, men også Y»** and similar rhetorical pairs.
+- **Rhetorical setups:** «Resultatet? ...», «Hva betyr dette? Jo, ...».
+- **Clichés:** «det er verdt å nevne», «i en verden hvor», «kort sagt», «spiller en viktig rolle».
+- **Overblown qualifiers:** «essensielt», «avgjørende», «robust», «helhetlig».
+- **Marketing buzzwords** and the aphoristic "Not a feature. A platform." cadence.
+- **Reflexive lists of three** when the content has two or four items.
+- **Uniform rhythm:** every sentence the same length and shape. Vary it.
+- **Semicolons** in prose: split into two sentences.
+- **Decorative emoji** in running text.
+
+**Scope:** this list covers text a *user or visitor* reads: UI copy, generated content, public-facing
+docs like the repo `README` and a landing page. It doesn't apply to code comments or internal docs
+like `AGENTS.md` and `docs/*`. "Writing — Precision Over Volume" in `AGENTS.md` applies everywhere.
 
 ## How to check
 

@@ -12,7 +12,8 @@ node_modules/
 # Logs
 *.log
 
-# Workflow artifacts. Only skills, examples and the README under .agents/ are tracked.
+# Workflow artifacts. These rules fit this repo: only skills, examples and the README under
+# .agents/ are tracked. A project that uses .agents/ for other things must adjust them.
 .agents/*
 !.agents/README.md
 !.agents/skills/

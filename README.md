@@ -11,36 +11,20 @@ any code exists, scaled so a weekend script can skip it entirely.
 > `{...}` placeholders. Nothing here runs. It's structure and prose.
 
 ## What's in it
-
-| File / folder | What it is |
-|---------------|-----------|
-| **`AGENTS.md`** | The always-loaded core: working rules, writing and security rules. Kept deliberately short, so everything else loads on demand. |
-| **`docs/planning/`** | A 6-step planning chain (brief → stack → architecture → extension points → milestones → deploy), run *before* coding. Has a skip-it exit for small projects. |
-| **`docs/decisions/`** | ADRs: the long-term memory of *why* a choice was made, so it isn't re-litigated later. |
-| **`docs/code-style.md`** and **`docs/testing.md`** | Code style and naming, test rules and the Definition of Done. Read before writing code or reporting a task as done. |
-| **`docs/backend.md`** | Request flow (route, service, core), performance, state and API-error rules. Read before writing code that hits a database, renders lists or defines API responses. |
-| **`docs/foundations.md`** | Config in one place, logging and errors, one source for the API contract, server versus UI state. Read before adding config, logging, endpoints or data fetching. |
-| **`docs/structure.md`** | Dependency direction, folder width and checks by project size. Read before creating files or crossing module boundaries. |
-| **`docs/design/`** | Design system in three tiers: tokens, components, layout shells with skeletons, accessibility, SEO. Read before building UI. |
-| **`docs/standards/`** | How new standards are adopted, weighted by cost to switch away, plus the watchlist and a quarterly review. |
-| **`docs/deployment.md`** | A short template for how the app is actually published: environments, pipeline, secrets, rollback, who can publish. |
-| **`docs/ai-workflow.md`** | How to work with the agent: roles of agent and human, model routing by capability class, token economy, when to drive step-by-step vs hand off a whole task, and how to delegate to subagents. |
-| **`.agents/`** | Reusable context: `skills/` (procedural knowledge, loaded on demand) and `examples/` (real code from the project). |
-| **`.github/PULL_REQUEST_TEMPLATE.md`** | A PR checklist that keeps docs in sync. The one mechanism that stops context from rotting. |
-
-There is no `CONTRIBUTING.md`. A team with outside contributors can add one. The PR template and `AGENTS.md` already cover agents.
-
-This table is a simplified entry point. For the complete, authoritative file map, see the
-References section at the bottom of [`AGENTS.md`](AGENTS.md). That's the one kept in sync as files
-are added or removed.
-
+- **`AGENTS.md`:** the always-loaded core (working rules, writing and security rules), plus the index of
+  every other file and when to read it. That index is the authoritative file list.
+- **`docs/`:** load-on-demand files: a six-step planning chain with a skip-it exit, ADRs, code, test,
+  backend and structure rules, a design system in three tiers, and how to work with agents.
+- **`.agents/`:** reusable context: `skills/` and `examples/`.
+- **`.github/PULL_REQUEST_TEMPLATE.md`:** a PR checklist that keeps docs in sync.
+There is no `CONTRIBUTING.md`. A team with outside contributors can add one.
 The layout is a direct expression of six context types (Instructions, Knowledge, Memory, Examples,
 Tools, Guardrails). The reasoning and its source are recorded in
 [`docs/decisions/0001-context-engineering-source.md`](docs/decisions/0001-context-engineering-source.md).
 
 ## Start here
 
-The fastest path is to hand one of these to your coding agent. Both point it at this repo so it
+The fastest path is to hand a prompt to your coding agent. It points the agent at this repo so it
 reads the conventions at the source.
 
 **New project:**
@@ -55,43 +39,48 @@ instead of guessing, then fill in the AGENTS.md placeholders. Don't start buildi
 we've agreed on the plan.
 ```
 
-**Existing project:**
-
-```text
-I have an existing project and want to adopt the conventions from
-github.com/Asskildt/vibe-coding-template where they fit. First read the conventions there,
-at least AGENTS.md, docs/adopting.md, docs/design/README.md, docs/ai-workflow.md, and
-docs/planning/README.md. Then read my project properly: not just the top-level files, but the real structure, the main
-modules, config, and any existing docs, so your read is grounded in how it actually works.
-Then talk it through with me: propose which conventions are worth adopting and which don't
-fit, and whether to copy files in (including docs/decisions/) or just borrow ideas. Follow
-docs/adopting.md for the order of work. Don't change anything until we've agreed.
-```
-
+**Existing project:** copy the "Existing project" prompt from the [landing page](https://vibe.asskildt.eu).
+It points your agent at `docs/adopting.md`.
 ## How to use it
-
 1. **Copy the files** into your new project (or use this repo as a GitHub template).
-2. **Decide if you need the planning chain.** Read
+2. **Delete or replace what belongs to this repo:**
+   - `LICENSE`: replace with your project's own.
+   - `web/`, `scripts/`, `.githooks/` and `MAINTAINING.md`: the landing page and its tooling.
+   - `docs/ideas.md`: clear the entries and keep the format.
+   - `docs/decisions/0001-context-engineering-source.md`: keep it if you want the reasoning behind the
+     template, otherwise delete it. Keep `0000-template.md`.
+   - `docs/standards/`: optional. Keep it if you want a routine for adopting standards.
+   - `.gitignore`: the `.agents/` rules fit this repo. If your project uses `.agents/` for other
+     things, adjust them.
+3. **Decide if you need the planning chain.** Read
    [`docs/planning/README.md`](docs/planning/README.md) first. It tells you when to run the chain
    and when to skip it. A weekend script skips. Anything others will maintain goes through it.
-3. **Fill in `AGENTS.md`.** Replace the `{...}` placeholders, delete sections that don't apply, and
+4. **Fill in `AGENTS.md`.** Replace the `{...}` placeholders, delete sections that don't apply, and
    set the owner/date fields. It's meant to be trimmed, not grown.
-4. **Fill in the short templates in `docs/` as the project needs them:** architecture, domain, data
+5. **Fill in the short templates in `docs/` as the project needs them:** architecture, domain, data
    model, API reference. Delete the ones you won't use. Don't leave them as empty shells.
-5. **Keep it in sync.** The rule is simple: docs are code. A change that touches an endpoint, a
+6. **Keep it in sync.** The rule is simple: docs are code. A change that touches an endpoint, a
    page, or a domain flow updates the matching doc in the same session.
-
+## Tool files
+`AGENTS.md` is the single source. Which tools need a separate file (checked against each tool's own
+documentation, 2026-12-07):
+- **Claude Code:** reads `AGENTS.md` directly (v2.1.277 or later) only when the project has no
+  `CLAUDE.md`. With a `CLAUDE.md`, only that file is read, so the one here imports `AGENTS.md` with
+  `@AGENTS.md`. Keep `CLAUDE.md` only if you use Claude Code with an older version, or want other
+  Claude-specific instructions. Check what loaded with `/context all`.
+- **Gemini CLI:** reads `GEMINI.md` by default. `GEMINI.md` imports `AGENTS.md` the same way. The
+  alternative is `"context": { "fileName": "AGENTS.md" }` in `.gemini/settings.json`. Check with
+  `/memory show`.
+- **Codex:** reads `AGENTS.md` directly.
+Delete `CLAUDE.md` and `GEMINI.md` for tools you don't use. Other tools were not checked. Skills
+support varies by tool, see [`.agents/README.md`](.agents/README.md).
 ## Design principles
 
 - **Static vs dynamic is the main tradeoff.** `AGENTS.md` holds only what *every* task needs.
   Everything else loads on demand. Tokens aren't free.
 - **Describe the decision, not the fleeting answer.** Stack, deploy target, and model choices are
   written as decision frameworks, not fixed answers that rot.
-- **Tool-agnostic by default.** `AGENTS.md` is the single source. Codex reads it natively.
-  `CLAUDE.md` and `GEMINI.md` import it with `@AGENTS.md`. Check that it actually loads: `/context`
-  in Claude Code, `/memory show` in Gemini CLI. Skills support varies by tool, see
-  [`.agents/README.md`](.agents/README.md).
-
+- **Tool-agnostic by default.** `AGENTS.md` is the single source. See "Tool files" above.
 ## Language
 
 The template is written in English (it's instructions to a model, and the ecosystem is English).
@@ -107,7 +96,4 @@ notice if you redistribute it. © 2026 M. Asskildt, asskildt.eu
 Landing page: <https://vibe.asskildt.eu>. It lives in `web/`, which is this repo's own site rather
 than part of the template. Don't copy it into your project. Read it as a pattern: it is the real
 example for design tier 1 (theme, tokens, a landing page) in [`docs/design/`](docs/design/README.md).
-
-`web/index.md` is generated from `web/index.html` by `scripts/build-index-md.py`. Enable the
-pre-commit check with `git config core.hooksPath .githooks`. When you copy the template into a
-project, delete `web/`, `scripts/` and `.githooks/` unless you reuse them.
+Maintenance of the site and tooling is described in [`MAINTAINING.md`](MAINTAINING.md).

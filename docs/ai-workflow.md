@@ -29,6 +29,10 @@ don't.** Map the classes to whatever models your tools actually offer in the one
 update *only that table* when a provider ships something new. The routing rules underneath never
 change.
 
+The choice of model itself belongs in the user's global instructions (for example Kiro steering,
+`~/.claude/CLAUDE.md`, or Cursor user rules). The repo owns the benchmark tasks (see "When a new model
+arrives" below).
+
 ### The mapping (the one place that changes)
 
 | Class | Your current model | Notes |
