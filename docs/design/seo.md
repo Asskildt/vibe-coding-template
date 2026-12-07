@@ -32,10 +32,3 @@ reasonably opens in a new tab; a link that's the whole point of the visit doesn'
 back. If you do open in a new tab, pair `target="_blank"` with `rel="noopener"` (security) and warn
 before the click — a visible external-link icon for sighted users, an `aria-label` mentioning "opens
 in a new tab" for screen readers. Neither cue alone covers both audiences.
-
-**Worked example (this template's landing page):** every link funnels the visitor toward one
-destination — the GitHub repo. There's nothing here to return to, so its links stay in the same tab.
-The cue is a plain external-link icon on the primary calls to action, signalling "this leaves the
-site", with no forced new-tab behavior. Same-tab is the browser's expected default, so it needs no
-extra markup.
-

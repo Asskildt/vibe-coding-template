@@ -66,8 +66,6 @@ Once you support it, these are firm:
   without a reload (a `matchMedia` change listener).
 
 Design both modes deliberately. Dark mode is its own set of semantic values, not inverted light.
-`web/index.html` and `web/styles.css` show this pattern working (tier 1). Read them as a pattern,
-not as code to copy.
 
 ## CSS baseline
 

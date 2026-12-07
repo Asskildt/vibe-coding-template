@@ -18,8 +18,9 @@ any code exists, scaled so a weekend script can skip it entirely.
 - **`.agents/`:** reusable context: `skills/` and `examples/`.
 - **`.github/PULL_REQUEST_TEMPLATE.md`:** a PR checklist that keeps docs in sync.
 There is no `CONTRIBUTING.md`. A team with outside contributors can add one.
-The layout is a direct expression of six context types (Instructions, Knowledge, Memory, Examples,
-Tools, Guardrails). The reasoning and its source are recorded in
+The layout follows six context types (Instructions, Knowledge, Memory, Examples, Tools, Guardrails).
+Tools and Guardrails live mostly outside the folder tree (MCP config, hooks). The mapping and its
+source are recorded in
 [`docs/decisions/0001-context-engineering-source.md`](docs/decisions/0001-context-engineering-source.md).
 
 ## Start here
@@ -43,12 +44,10 @@ we've agreed on the plan.
 It points your agent at `docs/adopting.md`.
 ## How to use it
 1. **Copy the files** into your new project (or use this repo as a GitHub template).
-2. **Delete or replace what belongs to this repo:**
+2. **Delete or replace what belongs to this repo.** When you delete a file or folder, also delete its
+   line in "Read on Demand" in `AGENTS.md`:
    - `LICENSE`: replace with your project's own.
    - `web/`, `scripts/`, `.githooks/` and `MAINTAINING.md`: the landing page and its tooling.
-   - `docs/ideas.md`: clear the entries and keep the format.
-   - `docs/decisions/0001-context-engineering-source.md`: keep it if you want the reasoning behind the
-     template, otherwise delete it. Keep `0000-template.md`.
    - `docs/standards/`: optional. Keep it if you want a routine for adopting standards.
    - `.gitignore`: the `.agents/` rules fit this repo. If your project uses `.agents/` for other
      things, adjust them.
@@ -94,6 +93,4 @@ notice if you redistribute it. © 2026 M. Asskildt, asskildt.eu
 ---
 
 Landing page: <https://vibe.asskildt.eu>. It lives in `web/`, which is this repo's own site rather
-than part of the template. Don't copy it into your project. Read it as a pattern: it is the real
-example for design tier 1 (theme, tokens, a landing page) in [`docs/design/`](docs/design/README.md).
-Maintenance of the site and tooling is described in [`MAINTAINING.md`](MAINTAINING.md).
+than part of the template. Don't copy it into your project. Maintenance of the site and tooling is described in [`MAINTAINING.md`](MAINTAINING.md).

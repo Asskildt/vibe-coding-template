@@ -49,9 +49,8 @@ runs this routine. Budget a few hours.
 3. **Look for what is missing.** Search for new standards in the areas the template covers:
    design tokens, CSS, accessibility, agent instruction formats, agent skills, MCP, and code-
    structure tooling. Add candidates to "Watching" with the primary source.
-4. **Apply adopted changes** to the template docs in the same change. Keep `web/index.html`,
-   `web/llms.txt`, the file table in `README.md` and the references in `AGENTS.md` in sync (see
-   "Traps" in `AGENTS.md`), and regenerate `web/index.md` with `scripts/build-index-md.py`.
+4. **Apply adopted changes** to the docs in the same change, including the references in
+   `AGENTS.md`.
 5. **Check links and versions** quoted in the template still resolve and are current.
 6. **Update the dates** at the top of this file and in the watchlist.
 
@@ -63,7 +62,7 @@ costly to reverse, or as a line in the watchlist when it isn't.
 Paste this into your agent to run the routine above.
 
 ```text
-I want to run the quarterly standards review from github.com/Asskildt/vibe-coding-template. Read docs/standards/README.md and docs/standards/watchlist.md in my project. The originals are at https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/standards/README.md and https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/standards/watchlist.md. Re-check every row in the watchlist against its primary source on the web, not from memory. Mark anything you can't confirm as unverified. Propose which rows to move between Adopted, Optional, Watching and Rejected using the switching-cost rule, with a one-line reason for each. Then search for new standards in the areas the template covers and suggest candidates. Show me the proposed changes before you edit any file in my project.
+I want to run the quarterly standards review. Read docs/standards/README.md and docs/standards/watchlist.md. Re-check every row in the watchlist against its primary source on the web, not from memory. Mark anything you can't confirm as unverified. Propose which rows to move between Adopted, Optional, Watching and Rejected using the switching-cost rule, with a one-line reason for each. Then search for new standards in the areas the template covers and suggest candidates. Show me the proposed changes before you edit any file.
 ```
 
 ## Where adopted standards end up
