@@ -247,6 +247,7 @@ of contents. `docs/design/` and `docs/standards/` already have their own.}
 - `docs/architecture.md` (layers, modules), `docs/domain.md` (terms, business rules), `docs/data-model.md`, `docs/api-reference.md` — short templates, filled in and kept current as the project grows. `docs/deployment.md` — how the app is actually published (the living counterpart of `planning/05-deploy-strategy.md`)
 - `docs/ai-workflow.md` — roles of agent and human, model routing by capability class, token economy, conductor vs orchestrator, delegating to subagents
 - `docs/decisions/` — ADRs ("why X over Y"), starting with the context-engineering source
+- `docs/ideas.md` — parked ideas with a reason and a condition; reviewed in the quarterly review
 - `docs/traps.md` / `docs/known-limitations.md` — moved out of this file when those sections grow
 - Described under "Read on Demand": `docs/code-style.md`, `docs/testing.md`, `docs/backend.md`, `docs/structure.md`, `docs/adopting.md`, `docs/security.md`, `docs/design/` (with `tokens.md`, `components.md`, `layouts.md`, `accessibility.md`, `seo.md`, `ai-tells.md`), `docs/standards/` (with `watchlist.md`)
 

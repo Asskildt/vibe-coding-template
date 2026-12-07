@@ -29,3 +29,4 @@ Don't reshape the project in one pass. Work in small steps, each one reviewable 
 Model choice belongs in the user's global instructions (for example Kiro steering, `~/.claude/CLAUDE.md`, or Cursor user rules), while the repo owns the benchmark tasks (see "When a new model arrives" in `docs/ai-workflow.md`).
 
 For UI values, see "Migrating an existing UI" in `docs/design/tokens.md`.
+The entries in `docs/ideas.md` are the template's own. Clear them when the template is adopted and keep the format.
