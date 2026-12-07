@@ -135,6 +135,7 @@ Moved out of this file (rule 13). Read the file when the task matches:
 - Before building or changing UI: `docs/design/README.md` (tiers and your system), then the file for the task: `tokens.md` (tokens, themes), `components.md`, `layouts.md` (page shells and skeletons), `accessibility.md`, `ai-tells.md`. Public pages also `seo.md`.
 - Before adopting a new standard, format or tool, and at the quarterly review: `docs/standards/README.md` (weigh by cost to switch away) and `docs/standards/watchlist.md`.
 - Before changing the database schema: `.agents/skills/migrate-database/SKILL.md` (steps and migration-pipeline traps). Only if the project has a database. The skill ships as an example: fill it in, or delete it together with this line.
+- Before building a feature that calls a language model: `docs/ai-features.md` (smallest mechanism, structured output, traceability, prompt injection). Only if the project has such features.
 - Before putting a number, date, quote or named institution in a doc or on the site: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
 
 ---

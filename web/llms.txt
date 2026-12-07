@@ -22,6 +22,7 @@ The HTML page at https://vibe.asskildt.eu/ is canonical. The markdown version ha
 - [docs/security.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/security.md): Security rules for projects on Firebase or Supabase
 - [docs/deployment.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/deployment.md): How the app is actually published: environments, pipeline, secrets, rollback
 - [docs/ai-workflow.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/ai-workflow.md): Roles of agent and human, model routing, token economy, conductor versus orchestrator, and delegating to subagents
+- [docs/ai-features.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/ai-features.md): Rules for features that call a language model: smallest mechanism, structured output, traceability, prompt injection
 - [docs/ideas.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/ideas.md): Parked ideas, each with why it is not taken in now and what would make it relevant
 - [docs/planning/README.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/planning/README.md): When the planning chain applies, and when to skip it
 - [.agents/skills/verify-sources/SKILL.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/.agents/skills/verify-sources/SKILL.md): Source checks for factual claims

@@ -13,13 +13,6 @@ Reviewed together with the quarterly review (see `docs/standards/README.md`). Wh
 
 ---
 
-## Principles for AI features in products
-
-- **Idea and source:** Build AI features by principles such as using an agent only where reasoning is needed, doing calculations in code, validating structured output, and having a set of known-correct answers before building. External input.
-- **Date:** 2026-12-07
-- **Why not now:** The template is about how to work with agents, not about what to build.
-- **Becomes relevant when:** Several projects that use the template have needed it. Logging of model input must then match `docs/foundations.md`.
-
 ## Programming language recommendation
 
 - **Idea and source:** Recommend a language in the template. External input.
