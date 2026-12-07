@@ -31,6 +31,13 @@ modules/a   →   modules/b    only through b's public export (index file)
 - **Optional features** (billing, email, analytics, an integration) are modules that depend on
   `core/`. `core/` never imports them. Removing a feature is deleting its folder plus the one line
   that registers it.
+- **Experiments.** An experiment is a concept you haven't decided to keep. It isn't a module yet.
+  It lives in one folder and is wired in with one line. Nothing else imports from the folder. It
+  may use `core/` but never change it. It ends one of two ways: it moves in as a module with tests
+  and docs, or it is deleted (folder and line, rule 10). Database changes and migrations don't
+  disappear with the folder. In tier A, keep the experiment on a branch and don't merge it until
+  it is decided. Enforcement follows the tier: a `no-restricted-imports` rule against imports from
+  the folder in B, `knip` in C.
 - **Frontend:** the same direction. `components/ui/` and `lib/` import nothing from pages or
   domain components. Pages import components, never the other way. See
   [`design/components.md`](design/components.md).
