@@ -3,10 +3,10 @@
 > Read before shipping a UI change, and before writing text that users or visitors read. Part of the [design system](README.md).
 
 Check a UI change against these before shipping. They're the patterns that recur across generated
-interfaces — recognizable precisely because they're the default reach, not a considered choice.
+interfaces, recognizable precisely because they're the default reach, not a considered choice.
 
 **Color**
-- Purple/violet gradients, cyan-on-dark — the generic "AI palette"
+- Purple/violet gradients, cyan-on-dark: the generic "AI palette"
 - Cream/beige background reached for as the "safe tasteful" default
 - Gradient text on headings or numbers
 - Dark mode with glowing colored shadows as decoration
@@ -18,7 +18,7 @@ interfaces — recognizable precisely because they're the default reach, not a c
 - Inter / Geist / Space Grotesk used by default rather than by deliberate choice
 
 **Layout & components**
-- Thick colored border on one side of a rounded card (the "side-tab" — the single most recognizable tell)
+- Thick colored border on one side of a rounded card (the "side-tab": the single most recognizable tell)
 - Cards nested inside cards inside cards
 - A rounded icon tile above a heading in every feature block
 - Identical card grids (icon + heading + short text) repeated without variation
@@ -34,7 +34,7 @@ interfaces — recognizable precisely because they're the default reach, not a c
 Text that humans read (UI error messages, descriptions, generated content) loses credibility with
 language-model tics. Check for these (examples in English; the same patterns appear in any language):
 
-- **Em dash (—)** in prose: use a period, comma, or "and"/"but".
+- **Em dash (—)** in prose, in every document: use a period, comma, or "and"/"but".
 - **"Not just X, but Y"** and similar rhetorical pairs.
 - **Rhetorical setups:** "The result? ...", "What does this mean? Well, ...".
 - **Clichés:** "it's worth noting", "in a world where", "in short", "plays a crucial role".
@@ -47,7 +47,7 @@ language-model tics. Check for these (examples in English; the same patterns app
 
 **Scope:** this list covers text a *user or visitor* reads: UI copy, generated content, public-facing
 docs like the repo `README` and a landing page. It doesn't apply to code comments or internal docs
-like `AGENTS.md` and `docs/*`. "Writing — Precision Over Volume" in `AGENTS.md` applies everywhere.
+like `AGENTS.md` and `docs/*`, except the em dash rule, which covers all prose. "Writing: Precision Over Volume" in `AGENTS.md` applies everywhere.
 
 ## How to check
 

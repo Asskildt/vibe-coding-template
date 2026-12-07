@@ -22,13 +22,13 @@ canonical URL, `lang`, JSON-LD and server-rendered content are in the [accessibi
 
 ## Links: new tab or same tab
 
-Opening external links in a new tab is a UX/product choice, not an accessibility best practice — the
+Opening external links in a new tab is a UX/product choice, not an accessibility best practice, the
 accepted guidance (WCAG 3.2.5, an AAA criterion) only requires that changes of context happen on
 user request, or that there is a way to turn them off ([W3C](https://www.w3.org/WAI/WCAG22/Understanding/change-on-request.html)). So decide it deliberately:
 
-**Open in a new tab when the user is likely not done with your site — not by a blanket rule.** A
+**Open in a new tab when the user is likely not done with your site, not by a blanket rule.** A
 link that continues their journey elsewhere (a linked repo they'll return from, a reference doc)
 reasonably opens in a new tab; a link that's the whole point of the visit doesn't need to bring them
 back. If you do open in a new tab, pair `target="_blank"` with `rel="noopener"` (security) and warn
-before the click — a visible external-link icon for sighted users, an `aria-label` mentioning "opens
+before the click: a visible external-link icon for sighted users, an `aria-label` mentioning "opens
 in a new tab" for screen readers. Neither cue alone covers both audiences.

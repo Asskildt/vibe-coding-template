@@ -1,4 +1,4 @@
-# `.agents/` — reusable context
+# `.agents/`: reusable context
 
 This folder holds two of the six context types from
 [`../docs/decisions/0001-context-engineering-source.md`](../docs/decisions/0001-context-engineering-source.md):

@@ -1,4 +1,4 @@
-# Backend Rules — Performance, Data & Agent-Navigable APIs
+# Backend Rules: Performance, Data & Agent-Navigable APIs
 
 > Read it before writing code that hits a database, renders
 > lists, or defines API responses and errors. The list-fetching and state rules apply to the
@@ -27,34 +27,34 @@ concrete cases show what it must handle (rule 4). Folder layout and dependency d
 
 ---
 
-## Performance — Concrete Rules
+## Performance: Concrete Rules
 The numbers and absolute rules here are defaults. The project sets its own values.
 
 Follow these for all new code that hits a database or renders lists.
 
-1. **Max 2 DB calls per route.** Independent queries run in parallel with `Promise.all` — never wait on one before starting the next if they don't depend on each other.
+1. **Max 2 DB calls per route.** Independent queries run in parallel with `Promise.all`: never wait on one before starting the next if they don't depend on each other.
 2. **Never N+1.** Never fetch data inside a loop. Collect the IDs, fetch in one query, build a `Map`.
 3. **No per-row relation loading in lists.** If a list needs a summary from a child table, fetch it as one batch query with a hard cap per parent. Full relations only in detail endpoints.
-4. **Always paginate with a hard cap.** `{ data, pagination: { total, limit, offset, hasMore } }`. Cap e.g. 200 for CRUD, 500 for reports. Use one shared pagination helper — no home-grown variants.
+4. **Always paginate with a hard cap.** `{ data, pagination: { total, limit, offset, hasMore } }`. Cap e.g. 200 for CRUD, 500 for reports. Use one shared pagination helper: no home-grown variants.
 5. **Select only the columns you need.** `select({ ... })`, not `select()` (SELECT *) in heavy queries.
 6. **Lookups outside loops.** Known constants and lookup values are fetched once before the loop.
-7. **Header + lines in the same transaction.** Never create a parent and its children in two separate inserts — a failure on the children leaves an orphaned parent.
+7. **Header + lines in the same transaction.** Never create a parent and its children in two separate inserts: a failure on the children leaves an orphaned parent.
 8. **Idempotent import.** Data that may contain duplicates is imported with `ON CONFLICT DO NOTHING`, not try/catch per row. Batch everything that comes from a file.
 
 **Frontend variant (lists):** a per-item data hook is never called inside a component rendered
-in a list — that fires N calls. Batch-fetch at the list level and pass down as props. Verify in
+in a list: that fires N calls. Batch-fetch at the list level and pass down as props. Verify in
 the Network tab that the number of calls doesn't grow linearly with the item count.
 
 **Precision:** don't sum money or physical quantities as `float`. Use integers (the smallest unit,
-e.g. cents or grams) or a decimal library. A unit always follows its value — a number without a
+e.g. cents or grams) or a decimal library. A unit always follows its value: a number without a
 unit is meaningless.
 
 ---
 
 ## Data & State
 
-- **Server state:** {React Query / useFetch / …} — cache with a sensible stale time.
-- **Global state:** {Context / Pinia / composables} — only when needed.
+- **Server state:** {React Query / useFetch / …}: cache with a sensible stale time.
+- **Global state:** {Context / Pinia / composables}: only when needed.
 - **Local state:** component-local.
 - **API contract:** standardize responses and errors. Never return raw exceptions or stack traces to the client. Single source and generation: `foundations.md`.
 
@@ -71,10 +71,10 @@ Build so an AI agent can understand and operate the system without guessing. Inc
 
 ### Error Messages Are Instructions, Not Notices
 An error should tell the next attempt what to do. Include:
-- `code` — machine-readable (SCREAMING_SNAKE_CASE)
-- `message` — what went wrong, with concrete numbers
-- `hint` — what the agent should do to fix it (endpoint to call, value to use, action to take)
-- `allowedValues` / `affectedField` — when the error is caused by an invalid value
+- `code`: machine-readable (SCREAMING_SNAKE_CASE)
+- `message`: what went wrong, with concrete numbers
+- `hint`: what the agent should do to fix it (endpoint to call, value to use, action to take)
+- `allowedValues` / `affectedField`: when the error is caused by an invalid value
 
 ```json
 { "error": {
@@ -87,7 +87,7 @@ An error should tell the next attempt what to do. Include:
 
 Make `hint` required at the type level if possible, so the compiler catches errors that lack it.
 
-### Predictable Patterns — No Exceptions
+### Predictable Patterns: No Exceptions
 These are defaults too. Change them once, in the project, and keep them uniform.
 - All list endpoints: the same pagination wrapper.
 - All errors: the same `error` shape.
@@ -99,6 +99,6 @@ Markdown everywhere. Complete OpenAPI spec available in one call. Examples in ev
 
 ### Agent Identity and Traceability
 Actions performed by an agent are traceable (`createdByAgentId`, a separate marker in the audit log).
-An agent never performs an irreversible action without an explicitly configured autonomy level — the default is "suggest".
+An agent never performs an irreversible action without an explicitly configured autonomy level: the default is "suggest".
 
 The UI side of agent-navigability (accessible controls, state in the URL, `llms.txt`, markdown versions) lives in `docs/design/accessibility.md`.

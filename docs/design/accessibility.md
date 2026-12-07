@@ -9,7 +9,7 @@ Don't state a legal status from memory (rule 3). WCAG 3 is a Working Draft: foll
 
 ## Baseline
 
-This is a correctness bar, not a feature decision — the same category as the Security section in
+This is a correctness bar, not a feature decision, the same category as the Security section in
 `AGENTS.md`. It's cheap to get right from the start and expensive to retrofit. The practices below
 serve three readers at once: someone with a screen, someone using a screen reader, and a crawler or
 agent parsing the page without rendering it at all. Browser agents mostly read the accessibility

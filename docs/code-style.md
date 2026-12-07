@@ -1,7 +1,7 @@
 # Code style
 
 > Read before writing or reviewing code. Short rules that apply to every task are in `AGENTS.md`
-> (Working Rules, "Code — Proportional Diffs"). Examples assume a TypeScript stack: adapt them to
+> (Working Rules, "Code: Proportional Diffs"). Examples assume a TypeScript stack: adapt them to
 > yours.
 
 ## TypeScript
@@ -20,7 +20,7 @@ Numbers and absolute rules in this file are defaults. The project sets its own.
 - **Constants:** UPPER_SNAKE_CASE
 
 ## Thin Routes / Thin Components
-Projects with a backend: routes parse input, call the service, return the result — no db calls directly in route files.
+Projects with a backend: routes parse input, call the service, return the result: no db calls directly in route files.
 Components rendered in lists receive data as props, they don't fetch it themselves (see `docs/backend.md`).
 
 ## Refactoring and cleanup

@@ -56,7 +56,7 @@
   </script>
 
   <!-- Structured data (JSON-LD). SoftwareSourceCode fits a code template better than
-       WebSite/Article — the page is about a reusable code artifact, not an editorial piece. -->
+       WebSite/Article, the page is about a reusable code artifact, not an editorial piece. -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -135,7 +135,7 @@
           <button class="copy" type="button" data-copy="p-writing" aria-describedby="l-writing">Copy prompt</button>
         </div>
         <div class="prompt-body">
-          <pre id="p-writing">I want the writing rules from github.com/Asskildt/vibe-coding-template. Read the section "Writing — Precision Over Volume" in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/AGENTS.md and the section "Avoid AI signals in user-facing text" in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/ai-tells.md. Then put the rules where your instructions live. In a coding agent, add them to my project's AGENTS.md or CLAUDE.md. In a chat assistant, condense them into custom instructions that fit the character limit: keep the rules, drop the explanations. The examples in the AI-signal list are English, so adapt them to my language. Show me the result before you save or add anything.</pre>
+          <pre id="p-writing">I want the writing rules from github.com/Asskildt/vibe-coding-template. Read the section "Writing: Precision Over Volume" in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/AGENTS.md and the section "Avoid AI signals in user-facing text" in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/ai-tells.md. Then put the rules where your instructions live. In a coding agent, add them to my project's AGENTS.md or CLAUDE.md. In a chat assistant, condense them into custom instructions that fit the character limit: keep the rules, drop the explanations. The examples in the AI-signal list are English, so adapt them to my language. Show me the result before you save or add anything.</pre>
         </div>
         <button class="prompt-expand" type="button" aria-expanded="false" aria-controls="p-writing" aria-describedby="l-writing">Expand</button>
       </div>
@@ -146,7 +146,7 @@
           <button class="copy" type="button" data-copy="p-code" aria-describedby="l-code">Copy prompt</button>
         </div>
         <div class="prompt-body">
-          <pre id="p-code">I want the code discipline rules from github.com/Asskildt/vibe-coding-template, then a check of my codebase against them. First, read the section "Code — Proportional Diffs" and Working Rules 2 ("Stop instead of hammering"), 4 ("Simplicity first"), 5 ("Cohesive files") and 10 ("Replace means delete") in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/AGENTS.md, and https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/structure.md. Compare them with the instruction file I already use, then propose adding only what is missing or conflicts with mine. Second, read my actual folders and imports. Report where core code imports from feature modules, where a module reaches into another module's internal files, folders with 10 or more files at the same level, and files over roughly 300 lines, worst first. Also flag the opposite: tiny files with no responsibility of their own. Don't change anything until we've agreed.</pre>
+          <pre id="p-code">I want the code discipline rules from github.com/Asskildt/vibe-coding-template, then a check of my codebase against them. First, read the section "Code: Proportional Diffs" and Working Rules 2 ("Stop instead of hammering"), 4 ("Simplicity first"), 5 ("Cohesive files") and 10 ("Replace means delete") in https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/AGENTS.md, and https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/structure.md. Compare them with the instruction file I already use, then propose adding only what is missing or conflicts with mine. Second, read my actual folders and imports. Report where core code imports from feature modules, where a module reaches into another module's internal files, folders with 10 or more files at the same level, and files over roughly 300 lines, worst first. Also flag the opposite: tiny files with no responsibility of their own. Don't change anything until we've agreed.</pre>
         </div>
         <button class="prompt-expand" type="button" aria-expanded="false" aria-controls="p-code" aria-describedby="l-code">Expand</button>
       </div>

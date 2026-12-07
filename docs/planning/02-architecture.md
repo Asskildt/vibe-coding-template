@@ -1,11 +1,11 @@
-# 02 — Architecture sketch
+# 02: Architecture sketch
 
 > **Rough, and expected to change.** This is a first sketch made before code exists. It *will* be
-> wrong in places — that's fine, that's what sketches are for.
+> wrong in places. That's fine, that's what sketches are for.
 >
 > **This is not `docs/architecture.md`.** That file is the living truth, kept current as the code
 > evolves. This one is frozen at planning time and read as "what we thought going in". Don't confuse
-> the two, and don't update this one after coding starts — update the living one instead.
+> the two, and don't update this one after coding starts. Update the living one instead.
 >
 > - **Owner:** {name / role}
 > - **Last updated:** {YYYY-MM-DD}
@@ -13,10 +13,10 @@
 ## Modules and boundaries
 
 {The main pieces and what each is responsible for. One line each. A boundary is where one module
-stops knowing about another's internals — name those explicitly.}
+stops knowing about another's internals. Name those explicitly.}
 
-- {`module-a` — responsibility}
-- {`module-b` — responsibility}
+- {`module-a`: responsibility}
+- {`module-b`: responsibility}
 
 ## Data layers
 
@@ -36,5 +36,5 @@ pretending the sketch is complete.}
 
 ---
 
-Next: **[03-extension-points.md](03-extension-points.md)** — where might this need to grow, and how
+Next: **[03-extension-points.md](03-extension-points.md)**: where might this need to grow, and how
 do we leave room without over-building?

@@ -1,4 +1,4 @@
-# NNNN — {Short title of the decision}
+# NNNN: {Short title of the decision}
 
 - **Status:** {Proposed | Accepted | Superseded by NNNN}
 - **Date:** {YYYY-MM-DD}

@@ -14,7 +14,7 @@ all modules. Request flow: [`backend.md`](backend.md).}
 ## Modules
 {One line each: name, responsibility, public export.}
 
-- {`module-a` — responsibility}
+- {`module-a`: responsibility}
 
 ## Where things live
 {Where config, auth, logging, errors and the API contract sit. Rules: [`foundations.md`](foundations.md).}

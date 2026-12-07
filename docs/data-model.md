@@ -5,7 +5,7 @@
 ## Entities
 {One line per entity: what it is, its owner column (`tenantId`/`userId`) and its source of truth.}
 
-- {`Entity` — description}
+- {`Entity`: description}
 
 ## Relations
 {Parent → child, with cardinality.}

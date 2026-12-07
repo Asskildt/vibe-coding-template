@@ -13,7 +13,7 @@ test when you fix a bug a test would have caught. Test behavior, not implementat
 - **No checkmark without proof.** A roadmap item is marked done only when a test or runnable command proves it. Written-but-unverified code is not done.
 
 ## Definition of Done
-A task is done when all of this holds — not before:
+A task is done when all of this holds, not before:
 
 - [ ] Code compiles / builds without errors (`{npm run build}`), if the project has a build step
 - [ ] Existing tests are green (`{npm run test:run}`)
@@ -24,4 +24,4 @@ A task is done when all of this holds — not before:
 ## What Not to Spend Time On
 - **Don't run type-check/build after every file.** Run it *once* when all changes are done.
 - **Don't start the dev server.** It blocks, and the user runs it themselves.
-- **Don't verify that something "looks right".** Verify that it compiles and the tests are green. Leave visual judgment to the user — it's faster for a human. Agents don't take screenshots by default. The PR lists 3 to 5 things the human should check visually. (Reading output to debug *logic* is still fine.)
+- **Don't verify that something "looks right".** Verify that it compiles and the tests are green. Leave visual judgment to the user: it's faster for a human. Agents don't take screenshots by default. The PR lists 3 to 5 things the human should check visually. (Reading output to debug *logic* is still fine.)

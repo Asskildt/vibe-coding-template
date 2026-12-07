@@ -6,7 +6,7 @@
 > line under "Read on Demand" in `AGENTS.md`.
 ## When to use
 
-When the schema changes. Do not hand-write SQL migrations — generate, review, then run.
+When the schema changes. Do not hand-write SQL migrations: generate, review, then run.
 
 ## Steps
 
@@ -18,7 +18,7 @@ When the schema changes. Do not hand-write SQL migrations — generate, review, 
 
 ## Traps
 
-- {Raw SQL must live in `drizzle/` or the migration never runs — with no error. If a migration
+- {Raw SQL must live in `drizzle/` or the migration never runs, with no error. If a migration
   "did nothing", check the file location first.}
 - {A renamed column is generated as drop + add, which loses data. Edit the migration to a rename
   by hand when that happens.}
@@ -26,8 +26,8 @@ When the schema changes. Do not hand-write SQL migrations — generate, review, 
 ## Verify
 
 - {The migration appears in the migrations table.}
-- Existing tests are green (`{npm run test:run}`) — schema changes break queries silently otherwise.
+- Existing tests are green (`{npm run test:run}`): schema changes break queries silently otherwise.
 
 ## Related
 
-- `docs/data-model.md` — what the schema *means*, as opposed to how to change it.
+- `docs/data-model.md`: what the schema *means*, as opposed to how to change it.

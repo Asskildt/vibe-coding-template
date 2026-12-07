@@ -1,4 +1,4 @@
-# 0001 — Context engineering: the source and the six context types
+# 0001: Context engineering, the source and the six context types
 
 - **Status:** Accepted
 - **Date:** 2026-08-30
@@ -6,7 +6,7 @@
 ## Context
 
 This template splits agent context into a small always-loaded core (`AGENTS.md`) and a larger set
-of load-on-demand files (`docs/`, `.agents/`). That split is not arbitrary — it comes from a
+of load-on-demand files (`docs/`, `.agents/`). That split is not arbitrary: it comes from a
 specific framing of what "context" is made of. This ADR records the source so the reasoning never
 has to be reconstructed or guessed at later.
 
@@ -47,7 +47,7 @@ lives in this repo. Each type maps to a concrete location:
 | **Guardrails**   | Hooks / lint rules + the Security section of `AGENTS.md` | Enforced automatically where possible. |
 
 The single most important consequence: **static vs dynamic is the primary tradeoff.** `AGENTS.md`
-holds only what every task needs. Everything else is dynamic — loaded via a link, a `docs/` file,
+holds only what every task needs. Everything else is dynamic, loaded via a link, a `docs/` file,
 or a skill, only when the task actually requires it. This is the "progressive disclosure" pattern
 from the report, and it's what rule 13 in `AGENTS.md` enforces in practice.
 
@@ -58,7 +58,7 @@ from the report, and it's what rule 13 in `AGENTS.md` enforces in practice.
 - Other planning and context files reference *this* document instead of restating the six types, so
   the premise lives in one place and doesn't drift.
 - If the mapping proves wrong for a given project (e.g. a tool that ships its own skills mechanism),
-  that's a new ADR superseding or amending this one — not a silent edit.
+  that's a new ADR superseding or amending this one, not a silent edit.
 
 ## Alternatives considered
 
