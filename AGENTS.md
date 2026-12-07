@@ -69,7 +69,7 @@ These apply to every task.
 ## Directory Structure
 
 > An *example* layout; replace it with your real one. The template's own files are listed under
-> References.
+> "Read on Demand".
 
 {Show the actual structure with one line of explanation per folder. Keep it readable on one screen.}
 
