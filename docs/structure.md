@@ -8,7 +8,8 @@ The goal: a person or an agent opens the repo, reads the folder names, and knows
 belongs and what it may depend on, without reading the code first.
 
 ## Example layout
-An example; replace it with the project's real one.
+An example; replace it with the project's real one. Other architecture patterns:
+[`planning/02-architecture.md`](planning/02-architecture.md).
 ```
 backend/src/
 ├── index.ts                # Entry point and global router
