@@ -118,7 +118,7 @@ goal is text people read to the end.
 - **Say each point once.** Cut sentences that announce ("Here is ..."), restate, or summarize what was just said.
 - **Concrete over general.** A number, name, path or example: not "faster", but "800 ms → 120 ms".
 - **Assessments: problems first, plainly.** No praise padding around the findings.
-- **Stop when done.** No closing summary, no "let me know if ...", no offers of further variants. Don't narrate process or list your changes unless asked.
+- **Stop when done.** No closing summary, no "let me know if ...", no offers of further variants. The commit question in rule 1 is the one exception. Don't narrate process or list your changes unless asked.
 - **Length and structure follow content.** A short question gets a short answer. No fixed template; scannable headings only in longer docs.
 - **Editing someone else's text: change only what was asked.** A language wash fixes errors and keeps the author's words, rhythm and quirks. It is not a rewrite.
 - **Cut pass before finishing.** Reread the diff and the text, and delete what the task or the reader doesn't need.

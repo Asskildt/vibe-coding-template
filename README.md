@@ -32,8 +32,9 @@ reads the conventions at the source.
 
 ```text
 I want to start a new project (roughly: what it is). Use
-github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, then read
-AGENTS.md and docs/planning/README.md. Before any code, ask me what you need to understand
+github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, but leave out
+web/, scripts/, .githooks/ and MAINTAINING.md, and delete their lines in "Read on Demand"
+in AGENTS.md. Then read AGENTS.md and docs/planning/README.md. Before any code, ask me what you need to understand
 the project: the goal, who it's for, the constraints. Decide with me whether it needs the
 planning chain (it has a skip-it threshold). Walk me through the planning one step at a time
 instead of guessing, then fill in the AGENTS.md placeholders. Don't start building until
@@ -44,13 +45,13 @@ we've agreed on the plan.
 It points your agent at `docs/adopting.md`.
 
 Want other parts of the template, such as the writing rules or the testing rules? Pick a whole theme
-or single areas in the [prompt builder](https://vibe.asskildt.eu/#prompt-builder), choose build or
-review, and copy one combined prompt.
+or single areas in the [prompt builder](https://vibe.asskildt.eu/#prompt-builder) and copy one
+combined prompt.
+
 ## How to use it
 1. **Copy the files** into your new project (or use this repo as a GitHub template).
-2. **Delete or replace what belongs to this repo.** When you delete a file or folder, also delete its
-   line in "Read on Demand" in `AGENTS.md`:
-   - `LICENSE`: replace with your project's own.
+2. **Leave out what belongs to this repo.** When you leave out or delete a file or folder, also
+   delete its line in "Read on Demand" in `AGENTS.md`:
    - `web/`, `scripts/`, `.githooks/` and `MAINTAINING.md`: the landing page and its tooling.
    - `docs/standards/`: optional. Keep it if you want a routine for adopting standards.
    - `.gitignore`: the `.agents/` rules fit this repo. If your project uses `.agents/` for other
@@ -61,7 +62,9 @@ review, and copy one combined prompt.
 4. **Fill in `AGENTS.md`.** Replace the `{...}` placeholders, delete sections that don't apply, and
    set the owner/date fields. It's meant to be trimmed, not grown.
 5. **Fill in the short templates in `docs/` as the project needs them:** architecture, domain, data
-   model, API reference. Delete the ones you won't use. Don't leave them as empty shells.
+   model, API reference. Delete the ones you won't use. Documents that describe the project are
+   filled in or deleted, never left as empty shells. Templates for later entries, such as
+   `docs/decisions/0000-template.md` and `docs/ideas.md`, stay.
 6. **Keep it in sync.** The rule is simple: docs are code. A change that touches an endpoint, a
    page, or a domain flow updates the matching doc in the same session.
 ## Tool files

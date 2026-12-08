@@ -3,11 +3,11 @@
 > Rules for projects that build features calling a language model. For how to work *with* a coding
 > agent, see `ai-workflow.md`. Read before building such a feature.
 
-Agents were never the hard part. Knowing where they don't belong was.
+The hard part of an AI feature is deciding where a model does not belong. Most of the work in a product is better done by ordinary code.
 
 1. **Use the smallest mechanism that solves the task.**
    - Rules or decision tables in code first (DMN where it is the standard). If you know the steps, write them as ordinary code. Trade-off: cheaper, faster and repeatable, but fixed.
-   - For a closed question that needs judgment, a classification or scoring model that answers with a label from a fixed list, a score or a probability, plus how sure it is. Code decides from thresholds and rules. The model only judges.
+   - For a closed question that needs judgment, use a judgment model: a classification or scoring model, separate from a general chat model. It answers with a typed result (a label from a fixed list, a score or a probability) and how sure it is. Code decides from thresholds and rules. The model only judges.
    - A general model or agent only where free reasoning is needed.
    - Steps that don't depend on each other can run in parallel.
 2. **Fetch known data in code.** If the model will always need a record, fetch it and pass it in. Tool protocols such as MCP fit when the model must decide what to look up.

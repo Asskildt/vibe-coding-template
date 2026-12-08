@@ -33,7 +33,8 @@ If it's none of these (a one-off, or something you'd *explain* rather than *do*)
 name and description automatically, about 100 tokens per skill. As a rule of thumb, with under five
 or six procedures, or procedures needed rarely, a file in `docs/` is simpler: the always-loaded
 cost buys little when the skill seldom triggers. Reach for `.agents/skills/` when procedures are
-needed often, not before.
+needed often, not before. The template's own `verify-sources` skill is an exception: it is
+procedural and `AGENTS.md` points to it from "Read on Demand".
 
 ## How loading works
 

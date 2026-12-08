@@ -16,14 +16,14 @@
 
 ## Pre-commit hook
 
-`.githooks/pre-commit` runs the `--check` above when `web/`, `AGENTS.md` or `docs/` change. Enable it
+`.githooks/pre-commit` runs the `--check` above when `web/index.html`, `web/index.md`, `web/llms.txt`, `AGENTS.md` or `docs/` change. Enable it
 with `git config core.hooksPath .githooks`.
 
 ## Quarterly review
 
 - `docs/standards/`: re-check every row in `watchlist.md` against its primary source. The prompt is in
   `docs/standards/README.md`.
-- After adopted changes, keep `web/index.html`, `web/llms.txt`, the file table in `README.md` and the
+- After adopted changes, keep `web/index.html`, `web/llms.txt`, the list in `README.md` and the
   references in `AGENTS.md` in sync, and regenerate `web/index.md` with `scripts/build-index-md.py`.
 - Parked ideas below: take up an idea whose condition is met, and delete one that no longer applies.
 
@@ -70,7 +70,7 @@ The template's own parked ideas, in the format of `docs/ideas.md`.
 - **Why not now:** `code-style.md` says the examples assume a TypeScript stack, and examples in several languages would add text to every project.
 - **Becomes relevant when:** A project on another stack finds the rules hard to translate.
 ### Local instruction file per repo
-- **Idea and source:** A personal, uncommitted instruction file per repo, for example `AGENTS.local.md`, next to a global file in the home folder and the repo's `AGENTS.md`. Source: Løkensgard, "A Chief of Staff, a Swarm of Agents and Me", Intility Engineering, <https://engineering.intility.com/article/a-chief-of-staff-a-swarm-of-agents-and-me.md>. Research in `.agents/tasks/intility/research.md`.
+- **Idea and source:** A personal, uncommitted instruction file per repo, for example `AGENTS.local.md`, next to a global file in the home folder and the repo's `AGENTS.md`. Source: Løkensgard, "A Chief of Staff, a Swarm of Agents and Me", Intility Engineering, <https://engineering.intility.com/article/a-chief-of-staff-a-swarm-of-agents-and-me.md>.
 - **Date:** 2026-12-08
 - **Why not now:** Only Claude Code documents a local file (`CLAUDE.local.md`). No primary source documents `AGENTS.local.md`, and it is one person's practice.
 - **Becomes relevant when:** A tool beyond Claude Code documents a local file, or `AGENTS.local.md` is documented in the agents.md specification.
@@ -79,3 +79,8 @@ The template's own parked ideas, in the format of `docs/ideas.md`.
 - **Date:** 2026-12-08
 - **Why not now:** The template has not used them itself.
 - **Becomes relevant when:** They have been tried in a project.
+### Bounded judgment models
+- **Idea and source:** Watch judgment models that return a typed result (a label, score or probability) with confidence for code to threshold, as in `docs/ai-features.md` rule 1. The first one found is Jev from TypeSafe: [typesafe.ai](https://typesafe.ai/) (primary, official, read 2026-12-07) and [jevtypesafe.org](https://jevtypesafe.org/) (secondary, independent host, read 2026-12-07). Moved from `docs/standards/watchlist.md`.
+- **Date:** 2026-12-07
+- **Why not now:** Early access and the first model of its class from one vendor. Vendor speed and cost claims were not verified, and the independent host is not TypeSafe official. It is a vendor product, not a standard for the template to follow.
+- **Becomes relevant when:** Several features need closed-question judgments, and `ai-features.md` rule 1 is in use.

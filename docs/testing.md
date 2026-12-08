@@ -25,4 +25,4 @@ A task is done when all of this holds, not before:
 ## What Not to Spend Time On
 - **Don't run type-check/build after every file.** Run it *once* when all changes are done.
 - **Don't start the dev server.** It blocks, and the user runs it themselves.
-- **Don't verify that something "looks right".** Verify that it compiles and the tests are green. Leave visual judgment to the user: it's faster for a human. Agents don't take screenshots by default. The PR lists 3 to 5 things the human should check visually. (Reading output to debug *logic* is still fine.)
+- **Don't verify that something "looks right".** Verify that it compiles and the tests are green. Leave visual judgment to the user: it's faster for a human. Agents don't take screenshots unless they have a browser tool. The PR lists 3 to 5 things the human should check visually. (Reading output to debug *logic* is still fine.)

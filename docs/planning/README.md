@@ -6,7 +6,8 @@ building, what stack, where the module boundaries sit) are cheap to make on pape
 discover halfway through implementation.
 
 Each file should take **10 minutes, not an hour**. If filling one out feels heavier than skipping
-it, the file is too long: trim it. Half a page each is the target.
+it, the file is too long: trim it. Keep the questions short. The tables of languages and
+architecture patterns are lookup, read only the rows that apply.
 
 ---
 

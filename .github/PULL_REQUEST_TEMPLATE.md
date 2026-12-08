@@ -14,7 +14,7 @@ All items in `docs/testing.md` ("Definition of Done") hold before merge. PR-only
 - [ ] Refactoring only: net lines without tests and translations: {+/- N}. An increase is explained in the notes.
 
 ## Check visually
-{3 to 5 things for the human to look at. Agents don't take screenshots by default. Delete if there is no UI change.}
+{3 to 5 things for the human to look at. Agents don't take screenshots unless they have a browser tool. Delete if there is no UI change.}
 
 ## Context upkeep
 
