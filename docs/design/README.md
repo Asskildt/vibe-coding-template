@@ -27,8 +27,8 @@ followed. These design tiers (1 to 3) are independent of the structure tiers (A 
 
 | Tier | Project | Design system scope |
 |---|---|---|
-| **1. Minimal** | Static site, landing page, one-off tool | One CSS file with custom properties for color, type, spacing. Fill in "Your system" below. Accessibility floor. No component library, no token build |
-| **2. Standard** | App with a real UI | Tier 1 plus primitive and semantic tokens in separate files, `components/ui/` with variant and size props, page shells in `layouts/`, light/dark/system. Lint rule against hardcoded values |
+| **1. Minimal** | Static site, landing page, one-off tool | One CSS file with custom properties for color, type, spacing, and system/light/dark modes. Fill in "Your system" below. Accessibility floor. No component library, no token build |
+| **2. Standard** | App with a real UI | Tier 1 plus primitive and semantic tokens in separate files, `components/ui/` with variant and size props, page shells in `layouts/`. Lint rule against hardcoded values |
 | **3. Design team** | A design team, Figma sync, or a design system shared across projects | Tier 2 plus optional component tokens, tokens as DTCG source files with a build step, optional Figma link |
 
 Default to tier 2 for any app. Tier 3 is a decision: it adds a build step, so adopt it when a

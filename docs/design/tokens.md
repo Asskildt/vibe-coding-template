@@ -86,7 +86,13 @@ Once you support it, these are firm:
 - **`system` stays live.** If the OS switches while the user is on `system`, the page follows
   without a reload (a `matchMedia` change listener).
 
+- **`color-scheme`** is set per mode (`light dark` on `system`, `light` or `dark` when explicit), so
+  form controls, scrollbars and the canvas follow the mode.
+- **Contrast applies in both modes.** Check and test every text and background pair in light and
+  dark ([`accessibility.md`](accessibility.md)).
+
 Design both modes deliberately. Dark mode is its own set of semantic values, not inverted light.
+At tier 1 this stays small: one `:root` block plus one dark override block, and the head script.
 
 ## CSS baseline
 
