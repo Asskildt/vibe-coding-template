@@ -10,6 +10,16 @@
   --hero-bg: #0b0f14;
   --hero-fg: #f2f5f7;
   --code-bg: #eef2f4;
+  --on-teal: #05242a;
+  --teal-hover: #46c3d6;
+  --hero-muted: #aeb9c1;
+  --hero-line: #6b7882;
+  --hero-code-fg: #eaf6f8;
+  --hero-code-bg: rgba(255, 255, 255, 0.1);
+  --hero-code-line: rgba(255, 255, 255, 0.18);
+  --prompt-preview-lines: 3;
+  --prompt-pad: 0.9rem;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 
@@ -36,7 +46,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
@@ -99,17 +109,22 @@ h1 {
 
 .tagline {
   font-size: clamp(1rem, 2.2vw, 1.2rem);
-  color: #aeb9c1;
+  color: var(--hero-muted);
   max-width: 46ch;
   margin: 0 0 2rem;
 }
 
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
 .cta {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
   background: var(--teal);
-  color: #05242a;
+  color: var(--on-teal);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.95rem;
@@ -117,36 +132,37 @@ h1 {
   border: 0;
   transition: background 0.12s ease;
 }
-
 .cta:hover {
-  background: #46c3d6;
+  background: var(--teal-hover);
 }
-
-main .cta {
-  background: var(--ink);
-  color: var(--bg);
+/* Secondary action in the hero: outline only, so the GitHub button stays the main choice. */
+.hero-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--hero-fg);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.7rem 1.3rem;
+  box-shadow: inset 0 0 0 1px var(--hero-line);
+  transition: box-shadow 0.12s ease, color 0.12s ease;
 }
-
-main .cta:hover {
-  background: var(--teal-accent);
-  color: #05242a;
+.hero-link:hover {
+  color: var(--teal);
+  box-shadow: inset 0 0 0 1px var(--teal);
 }
-
-[data-theme="dark"] main .cta {
-  background: var(--teal);
-  color: #05242a;
-}
-
 /* External-link icon — signals "this leaves the site". Links stay in the same tab
    (the whole page funnels outward, so there's nothing here to return to); the icon
    is the cue instead of forced new-tab behavior. See docs/design/seo.md. */
-.cta svg {
+.cta svg,
+.hero-link svg {
   width: 1em;
   height: 1em;
   display: block;
 }
 
-/* Sections — numbered, with a hard rule above each. */
+/* Sections — a hard rule above each. */
 main section {
   padding: 2.75rem 0;
   border-top: 1px solid var(--line-soft);
@@ -173,35 +189,18 @@ h3 {
   margin: 2.25rem 0 0.6rem;
 }
 
-h2[data-n]::before {
-  content: attr(data-n);
-  font-family: "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--teal-accent);
-}
 
 p {
   margin: 0 0 1rem;
   max-width: 62ch;
 }
 
-ul.why {
-  list-style: none;
-  margin: 1.25rem 0 0;
-  padding: 0;
+ul.contents {
+  margin: 1rem 0;
+  padding-left: 1.25rem;
 }
-
-ul.why li {
-  padding: 0.7rem 0 0.7rem 1.1rem;
-  border-left: 2px solid var(--teal);
-  margin-bottom: 0.6rem;
-  max-width: 62ch;
-  color: var(--muted);
-}
-
-ul.why li strong {
-  color: var(--ink);
+ul.contents li {
+  margin-bottom: 0.3rem;
 }
 
 code {
@@ -216,9 +215,9 @@ code {
 /* Hero sits on a dark surface in both themes, so code inside it needs its own
    light-on-dark treatment rather than the body's dark-on-light. */
 .hero code {
-  background: rgba(255, 255, 255, 0.1);
-  color: #eaf6f8;
-  border-color: rgba(255, 255, 255, 0.18);
+  background: var(--hero-code-bg);
+  color: var(--hero-code-fg);
+  border-color: var(--hero-code-line);
 }
 
 /* Context-type grid — sharp cells, hairline dividers. */
@@ -247,6 +246,13 @@ code {
 
 .grid .item span {
   font-size: 0.92rem;
+  color: var(--muted);
+}
+.grid .item .item-note {
+  display: block;
+  margin-top: 0.4rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
   color: var(--muted);
 }
 
@@ -285,13 +291,13 @@ code {
 }
 
 .copy:hover {
-  border-color: var(--teal);
-  color: var(--teal);
+  border-color: var(--teal-accent);
+  color: var(--teal-accent);
 }
 
 .copy.copied {
-  border-color: var(--teal);
-  color: var(--teal);
+  border-color: var(--teal-accent);
+  color: var(--teal-accent);
 }
 
 .prompt-body {
@@ -300,14 +306,14 @@ code {
 
 .prompt pre {
   margin: 0;
-  padding: 0.9rem 0.95rem;
+  padding: var(--prompt-pad) 0.95rem;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.82rem;
   line-height: 1.6;
   color: var(--ink);
   white-space: pre-wrap;
   word-wrap: break-word;
-  max-height: 5.5rem;
+  max-height: calc(var(--prompt-preview-lines) * 1lh + 2 * var(--prompt-pad));
   overflow: hidden;
 }
 
@@ -344,27 +350,39 @@ code {
 }
 
 .prompt-expand:hover {
-  color: var(--teal);
+  color: var(--teal-accent);
 }
 
 /* Prompt builder: one compact row per theme, areas open on demand, one combined preview. */
 .builder-ui {
   margin: 1.25rem 0;
 }
-.mode-set {
+.builder-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0 1.5rem;
-  margin: 0 0 0.25rem;
-  padding: 0 0 0.25rem;
-  border: 0;
+  gap: 0.9rem;
+  padding: 0.6rem 1.25rem calc(0.6rem + env(safe-area-inset-bottom));
+  background: var(--bg);
+  border-top: 1px solid var(--line);
+  font-size: 0.85rem;
 }
-.mode-set legend {
-  float: left;
-  margin-right: 1.5rem;
-  padding: 0;
-  font-weight: 600;
+.builder-bar[hidden] {
+  display: none;
+}
+.builder-bar-count {
+  flex: 1;
+  min-width: 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+html {
+  scroll-padding-bottom: 4.5rem;
 }
 .theme-set {
   padding: 0.15rem 0;
@@ -447,16 +465,13 @@ code {
   letter-spacing: 0.04em;
   color: var(--muted);
 }
-.builder-preview {
-  border: 1px solid var(--line);
-}
 .builder-preview .prompt-head {
   min-height: 2.6rem;
 }
 .builder-output,
 .builder-source pre {
   margin: 0;
-  padding: 0.9rem 0.95rem;
+  padding: var(--prompt-pad) 0.95rem;
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.82rem;
   line-height: 1.6;
@@ -464,12 +479,19 @@ code {
   white-space: pre-wrap;
   word-wrap: break-word;
 }
-.builder-output {
-  max-height: 24rem;
-  overflow: auto;
+.builder-preview:not(.open) .builder-output {
+  height: calc(var(--prompt-preview-lines) * 1lh + 2 * var(--prompt-pad));
+  overflow: hidden;
 }
 .builder-output.empty {
   color: var(--muted);
+}
+.builder-preview.is-empty .prompt-body::after {
+  display: none;
+}
+.prompt-expand[hidden] {
+  display: block;
+  visibility: hidden;
 }
 .copy:disabled {
   color: var(--muted);
@@ -499,7 +521,8 @@ code {
   border: 0;
 }
 /* Chain — square index markers, monospace. */
-ol.chain {
+ol.chain,
+ol.steps {
   margin: 1.4rem 0;
   padding: 0;
   list-style: none;
@@ -507,14 +530,16 @@ ol.chain {
   border-top: 1px solid var(--line-soft);
 }
 
-ol.chain li {
+ol.chain li,
+ol.steps li {
   counter-increment: step;
   position: relative;
   padding: 0.7rem 0 0.7rem 3rem;
   border-bottom: 1px solid var(--line-soft);
 }
 
-ol.chain li::before {
+ol.chain li::before,
+ol.steps li::before {
   content: counter(step, decimal-leading-zero);
   position: absolute;
   left: 0;
@@ -531,7 +556,8 @@ ol.chain li::before {
   justify-content: center;
 }
 
-ol.chain li strong {
+ol.chain li strong,
+ol.steps li strong {
   color: var(--ink);
 }
 
@@ -579,8 +605,8 @@ footer a {
 }
 
 .theme-toggle:hover {
-  border-color: var(--teal);
-  color: var(--teal);
+  border-color: var(--teal-accent);
+  color: var(--teal-accent);
 }
 
 .theme-toggle svg {
@@ -618,16 +644,39 @@ footer a {
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-summary:focus-visible,
-.builder-output:focus-visible {
-  outline: 2px solid var(--teal);
+summary:focus-visible {
+  outline: 2px solid var(--teal-accent);
   outline-offset: 2px;
 }
+/* The hero is dark in both themes, so its ring uses the lighter teal. */
+.hero a:focus-visible {
+  outline-color: var(--teal);
+}
+/* Targets of in-page links take focus without a ring, they are not controls. */
+[tabindex="-1"]:focus {
+  outline: none;
+}
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
 /* Respect reduced-motion preferences. */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+.note {
+  border-left: 3px solid var(--teal);
+  padding: 0.6rem 0 0.6rem 0.9rem;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.license {
+  font-size: 0.9rem;
+  color: var(--muted);
 }

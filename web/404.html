@@ -21,69 +21,44 @@
         ? (window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light')
         : c;
       document.documentElement.setAttribute('data-theme', t);
+      window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change', function (e) {
+        if ((localStorage.getItem('theme') || 'system') === 'system') {
+          document.documentElement.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+        }
+      });
     })();
   </script>
 
+  <link rel="stylesheet" href="/styles.css">
   <style>
-    :root {
-      --teal: #30AABD;
-      --ink: #0b0f14;
-      --muted: #56626c;
-      --bg: #ffffff;
-      --line-soft: #d7dde1;
-      color-scheme: light;
-    }
-
-    [data-theme="dark"] {
-      --teal: #46c3d6;
-      --ink: #e8edf1;
-      --muted: #8a97a1;
-      --bg: #0b0f14;
-      --line-soft: #29323b;
-      color-scheme: dark;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
     body {
-      margin: 0;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 2rem;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: "Inter", system-ui, -apple-system, sans-serif;
-      line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
     }
-
     main {
       max-width: 30rem;
     }
-
     .code {
       font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: clamp(3.5rem, 18vw, 7rem);
       font-weight: 500;
       line-height: 1;
       letter-spacing: -0.02em;
-      color: var(--teal);
+      color: var(--teal-accent);
       margin: 0;
     }
-
     .label {
       font-family: "JetBrains Mono", ui-monospace, monospace;
       font-size: 0.8rem;
+      font-weight: 500;
       text-transform: uppercase;
       letter-spacing: 0.18em;
-      color: var(--ink);
+      max-width: none;
       margin: 1rem 0 0.75rem;
     }
-
     .home {
       display: inline-flex;
       align-items: center;
@@ -97,51 +72,34 @@
       border: 0;
       transition: background 0.12s ease;
     }
-
     .home:hover {
       background: var(--teal);
-      color: #05242a;
+      color: var(--on-teal);
     }
-
     .home--ghost {
       background: transparent;
       color: var(--ink);
       border: 1px solid var(--line-soft);
     }
-
     .home--ghost:hover {
       background: transparent;
-      color: var(--teal);
-      border-color: var(--teal);
+      color: var(--teal-accent);
+      border-color: var(--teal-accent);
     }
-
     .home svg {
       width: 1em;
       height: 1em;
       display: block;
     }
-
     .lead {
       color: var(--muted);
       margin: 0 0 2rem;
       max-width: 32ch;
     }
-
     .actions {
       display: flex;
       gap: 0.75rem;
       flex-wrap: wrap;
-    }
-
-    a:focus-visible {
-      outline: 2px solid var(--teal);
-      outline-offset: 2px;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      * {
-        transition: none !important;
-      }
     }
   </style>
 </head>
@@ -150,7 +108,7 @@
   <main>
     <p class="code">404</p>
     <h1 class="label">Page not found</h1>
-    <p class="lead">No route matches this URL.</p>
+    <p class="lead">No page exists at this address.</p>
     <div class="actions">
       <a href="/" class="home">&larr; Back home</a>
       <a href="https://github.com/Asskildt/vibe-coding-template" class="home home--ghost">GitHub

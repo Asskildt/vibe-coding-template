@@ -89,20 +89,27 @@
       </div>
       <h1>Plan before you vibe-code</h1>
       <p class="tagline">An <code>AGENTS.md</code> template and a short planning chain. Give your
-        coding agent real context to work from, and settle the decisions worth making before the
-        first line of code.</p>
-      <a class="cta" href="https://github.com/Asskildt/vibe-coding-template">View on GitHub
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M7 17 17 7M8 7h9v9" />
-        </svg></a>
+        coding agent the context it needs, and settle the key decisions before the first line of
+        code.</p>
+      <div class="hero-actions">
+        <a class="cta" href="https://github.com/Asskildt/vibe-coding-template">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg></a>
+        <a class="hero-link" href="#what-it-is">What it is
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14M6 13l6 6 6-6" />
+          </svg></a>
+      </div>
     </div>
   </header>
 
   <main class="wrap">
     <section class="section-prompts">
       <h2>Start here</h2>
-      <p>Try it with the prompts below, from scratch or on an existing project.</p>
+      <p>Paste one into your coding agent.</p>
 
       <div class="prompt">
         <div class="prompt-head">
@@ -133,16 +140,16 @@ Show me what you plan to change before you change it.</pre>
     </section>
     <section id="prompt-builder">
       <h2>Build your own prompt</h2>
-      <p>Want more than the two prompts above? Pick a whole theme or single areas, choose whether
-        the agent builds to the rules or reviews what you have, and copy one combined prompt. Each
-        area names the files to read, what to do, what to check and what to report.</p>
+      <p>Want just some parts of the template?</p>
+      <p>Pick themes or single areas and copy one combined prompt. Each area lists the files to
+        read, what to do, what to check and what to report.</p>
       <div class="builder-source">
         <h3>Intro and closing</h3>
         <p class="theme-about">The intro opens every prompt. The second line is added only when an
           area needs your project's files and working rules. The closing ends every prompt.</p>
         <pre id="part-intro">I want to use parts of github.com/Asskildt/vibe-coding-template in my work. Go through the areas below one at a time.
-The files named below may already be in my project. If not, read them at https://github.com/Asskildt/vibe-coding-template, with paths relative to the repo root.</pre>
-        <pre id="part-repo">Read AGENTS.md first and follow its working rules. Don't commit anything unless I ask.</pre>
+Read the files named below in the template, as plain text at https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/&lt;path&gt;. If my project has a file with the same name, compare the two: keep what works in mine and suggest what the template adds.</pre>
+        <pre id="part-repo">Read AGENTS.md first (mine if I have one, otherwise the template's) and follow its working rules. Don't commit anything unless I ask.</pre>
         <pre id="part-closing">Report problems first, each with where it is. If something is unclear, ask me instead of guessing.
 Show me what you plan to change before you change it.</pre>
         <section class="theme" id="theme-writing">
@@ -151,53 +158,43 @@ Show me what you plan to change before you change it.</pre>
           <div class="part whole">
             <h4>Whole theme</h4>
             <pre id="whole-writing">Read: AGENTS.md, section "Writing: Precision Over Volume". docs/design/ai-tells.md, section "Avoid AI signals in user-facing text". .agents/skills/verify-sources/SKILL.md. docs/design/tokens.md, sections "Starter set" and "Outside the code".
-Do (build): Write and revise my texts, documents and slides by these rules, and put the writing rules where my instructions live. Remove any claim you cannot source. Report problems first, each with where it is.
-Do (review): Compare my texts, documents and instruction file with these rules and list each deviation with a quoted example. Report problems first, each with where it is.</pre>
+Do: Compare my texts, documents and instruction file with these rules and list each deviation with a quoted example. For text I ask you to write, follow the rules, remove any claim you cannot source, and put the writing rules where my instructions live.
+Report: Each deviation with a quoted example, then the rule text and any new text for me to approve.</pre>
           </div>
           <div class="part" data-repo="false">
             <h4>Writing rules</h4>
             <pre id="area-writing-rules">Read: AGENTS.md, section "Writing: Precision Over Volume". The em dash bullet in docs/design/ai-tells.md, section "Avoid AI signals in user-facing text".
-Do (build): Put these rules where my instructions live. In a coding agent that is AGENTS.md or CLAUDE.md. In a chat assistant, condense them into custom instructions within the character limit, keeping the rules and dropping the explanations. Adapt the English examples to my language.
-Do (review): Compare my current instruction file, or the texts I point to, with these rules. Don't rewrite anything.
+Do: Compare my current instruction file, or the texts I point to, with these rules, and propose what is missing or conflicts. Put the rules where my instructions live. In a coding agent that is AGENTS.md or CLAUDE.md. In a chat assistant, condense them into custom instructions within the character limit, keeping the rules and dropping the explanations. Adapt the English examples to my language. Don't rewrite anything.
 Check: Each text opens with its result. Each point is said once. No em dash anywhere in prose.
-Report (build): The finished rule text, for me to approve before you save it.
-Report (review): Each rule my texts break, with a quoted example.</pre>
+Report: Each rule my texts break, with a quoted example, then the finished rule text for me to approve before you save it.</pre>
           </div>
           <div class="part" data-repo="false">
             <h4>User-facing text</h4>
             <pre id="area-user-facing-text">Read: docs/design/ai-tells.md, section "Avoid AI signals in user-facing text", including its scope paragraph.
-Do (build): Write or revise the text my users read, such as UI copy, error messages, generated content and the public README, in my language.
-Do (review): Read the text my users see and mark each AI signal from the list.
+Do: Read the text my users see, such as UI copy, error messages, generated content and the public README, and mark each AI signal from the list. Propose new text for what breaks the list, in my language. Text I ask you to write is all proposal.
 Check: No "Not just X, but Y" and no setups like "The result?". Sentence length varies. No semicolons in prose and no decorative emoji.
-Report (build): The new text next to the old, per place it appears.
-Report (review): Each signal with the text it was found in.</pre>
+Report: Each signal with the place it was found, then the new text next to the old.</pre>
           </div>
           <div class="part" data-repo="false">
             <h4>Language wash</h4>
             <pre id="area-language-wash">Read: AGENTS.md, section "Writing: Precision Over Volume", the bullet "Editing someone else's text".
-Do (build): Fix spelling, grammar and punctuation in the text I give you. Keep my words, rhythm and quirks.
-Do (review): List the spelling, grammar and punctuation errors in my text without changing the file.
+Do: List the spelling, grammar and punctuation errors in the text I give you, and propose a fix for each. Keep my words, rhythm and quirks. Don't change the file.
 Check: Only real errors are changed. My wording survives where it is not an error.
-Report (build): The changes you made, grouped by kind of error.
-Report (review): The errors, each with a quote and a suggested fix.</pre>
+Report: Each error with a quote and a suggested fix, grouped by kind of error.</pre>
           </div>
           <div class="part" data-repo="false">
             <h4>Facts and sources</h4>
             <pre id="area-facts-and-sources">Read: .agents/skills/verify-sources/SKILL.md, sections "Steps", "Traps" and "Verify".
-Do (build): Before a number, date, quote or institution goes into my text, find its source and read it yourself. Remove what you can't verify. If my tool supports skills, add this one as a skill file, otherwise as a short section in my instruction file.
-Do (review): Go through the numbers, dates, quotes and institutions in my text and check each against its source.
+Do: Go through the numbers, dates, quotes and institutions in my text and check each against its source you have read yourself. Propose removing what you can't verify. If my tool supports skills, add this one as a skill file, otherwise as a short section in my instruction file.
 Check: Every claim has a source you opened, not a summary of it. Unverified claims are removed, not softened. Derived values are marked as derived, with the rule they come from.
-Report (build): Each claim you kept, with its source and the date you checked it.
-Report (review): Each claim as verified, contradicted or unverifiable, with the sources you checked.</pre>
+Report: Each claim as verified, contradicted or unverifiable, with the sources and the date you checked them.</pre>
           </div>
           <div class="part" data-repo="false">
             <h4>Documents and slides</h4>
             <pre id="area-documents-and-slides">Read: docs/design/tokens.md, sections "Starter set" and "Outside the code". docs/design/accessibility.md, the part "Contrast and readability". AGENTS.md, section "Writing: Precision Over Volume". docs/design/ai-tells.md, section "Avoid AI signals in user-facing text".
-Do (build): Make the document or slides from one small set of roles for colors, fonts and spacing, defined once and reused everywhere. Write the text by the writing rules, with the result first on each page or slide.
-Do (review): Read my document or slides against these rules and the AI-signal list. List each deviation with the page or slide where it is.
+Do: Read my document or slides against these rules and the AI-signal list, and propose what is missing or conflicts. A new document or slide set is all proposal: one small set of roles for colors, fonts and spacing, defined once and reused everywhere, and the text written by the writing rules with the result first on each page or slide.
 Check: Colors, fonts and sizes come from the set of roles, not set one by one. Body text contrast is at least 4.5:1, and large text at least 3:1. Headings are real heading styles, not bold text. No AI signal from the list appears.
-Report (build): The set of roles you chose and where each is used, and three things for me to check by eye.
-Report (review): Each deviation with the page or slide it is on and the rule it breaks.</pre>
+Report: Each deviation with the page or slide it is on and the rule it breaks, then the set of roles you propose and where each is used. Add three things for me to check by eye.</pre>
           </div>
         </section>
         <section class="theme" id="theme-code">
@@ -206,53 +203,43 @@ Report (review): Each deviation with the page or slide it is on and the rule it 
           <div class="part whole">
             <h4>Whole theme</h4>
             <pre id="whole-code">Read: AGENTS.md, sections "Code: Proportional Diffs" and "Security". docs/code-style.md. docs/structure.md. docs/backend.md. docs/foundations.md. docs/data-model.md. docs/testing.md.
-Do (build): Make my change by these rules: a small diff, files in the right place, input validated, secrets kept out of code, and build, tests and lint run once at the end. Report problems first, each with where it is.
-Do (review): Read my code, folders, tests and commands against these rules and list each deviation with the rule it breaks and the smallest fix. Report problems first, each with where it is.</pre>
+Do: Compare my code, folders, tests and commands with these rules and list each deviation with the rule it breaks and the smallest fix. For a change I ask you to make, keep the diff small, put files in the right place, validate input, keep secrets out of code, and run build, tests and lint once at the end.
+Report: Each deviation with the rule it breaks and the smallest fix, then what you changed and anything you saw but left alone.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Discipline</h4>
             <pre id="area-discipline">Read: AGENTS.md, section "Code: Proportional Diffs", and Working Rules 2 ("Stop instead of hammering"), 4 ("Simplicity first") and 10 ("Replace means delete"). docs/code-style.md.
-Do (build): Make the change with a diff no larger than the task needs. Reuse what the project already has before you write new code.
-Do (review): Compare my instruction file with these rules, and my recent diffs with both. Propose adding only what is missing or conflicts with mine.
+Do: Compare my instruction file with these rules, and my recent diffs with both. Propose adding only what is missing or conflicts with mine. For a new change, keep the diff no larger than the task needs and reuse what the project already has before you write new code.
 Check: No edits to lines outside the task. Replaced code is deleted together with its tests. No option, parameter or abstraction without a present need.
-Report (build): The size of the diff, and anything you saw but left alone.
-Report (review): Each deviation with the rule it breaks, and the rules my instruction file lacks.</pre>
+Report: Each deviation with the rule it breaks, and the rules my instruction file lacks. Add the size of the diff and anything you saw but left alone.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Structure</h4>
             <pre id="area-structure">Read: docs/structure.md, sections "Dependency direction", "Folder width", "Files stay cohesive" and "Checks, by structure tier". AGENTS.md, Working Rule 5 ("Cohesive files").
-Do (build): Place each new file and import by these rules. Say which structure tier you assume.
-Do (review): Read my actual folders and imports against these rules.
+Do: Read my actual folders and imports against these rules, and propose what is missing or conflicts. Place each new file and import by the rules, and say which structure tier you assume.
 Check: core never imports from modules, and a module imports another only through its index file. A folder with 10 or more files, or a file over about 300 lines, gets a look and is split only when a part has its own responsibility.
-Report (build): The new files and imports, each with where it sits and why.
-Report (review): Boundary breaks, folders at the limit, long files and tiny files with no responsibility of their own.</pre>
+Report: Boundary breaks, folders at the limit, long files and tiny files with no responsibility of their own, then the new files and imports with where each sits and why.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>API and backend</h4>
             <pre id="area-api-and-backend">Read: docs/backend.md, sections "Performance: Concrete Rules", "Data &amp; State" and "AI-First: Make the System Navigable for Agents". docs/foundations.md. docs/data-model.md. With Firebase or Supabase, also docs/security.md. For a schema change, .agents/examples/migrate-database.md, section "Steps".
-Do (build): Write endpoints, queries and configuration handling by these rules. For a schema change, generate the migration and read it before you run it.
-Do (review): Read how my API returns errors, paginates lists and formats dates, enums and IDs, and how it handles configuration, logging and schema changes.
+Do: Read how my API returns errors, paginates lists and formats dates, enums and IDs, and how it handles configuration, logging and schema changes. Propose what is missing or conflicts. New endpoints, queries and configuration handling are all proposal. For a schema change, generate the migration and read it before you run it.
 Check: Every error has code, message and hint. Lists paginate with a hard cap, and no query runs inside a loop. Generated migration SQL was read before it ran.
-Report (build): The endpoints you added or changed, with one example error response.
-Report (review): Each difference from these rules, with a proposed change.</pre>
+Report: Each difference from these rules with a proposed change, and one example error response for each endpoint you add or change.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Security</h4>
             <pre id="area-security">Read: AGENTS.md, section "Security". With Firebase or Supabase, also docs/security.md, section "Backend-as-a-service (Firebase, Supabase)".
-Do (build): Write the code to these rules. With Firebase or Supabase, treat its rules as production code and keep service role keys out of the client.
-Do (review): Search my code for hardcoded secrets, queries without an owner filter, unvalidated input and open CORS settings.
+Do: Search my code for hardcoded secrets, queries without an owner filter, unvalidated input and open CORS settings, and propose a fix for each. New code follows the same rules. With Firebase or Supabase, treat its rules as production code and keep service role keys out of the client.
 Check: Every update, delete and find on a table with an owner ID has that ID in the where. Secrets live in environment variables, never in code or logs. Input is validated and queries are parameterized.
-Report (build): The security-relevant parts of the change, one line each.
-Report (review): Each finding with the rule it breaks and the smallest fix.</pre>
+Report: Each finding with the rule it breaks and the smallest fix, and one line on each security-relevant part of a new change.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Testing and done</h4>
             <pre id="area-testing-and-done">Read: docs/testing.md, sections "Definition of Done" and "What Not to Spend Time On".
-Do (build): Run the project's build, tests and lint once when the work is finished, in single-run mode. Add a test only for a bug a test would have caught.
-Do (review): Read my tests and the commands that build, test and lint. Match them to each line in the Definition of Done.
+Do: Read my tests and the commands that build, test and lint, and match them to each line in the Definition of Done. Propose what is missing. When you finish work, run build, tests and lint once in single-run mode, and add a test only for a bug a test would have caught.
 Check: Build, existing tests and lint pass. Documentation touched by the change is updated. No dead code or replaced files remain.
-Report (build): The commands you ran and their results.
-Report (review): Which Definition of Done lines have no runnable check, and the commands to add to my instruction file.</pre>
+Report: Which Definition of Done lines have no runnable check and the commands to add to my instruction file, plus the commands you ran and their results.</pre>
           </div>
         </section>
         <section class="theme" id="theme-ui">
@@ -261,44 +248,36 @@ Report (review): Which Definition of Done lines have no runnable check, and the 
           <div class="part whole">
             <h4>Whole theme</h4>
             <pre id="whole-ui">Read: docs/design/README.md, sections "Tiers" and "Your system (fill in: this is what the agent should match, not invent)". docs/design/tokens.md. docs/design/components.md. docs/design/layouts.md. docs/design/accessibility.md. docs/design/seo.md. docs/design/ai-tells.md.
-Do (build): Build my interface from tokens, existing components and layout shells, to the accessibility baseline, and give each public page its search and sharing tags. Report problems first, each with where it is.
-Do (review): Read my styles, components and pages against these rules and list each gap with the rule it breaks. Report problems first, each with where it is.</pre>
+Do: Read my styles, components and pages against these rules and list each gap with the rule it breaks. For a new interface, build from tokens, existing components and layout shells, to the accessibility baseline, and give each public page its search and sharing tags.
+Report: Each gap with the rule it breaks, then what you built or changed and three things for me to check by eye.</pre>
           </div>
           <div class="part" data-repo="false">
             <h4>Design system and tokens</h4>
             <pre id="area-design-system-and-tokens">Read: docs/design/README.md, sections "Tiers" and "Your system (fill in: this is what the agent should match, not invent)". docs/design/tokens.md, section "Rule: no hardcoded design values". docs/design/ai-tells.md, section "Avoid AI tells".
-Do (build): Pick the design tier that fits my project and fill in "Your system" from what my code already does. Then build with tokens only.
-Do (review): Read my styles, components and main pages. Tell me whether I have a real design system or the agent invents one.
+Do: Read my styles, components and main pages. Tell me whether I have a real design system or the agent invents one, and propose what is missing. For a new project, pick the design tier that fits, fill in "Your system" from what my code already does and build with tokens only.
 Check: No raw color, size, spacing, radius, duration or z-index in component code. Components use semantic tokens, not primitives. No pattern from the "Avoid AI tells" lists appears.
-Report (build): The tier you chose, the tokens you added and what "Your system" now says.
-Report (review): Where literal values or AI patterns appear, and what "Your system" lacks.</pre>
+Report: Where literal values or AI patterns appear and what "Your system" lacks, then the tier, the tokens and the text for "Your system" you propose.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Components and layouts</h4>
             <pre id="area-components-and-layouts">Read: docs/design/components.md, sections "Variants and sizes" and "Contract for every component". docs/design/layouts.md, sections "What a shell owns" and "What a page owns".
-Do (build): Reuse the existing components and put each page in a layout shell. Add a variant or a shell only when none fits.
-Do (review): Read my components and pages against the contract and the shell rules.
+Do: Read my components and pages against the contract and the shell rules, and propose what is missing or conflicts. Reuse the existing components and put each page in a layout shell. Add a variant or a shell only when none fits.
 Check: Variants and sizes are props, not one-off classes. Pages hold content only, with no landmarks or breakpoints of their own. Components in lists receive data as props.
-Report (build): The components and shells you reused, and each new one with the reason.
-Report (review): Each component that breaks the contract and each page that sets its own structure.</pre>
+Report: Each component that breaks the contract and each page that sets its own structure, then the components and shells you would reuse and each new one with the reason.</pre>
           </div>
           <div class="part" data-repo="false">
             <h4>Accessibility</h4>
             <pre id="area-accessibility">Read: docs/design/accessibility.md, the target line at the top and the section "Baseline".
-Do (build): Meet the baseline for every UI element you add, at WCAG 2.2 level AA.
-Do (review): Read my UI code and list the gaps against the baseline.
+Do: Read my UI code and list the gaps against the baseline, at WCAG 2.2 level AA. For every UI element you add, meet the same baseline.
 Check: Body text contrast is at least 4.5:1, and large text and controls at least 3:1. Controls are real elements with a visible :focus-visible state and an accessible name. No heading level is skipped.
-Report (build): Three to five things for me to check by eye or with a screen reader.
-Report (review): Each gap with the baseline item it fails.</pre>
+Report: Each gap with the baseline item it fails, and three to five things for me to check by eye or with a screen reader.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>SEO and sharing</h4>
             <pre id="area-seo-and-sharing">Read: docs/design/seo.md, section "SEO and sharing (public pages)". docs/design/accessibility.md, the part "Public, content-heavy pages".
-Do (build): Give each public page a title, description, canonical URL and Open Graph tags, and keep sitemap.xml and robots.txt in step. Leave pages behind login out.
-Do (review): Check each public page for title, description, canonical URL, Open Graph tags, sitemap.xml, robots.txt and llms.txt. Leave pages behind login out.
+Do: Check each public page for title, description, canonical URL, Open Graph tags, sitemap.xml, robots.txt and llms.txt, and propose what is missing or wrong. Leave pages behind login out. A new public page gets all of them.
 Check: Titles are unique per page and about 60 characters. Descriptions are about 150 to 160 characters. The Open Graph image URL is absolute and the image is 1200x630. sitemap.xml lists canonical URLs only.
-Report (build): The tags added per page, and the share-preview check I should run before launch.
-Report (review): A table with one row per page, listing what is missing or wrong.</pre>
+Report: A table with one row per page, listing what is missing or wrong, then the tags you propose per page and the share-preview check I should run before launch.</pre>
           </div>
         </section>
         <section class="theme" id="theme-plan">
@@ -307,44 +286,36 @@ Report (review): A table with one row per page, listing what is missing or wrong
           <div class="part whole">
             <h4>Whole theme</h4>
             <pre id="whole-plan">Read: docs/planning/01-stack-decision.md. docs/planning/02-architecture.md, section "Common architecture patterns". docs/structure.md. docs/architecture.md. docs/planning/05-deploy-strategy.md. docs/deployment.md. docs/standards/README.md. docs/standards/watchlist.md.
-Do (build): Take the stack, architecture, deployment and tool decisions with me one question at a time, and record each as an ADR in docs/decisions/. Report problems first, each with where it is.
-Do (review): Compare my stack, structure, pipeline and tools with these files and list each decision that is missing or undocumented. Report problems first, each with where it is.</pre>
+Do: Compare my stack, structure, pipeline and tools with these files and list each decision that is missing or undocumented. For decisions still open, take them with me one question at a time and record each as an ADR in docs/decisions/.
+Report: Each decision that is missing or undocumented, then the ADRs and drafts for me to approve.</pre>
           </div>
           <div class="part" data-repo="false">
             <h4>Stack decision</h4>
             <pre id="area-stack-decision">Read: docs/planning/01-stack-decision.md, sections "Questions to answer", "Common languages" and "Decision (write as an ADR)".
-Do (build): Ask me the questions one at a time and recommend nothing until I have answered. Record the outcome as an ADR in docs/decisions/.
-Do (review): Read my project's stack and match it to the questions. Say which answers it implies and which are not recorded.
+Do: Read my project's stack and match it to the questions. Say which answers it implies and which are not recorded. Ask me the open questions one at a time and recommend nothing until I have answered. Record the outcome as an ADR in docs/decisions/.
 Check: The language table is used as starting points, not a ranking. The ADR ties its reasons to my answers and lists the options I rejected. Question 7 is answered only if my project has a UI.
-Report (build): The ADR text, for me to approve.
-Report (review): The questions my stack already answers, the gaps, and any decision without an ADR.</pre>
+Report: The questions my stack already answers, the gaps and any decision without an ADR, then the ADR text for me to approve.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Architecture</h4>
             <pre id="area-architecture">Read: docs/planning/02-architecture.md, sections "Common architecture patterns", "Modules and boundaries", "Key boundaries that must hold" and "Known unknowns". docs/structure.md, section "Dependency direction". docs/architecture.md.
-Do (build): Sketch the modules, data layers and boundaries with me before any code. Once code exists, write what exists in docs/architecture.md and leave the sketch alone.
-Do (review): Compare docs/architecture.md with my real modules and imports.
+Do: Compare docs/architecture.md with my real modules and imports, and propose what is missing or conflicts. With no code yet, sketch the modules, data layers and boundaries with me, and once code exists, write what exists in docs/architecture.md and leave the sketch alone.
 Check: Each boundary is named and can be checked, by lint or review. The sketch is not updated after coding starts. docs/architecture.md describes what exists, not what is planned.
-Report (build): The sketch with its boundaries and what is still unknown.
-Report (review): Each place the document and the code disagree.</pre>
+Report: Each place the document and the code disagree, then the sketch with its boundaries and what is still unknown.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Deploy and CI</h4>
             <pre id="area-deploy-and-ci">Read: docs/planning/05-deploy-strategy.md, section "Questions to answer". docs/deployment.md, sections "Pipeline", "Branch protection" and "Rollback".
-Do (build): Work through the questions with me and record the choice as an ADR. Fill in docs/deployment.md and draft the CI workflow from its example, with my commands.
-Do (review): Read my pipeline, branches and hosting settings against the questions and docs/deployment.md.
+Do: Read my pipeline, branches and hosting settings against the questions and docs/deployment.md, and propose what is missing. Work through the open questions with me and record the choice as an ADR. Fill in docs/deployment.md and draft the CI workflow from its example, with my commands.
 Check: The mapping from branch to environment is written down. CI runs at least the Definition of Done checks, and the deploy branch requires them. A rollback is one command or button, with a named person who may use it.
-Report (build): The ADR, the workflow draft and the required checks to switch on.
-Report (review): What is missing or undocumented in the pipeline, the branch protection and the rollback.</pre>
+Report: What is missing or undocumented in the pipeline, the branch protection and the rollback, then the ADR, the workflow draft and the required checks to switch on.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Standards and tools</h4>
             <pre id="area-standards-and-tools">Read: docs/standards/README.md, section "Adoption rule: weigh by cost to switch away". docs/standards/watchlist.md.
-Do (build): For the standard or tool I name, rate its switching cost, find its primary source and say whether to adopt it or watch it.
-Do (review): Check the standards and tools my project already uses against the watchlist and the adoption rule.
+Do: Check the standards and tools my project already uses against the watchlist and the adoption rule. For a standard or tool I name, rate its switching cost, find its primary source and say whether to adopt it or watch it.
 Check: Switching cost is rated low, medium or high. The claims rest on a primary source such as the spec or the vendor's documentation. A draft standard is watched, not adopted.
-Report (build): The rating, the source with the date you read it, and your recommendation.
-Report (review): Each tool or standard with its rating and status, and the ones that need an ADR.</pre>
+Report: Each tool or standard with its rating, status and recommendation, the source with the date you read it, and the ones that need an ADR.</pre>
           </div>
         </section>
         <section class="theme" id="theme-agents">
@@ -353,35 +324,29 @@ Report (review): Each tool or standard with its rating and status, and the ones 
           <div class="part whole">
             <h4>Whole theme</h4>
             <pre id="whole-agents">Read: docs/ai-workflow.md. CONTRIBUTING.md. docs/architecture.md. docs/domain.md. docs/data-model.md. docs/api-reference.md. docs/deployment.md.
-Do (build): Set up how my agents and team work: a task brief template, a review checklist, git rules and filled-in project docs. Report problems first, each with where it is.
-Do (review): Check how my agents and team work today against these files, and how current the project docs are. Report problems first, each with where it is.</pre>
+Do: Check how my agents and team work today against these files, and how current the project docs are. Propose what is missing: a task brief template, a review checklist, git rules and filled-in project docs.
+Report: What my agents and team already do well, what is missing or out of date, and the files you propose.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Delegation and review</h4>
             <pre id="area-delegation-and-review">Read: docs/ai-workflow.md, sections "Roles", "Delegating to subagents and workflows" and "Verification threshold".
-Do (build): Write a task brief template and a review checklist for my project, using the patterns that fit my tool.
-Do (review): Check how I work with agents today: who writes, who reviews and what a brief contains.
+Do: Check how I work with agents today: who writes, who reviews and what a brief contains. Propose what is missing, with a task brief template and a review checklist using the patterns that fit my tool.
 Check: A brief stands alone, with goal, file paths, decisions made, what not to touch and how to verify. The reviewer is never the session that wrote the code. Each step names its model.
-Report (build): The two files, with where each should live.
-Report (review): Which patterns I already follow, which fit my tool, and what my briefs lack.</pre>
+Report: Which patterns I already follow, which fit my tool and what my briefs lack, then the two files with where each should live.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Git and collaboration</h4>
             <pre id="area-git-and-collaboration">Read: docs/ai-workflow.md, sections "Git for agents" and "Collaboration". CONTRIBUTING.md. AGENTS.md, Working Rule 12.
-Do (build): Ask me how my team works: commit-message pattern, branches, merge strategy and who approves. Then write rule 12 and fill in CONTRIBUTING.md. Use the defaults only where I have no preference.
-Do (review): Compare my git history, branches and review habits with rule 12 and the defaults.
+Do: Compare my git history, branches and review habits with rule 12 and the defaults, and propose what is missing or conflicts. Ask me how my team works: commit-message pattern, branches, merge strategy and who approves. Then write rule 12 and fill in CONTRIBUTING.md. Use the defaults only where I have no preference.
 Check: One commit-message pattern, written in rule 12. main changes only through a PR. No agent approves or merges its own work (rule 14).
-Report (build): The text for rule 12 and the filled-in CONTRIBUTING.md.
-Report (review): Where my practice differs from the defaults, and which differences are worth keeping.</pre>
+Report: Where my practice differs from the defaults and which differences are worth keeping, then the text for rule 12 and the filled-in CONTRIBUTING.md.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Keep docs current</h4>
             <pre id="area-keep-docs-current">Read: AGENTS.md, Working Rule 8 ("Keep docs in sync"). docs/architecture.md, docs/domain.md, docs/data-model.md, docs/api-reference.md and docs/deployment.md.
-Do (build): Update the matching file in the same session as any change to an endpoint, a page or a domain flow.
-Do (review): Compare each of those files with the code it describes.
+Do: Compare each of those files with the code it describes, and propose the updates that are missing. Update the matching file in the same session as any change to an endpoint, a page or a domain flow.
 Check: Each changed endpoint, page or flow has a doc change in the same change. The "Last updated" date has moved. Braced placeholders are replaced where the answer is known.
-Report (build): The doc files you updated and what changed in each.
-Report (review): Each statement the code contradicts, and each part of the code no doc mentions.</pre>
+Report: Each statement the code contradicts and each part of the code no doc mentions, then the doc files you updated and what changed in each.</pre>
           </div>
         </section>
         <section class="theme" id="theme-ai">
@@ -390,47 +355,39 @@ Report (review): Each statement the code contradicts, and each part of the code 
           <div class="part whole">
             <h4>Whole theme</h4>
             <pre id="whole-ai">Read: docs/ai-features.md.
-Do (build): Build my model-calling feature with the smallest mechanism that works, validated output and test cases with known answers. Report problems first, each with where it is.
-Do (review): Read every place my project calls a language model against these rules and list each deviation. Report problems first, each with where it is.</pre>
+Do: Read every place my project calls a language model against these rules and list each deviation. For a new model-calling feature, use the smallest mechanism that works, validated output and test cases with known answers.
+Report: Each deviation with where it is and the rule it breaks, then the mechanism and test cases for any new feature.</pre>
           </div>
           <div class="part" data-repo="true">
             <h4>Features that call a model</h4>
             <pre id="area-features-that-call-a-model">Read: docs/ai-features.md.
-Do (build): Pick the smallest mechanism that solves each task, with rules in code first. Write test cases with known answers before you build the feature.
-Do (review): Read every place my project calls a language model.
+Do: Read every place my project calls a language model, and propose what is missing or conflicts. For a new feature, pick the smallest mechanism that solves each task, with rules in code first, and write test cases with known answers before you build it.
 Check: The model returns data validated against a schema, not free text. Numbers are computed in code. Text going into the model is treated as data, and its output is validated before it triggers an action.
-Report (build): The mechanism each task uses and why, and the test cases you wrote.
-Report (review): Where a rule would do the job, where free text or computed numbers appear, where input could act as instructions, and what is not logged.</pre>
+Report: Where a rule would do the job, where free text or computed numbers appear, where input could act as instructions and what is not logged, then the mechanism each task uses, why, and the test cases you wrote.</pre>
           </div>
         </section>
       </div>
     </section>
 
     <section>
-      <h2 data-n="01">What it is</h2>
-      <p>Good results come from planning the work and keeping the codebase tidy, so the agent can
-        navigate it and grasp how the system fits together. On bigger projects it also needs to know
-        what you're building before it starts, or you burn expensive tokens on code that gets
-        rewritten. The bigger the project, the more this pays off.</p>
-      <p>What you get is plain Markdown: a short <code>AGENTS.md</code> holding the rules that apply
-        everywhere, a planning chain for the decisions worth making up front, and decision records.
-        Alongside sit rules for code structure (dependency direction, folder width, file length)
-        and a design system with tokens, components and layout skeletons. Accessibility rules, AI
-        workflow guidance and a quarterly routine for deciding which new standards to adopt and
-        which to watch round it out. Nothing to install, no dependencies, and it works with
-        whichever agent you already use.</p>
-      <ul class="why">
-        <li>The agent works from real context, not guesses, so there's less to undo.</li>
-        <li>Decisions get written down once, not re-argued three sessions later.</li>
-        <li>The always-loaded core stays short, so unused context costs you nothing.</li>
+      <h2 id="what-it-is" tabindex="-1">What it is</h2>
+      <p>Plain Markdown that gives your coding agent the context it needs, so the planning
+        happens before the code. Nothing to install, and it works with any agent.</p>
+      <ul class="contents">
+        <li>A short <code>AGENTS.md</code> with the rules that apply everywhere</li>
+        <li>A planning chain and decision records</li>
+        <li>Rules for code structure</li>
+        <li>A design system with accessibility rules</li>
+        <li>AI workflow guidance and reusable skills</li>
+        <li>Rules for features that call a language model (<code>docs/ai-features.md</code>)</li>
       </ul>
+      <p>The writing and design rules also work outside code, in documents and slides.</p>
     </section>
 
     <section>
-      <h2 data-n="02">Six context types</h2>
-      <p>Every piece of context has one home, so nothing gets lost or duplicated. The six types come
-        from Google's 2026 report on agentic engineering, and the repo records that source in a
-        decision record rather than leaving it as folklore.</p>
+      <h2>Six context types</h2>
+      <p>The template covers four of the six types as files. Tools and Guardrails you set up in your
+        own tooling. The types come from Google's 2026 report on agentic engineering (ADR 0001).</p>
       <div class="grid">
         <div class="item"><strong>Instructions</strong><span><code>AGENTS.md</code>. Always loaded,
             kept short.</span></div>
@@ -440,16 +397,18 @@ Report (review): Where a rule would do the job, where free text or computed numb
         <div class="item"><strong>Examples</strong><span>Real code from the project, not
             invented.</span></div>
         <div class="item"><strong>Tools</strong><span>MCP and API definitions, plus when to use
-            them.</span></div>
+            them.</span>
+          <small class="item-note">Set up in your tool</small></div>
         <div class="item"><strong>Guardrails</strong><span>Hooks, lint rules, the security
-            section.</span></div>
+            section.</span>
+          <small class="item-note">Set up in your tool</small></div>
       </div>
     </section>
 
     <section>
-      <h2 data-n="03">The planning chain</h2>
-      <p>Six short documents, filled in order before coding starts, about ten minutes each. Small
-        project? The chain tells you to skip it.</p>
+      <h2>The planning chain</h2>
+      <p>Six short documents, filled in order before coding starts, about ten minutes each. For a
+        small project, the chain tells you to skip it. Stack and architecture list common options, and deploy has three patterns.</p>
       <ol class="chain">
         <li><strong>Brief.</strong> What we're building, for whom, why now.</li>
         <li><strong>Stack decision.</strong> A set of questions to answer, not a fixed answer.</li>
@@ -461,17 +420,23 @@ Report (review): Where a rule would do the job, where free text or computed numb
     </section>
 
     <section>
-      <h2 data-n="04">Get it</h2>
-      <p>Copy the files in, or use the repo as a GitHub template. Start with
-        <code>docs/planning/README.md</code>: it tells you when to run the chain and when to skip
-        it. Everything is <a
-          href="https://github.com/Asskildt/vibe-coding-template/blob/main/LICENSE">MIT
-          licensed</a>.</p>
-      <a class="cta" href="https://github.com/Asskildt/vibe-coding-template">View on GitHub
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M7 17 17 7M8 7h9v9" />
-        </svg></a>
+      <h2>Get it</h2>
+      <ol class="steps">
+        <li><strong>Get the template.</strong> Clone or download it from GitHub.</li>
+        <li><strong>Copy the files into your project.</strong></li>
+        <li><strong>Start.</strong> Open <code>docs/planning/README.md</code> for a new project or
+          <code>docs/adopting.md</code> for an existing one. Or use the prompts at the top.</li>
+      </ol>
+      <p><a class="cta" href="https://github.com/Asskildt/vibe-coding-template">View on GitHub
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M8 7h9v9" />
+          </svg></a></p>
+      <p class="note"><strong>You don't need these files:</strong> <code>web/</code>,
+        <code>scripts/</code>, <code>.githooks/</code> and <code>MAINTAINING.md</code>. They run
+        this site and the template's upkeep, so leave them out.</p>
+      <p class="license">Licensed <a
+          href="https://github.com/Asskildt/vibe-coding-template/blob/main/LICENSE">MIT</a>.</p>
     </section>
   </main>
 

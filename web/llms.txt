@@ -16,7 +16,13 @@ The HTML page at https://vibe.asskildt.eu/ is canonical. The markdown version ha
 - [docs/backend.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/backend.md): Request flow, performance, state, agent-navigable APIs and errors
 - [docs/foundations.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/foundations.md): Config in one place, logging and errors, API contract, server versus UI state
 - [docs/structure.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/structure.md): Dependency direction, folder width and structure checks by project size
-- [docs/design/README.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/README.md): Design system tiers, tokens, components, layout shells with skeletons, accessibility, SEO
+- [docs/design/README.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/README.md): Design tiers, the "Your system" template and an index of the design files
+- [docs/design/tokens.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/tokens.md): Colors, type, spacing and themes as tokens, with System, Light and Dark
+- [docs/design/components.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/components.md): Where a component goes, how it is built and documented
+- [docs/design/layouts.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/layouts.md): Page shells that agents pick and fill instead of designing a layout
+- [docs/design/accessibility.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/accessibility.md): WCAG AA floor: contrast, focus, structure and machine-readability
+- [docs/design/seo.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/seo.md): Titles, share previews, structured data and external links
+- [docs/design/ai-tells.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/design/ai-tells.md): Patterns that make UI and text look generated, and how to avoid them
 - [docs/standards/README.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/standards/README.md): How new standards are adopted, weighted by switching cost, and the quarterly review
 - [docs/adopting.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/adopting.md): Adopting the template in an existing project, step by step
 - [docs/security.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/security.md): Security rules for projects on Firebase or Supabase
@@ -26,4 +32,7 @@ The HTML page at https://vibe.asskildt.eu/ is canonical. The markdown version ha
 - [docs/ai-features.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/ai-features.md): Rules for features that call a language model: smallest mechanism, structured output, traceability, prompt injection
 - [docs/ideas.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/ideas.md): Format for parking ideas, each with why it is not taken in now and what would make it relevant
 - [docs/planning/README.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/planning/README.md): When the planning chain applies, and when to skip it
+- [docs/planning/01-stack-decision.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/planning/01-stack-decision.md): Questions for choosing a stack, with a table of common languages
+- [docs/planning/02-architecture.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/planning/02-architecture.md): A rough first sketch, with a table of common architecture patterns
+- [docs/planning/05-deploy-strategy.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/docs/planning/05-deploy-strategy.md): Choosing one of three deploy patterns
 - [.agents/skills/verify-sources/SKILL.md](https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/.agents/skills/verify-sources/SKILL.md): Source checks for factual claims

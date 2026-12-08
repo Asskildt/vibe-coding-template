@@ -46,28 +46,19 @@
     wrap.appendChild(document.createTextNode(label));
     return box;
   }
-  // A part is a list of "Label (variant): text" lines. Keep the lines that fit the mode.
-  var linePattern = /^(Read|Do|Check|Report)(?: \((build|review)\))?: (.*)$/;
-  function partLines(raw, mode) {
-    var lines = [];
-    raw.split('\n').forEach(function (line) {
-      var m = linePattern.exec(line.trim());
-      if (m && (!m[2] || m[2] === mode)) lines.push(m[1] + ': ' + m[3]);
-    });
-    return lines;
+  function partLines(raw) {
+    return raw.split('\n').map(function (line) { return line.trim(); }).filter(Boolean);
   }
 
   var ui = el('div', 'builder-ui');
-  var modeSet = el('fieldset', 'mode-set', ui);
-  el('legend', '', modeSet).textContent = 'What should the agent do?';
-  var reviewMode = field('radio', 'builder-mode', 'Review what exists', modeSet);
-  var buildMode = field('radio', 'builder-mode', 'Build to the rules', modeSet);
-  reviewMode.checked = true;
+  var preview = el('div', 'prompt builder-preview', ui);
+  var count = el('p', 'builder-count', ui);
+  var choices = el('div', 'builder-choices', ui);
 
   var themes = [];
   var areas = [];
   source.querySelectorAll('section.theme').forEach(function (section) {
-    var set = el('div', 'theme-set', ui);
+    var set = el('div', 'theme-set', choices);
     var row = el('div', 'theme-row', set);
     var name = section.querySelector('h3').textContent.trim();
     var listId = 'areas-' + section.id.replace('theme-', '');
@@ -111,9 +102,8 @@
     themes.push(entry);
   });
 
-  var count = el('p', 'builder-count', ui);
-  count.setAttribute('role', 'status');
-  var preview = el('div', 'builder-preview', ui);
+  preview.id = 'builder-preview';
+  preview.tabIndex = -1;
   var head = el('div', 'prompt-head', preview);
   var label = el('span', 'prompt-label', head);
   label.id = 'l-builder';
@@ -123,31 +113,66 @@
   copy.textContent = 'Copy prompt';
   copy.setAttribute('data-copy', 'builder-output');
   copy.setAttribute('aria-describedby', 'l-builder');
-  var output = el('pre', 'builder-output', preview);
+  // The preview sits above the choices, so a compact bar stays at the bottom while the
+  // choices are on screen and the preview has scrolled out of view. Its copy button is a plain .copy
+  // button, so the shared handler below gives it the same behavior and message.
+  var bar = el('div', 'builder-bar', document.body);
+  bar.hidden = true;
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Prompt summary');
+  var barCount = el('span', 'builder-bar-count', bar);
+  var barLink = el('a', '', bar);
+  barLink.href = '#builder-preview';
+  barLink.textContent = 'View prompt';
+  var barCopy = el('button', 'copy', bar);
+  barCopy.type = 'button';
+  barCopy.textContent = 'Copy prompt';
+  barCopy.setAttribute('data-copy', 'builder-output');
+  var barState = { selected: false, choices: false, preview: false };
+  function syncBar() {
+    bar.hidden = !(barState.selected && barState.choices && !barState.preview);
+  }
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        barState[e.target === choices ? 'choices' : 'preview'] = e.isIntersecting;
+      });
+      syncBar();
+    });
+    observer.observe(choices);
+    observer.observe(preview);
+  }
+  var body = el('div', 'prompt-body', preview);
+  var output = el('pre', 'builder-output', body);
   output.id = 'builder-output';
-  output.tabIndex = 0;
   output.setAttribute('aria-labelledby', 'l-builder');
+  // Same expand button as the two starting prompts, wired by the shared handler below.
+  var expand = el('button', 'prompt-expand', preview);
+  expand.type = 'button';
+  expand.textContent = 'Expand';
+  expand.setAttribute('aria-expanded', 'false');
+  expand.setAttribute('aria-controls', 'builder-output');
+  expand.setAttribute('aria-describedby', 'l-builder');
   var intro = text('part-intro');
   var repoLine = text('part-repo');
   var closing = text('part-closing');
-  var emptyText = 'Nothing selected yet. Tick a theme or an area above.';
+  var emptyText = 'Pick a theme below to build your prompt.';
 
-  function themeBlocks(t, mode) {
+  function themeBlocks(t) {
     var chosen = t.areas.filter(function (a) { return a.box.checked; });
     if (!chosen.length) return [];
     if (chosen.length === t.areas.length) {
-      return [[t.about].concat(partLines(t.whole, mode)).join('\n')];
+      return [[t.about].concat(partLines(t.whole)).join('\n')];
     }
     return [t.about].concat(chosen.map(function (a) {
-      return ['**' + a.name + '**'].concat(partLines(a.raw, mode)).join('\n');
+      return ['**' + a.name + '**'].concat(partLines(a.raw)).join('\n');
     }));
   }
   function build() {
-    var mode = reviewMode.checked ? 'review' : 'build';
     var needsRepo = areas.some(function (a) { return a.box.checked && a.repo; });
     var blocks = [intro];
     if (needsRepo) blocks.push(repoLine);
-    themes.forEach(function (t) { blocks = blocks.concat(themeBlocks(t, mode)); });
+    themes.forEach(function (t) { blocks = blocks.concat(themeBlocks(t)); });
     blocks.push(closing);
     var seen = {};
     return blocks.map(function (block) {
@@ -170,12 +195,15 @@
     });
     count.textContent = selected + ' of ' + areas.length + ' areas selected';
     copy.disabled = selected === 0;
+    barCount.textContent = count.textContent;
+    barState.selected = selected > 0;
+    syncBar();
     output.textContent = selected === 0 ? emptyText : build();
     output.classList.toggle('empty', selected === 0);
+    preview.classList.toggle('is-empty', selected === 0);
+    expand.hidden = selected === 0;
   }
   areas.forEach(function (a) { a.box.addEventListener('change', update); });
-  buildMode.addEventListener('change', update);
-  reviewMode.addEventListener('change', update);
   update();
   source.parentNode.insertBefore(ui, source);
   source.hidden = true;
