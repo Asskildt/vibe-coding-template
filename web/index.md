@@ -383,4 +383,4 @@ Six short documents, filled in order before coding starts, about ten minutes eac
 
 6. **Deploy strategy.** Where the code lands.
 
-Built at [asskildt.eu](https://asskildt.eu/) / [GitHub](https://github.com/Asskildt/vibe-coding-template) / MIT / 2026
+Built at [asskildt.eu](https://asskildt.eu/) / [GitHub](https://github.com/Asskildt/vibe-coding-template) / MIT-0 / 2026

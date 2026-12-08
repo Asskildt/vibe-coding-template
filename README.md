@@ -94,8 +94,8 @@ Norwegian is kept only where a project's *domain* is Norwegian: user-facing copy
 
 ## License
 
-[MIT](LICENSE). Copy it, change it, use it commercially, no need to ask. Just keep the license
-notice if you redistribute it. © 2026 M. Asskildt, asskildt.eu
+[MIT-0](LICENSE) (MIT No Attribution). Copy it, change it, use it commercially, no need to ask,
+and no need to keep a notice. Your project can use its own license. © 2026 M. Asskildt, asskildt.eu
 
 ---
 
