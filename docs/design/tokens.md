@@ -47,6 +47,27 @@ Group Report, not a W3C Standard, and tool support lags the spec. Use the format
 Avoid tool-specific extensions: they are what makes switching expensive. Tracked in
 [`../standards/watchlist.md`](../standards/watchlist.md).
 
+## Starter set
+Almost every project needs these token roles. Names and values are the project's choice. Tier 1
+needs the first five. Tier 2 and up adds the rest. Skip what the project has no use for.
+- **Color:** background, surface, text, muted text, border, primary with its contrast color,
+  status (success, warning, error, info) and focus. A primitive scale can sit under these.
+- **Type:** one family, two at most, with a fallback font. A short size scale, few weights and a
+  line height.
+- **Space and radius:** a short scale for each.
+- **Icons:** one set with the same stroke and style. Sizes are tokens. An icon has an accessible
+  name, or is hidden when it only decorates.
+- **Motion:** only where it has a function. Two or three durations, one easing, and
+  `prefers-reduced-motion` respected.
+- **Shadow and breakpoints:** a short scale for each (tier 2 and up).
+## Outside the code
+The same rules apply in documents, presentations and design tools.
+- The roles move, not the values.
+- Other tools often have fewer slots, such as a fixed number of theme colors and two fonts. Decide
+  deliberately which role gets which slot.
+- The contrast requirements still apply ([`accessibility.md`](accessibility.md)).
+- What tokens cannot carry, such as composite type styles, layouts and the logo, is made by hand
+  under the same rules.
 ## Theme support (recommended default)
 
 **Support system, light, and dark modes unless you have a specific reason not to.** Most users

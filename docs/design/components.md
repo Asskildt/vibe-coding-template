@@ -67,8 +67,24 @@ hardcode.
 - Components in lists receive data as props and don't fetch it themselves.
 
 ## Documenting components
+Keep one entry per component in `ui/` and `patterns/`, in `docs/design/` or in the code (a catalog
+page, or Storybook if the project already uses it). Each entry has:
+- the name, its variants and its sizes
+- when to use it
+- when not to use it, with a pointer to the right component
 
-Keep a short list in `docs/design/` or in the code (a catalog page, or Storybook if the project
-already uses it) of the components in `ui/` and `patterns/`, with their variants and sizes. An
-agent should find what exists without reading every file. Adding a catalog tool is a dependency
+An agent looks up the entry instead of guessing props. Adding a catalog tool is a dependency
 decision (rule 7).
+## State patterns
+- **Empty:** a title, a short description and one action. Not a blank area.
+- **Loading:** keep the layout and labels in place so nothing jumps. Mark the region `aria-busy`.
+- **Error:** say what happened and what to do next. Offer a retry when one can work.
+- **Form:** show a field error only after the user has had a chance to fill in the field.
+## Starter set
+Almost every UI needs these. The project decides names and looks. At tier 1, a few CSS classes are
+enough. From tier 2, build them in `ui/` and `patterns/` before anything domain specific.
+- Button, link, and a form field with label, help text and error
+- Dialog, and an alert or toast
+- Card, and a list or table
+- The empty, loading and error states above
+- Page shells and primitives: see [`layouts.md`](layouts.md)

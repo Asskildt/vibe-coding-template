@@ -47,6 +47,8 @@ repeating the values.
 - **Corner radii:** {your actual scale, e.g. 0 / 4 / 8px, or "square, no radius"}
 - **Spacing scale:** {your actual base and steps, e.g. 4px base}
 - **Motion:** {what's allowed (durations, easing) and what isn't}
+- **Breakpoints:** {your actual widths, or "none, single column"}
+- **Principles:** {3 to 5 short lines that help choose between options, e.g. "content first"}
 - **Shells:** {the project's page shells, one line each, e.g. AppShell, PublicShell. See [`layouts.md`](layouts.md)}
 
 If this section is empty, the agent has nothing to match and will reach for defaults, which is
@@ -59,3 +61,5 @@ layout data, and Code Connect links Figma components to code components. Reading
 Writing to the canvas is beta. It is an external service with no code in the repo, so it is cheap
 to add and drop. Adding it is a dependency decision (rule 7). Status is tracked in
 [`../standards/watchlist.md`](../standards/watchlist.md).
+Facts that change with versions, such as a design system's component API or tokens, are fetched
+from its documentation. Do not copy them into skills.
