@@ -53,6 +53,7 @@
   var ui = el('div', 'builder-ui');
   var preview = el('div', 'prompt builder-preview', ui);
   var count = el('p', 'builder-count', ui);
+  count.setAttribute('aria-live', 'polite');
   var choices = el('div', 'builder-choices', ui);
 
   var themes = [];

@@ -15,7 +15,7 @@ Paste one into your coding agent.
 ### New project
 
 ```text
-I want to start a new project (roughly: what it is). Use github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, then read AGENTS.md and docs/planning/README.md. Before any code, ask me what you need to understand the project: the goal, who it's for, the constraints. Decide with me whether it needs the planning chain (it has a skip-it threshold). Walk me through the planning one step at a time instead of guessing, then fill in the AGENTS.md placeholders. Don't start building until we've agreed on the plan.
+I want to start a new project (roughly: what it is). Use https://github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, but leave out web/, scripts/, .githooks/ and MAINTAINING.md. If you leave out any docs files, delete their lines in "Read on Demand" in AGENTS.md. Then read AGENTS.md and docs/planning/README.md. Before any code, ask me what you need to understand the project: the goal, who it's for, the constraints. Decide with me whether it needs the planning chain (it has a skip-it threshold). Walk me through the planning one step at a time instead of guessing, then fill in the AGENTS.md placeholders. Don't start building until we've agreed on the plan.
 Report problems first, each with where it is. If something is unclear, ask me instead of guessing.
 Show me what you plan to change before you change it.
 ```
@@ -297,7 +297,7 @@ Report: Where my practice differs from the defaults and which differences are wo
 ```text
 Read: AGENTS.md, Working Rule 8 ("Keep docs in sync"). docs/architecture.md, docs/domain.md, docs/data-model.md, docs/api-reference.md and docs/deployment.md.
 Do: Compare each of those files with the code it describes, and propose the updates that are missing. Update the matching file in the same session as any change to an endpoint, a page or a domain flow.
-Check: Each changed endpoint, page or flow has a doc change in the same change. The "Last updated" date has moved. Braced placeholders are replaced where the answer is known.
+Check: Each changed endpoint, page or flow has a doc change in the same change. The "Last updated" date has moved, if the file has one. Braced placeholders are replaced where the answer is known.
 Report: Each statement the code contradicts and each part of the code no doc mentions, then the doc files you updated and what changed in each.
 ```
 
@@ -340,6 +340,17 @@ Plain Markdown that gives your coding agent the context it needs, so the plannin
 
 The writing and design rules also work outside code, in documents and slides.
 
+This is the template's own `AGENTS.md`, the file every agent reads first. It holds the rules for every task and points to the other files.
+
+### AGENTS.md
+
+```text
+Read the AGENTS.md of vibe-coding-template as plain text: https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/AGENTS.md. If you can't open it, tell me instead of guessing. For the rest of the template, read https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/README.md. If I have a project, look at it and tell me briefly what the template would give it and what would not fit. If my project has its own AGENTS.md, compare the two and keep what works. Change nothing.
+Report problems first, each with where it is. If something is unclear, ask me instead of guessing.
+```
+
+[Read the whole file on GitHub](https://github.com/Asskildt/vibe-coding-template/blob/main/AGENTS.md)
+
 ## Six context types
 
 The template covers four of the six types as files. Tools and Guardrails you set up in your own tooling. The types come from Google's 2026 report on agentic engineering (ADR 0001).
@@ -371,19 +382,5 @@ Six short documents, filled in order before coding starts, about ten minutes eac
 5. **Milestones.** Build order, and what waits.
 
 6. **Deploy strategy.** Where the code lands.
-
-## Get it
-
-1. **Get the template.** Clone or download it from GitHub.
-
-2. **Copy the files into your project.**
-
-3. **Start.** Open `docs/planning/README.md` for a new project or `docs/adopting.md` for an existing one. Or use the prompts at the top.
-
-[View on GitHub](https://github.com/Asskildt/vibe-coding-template)
-
-**You don't need these files:** `web/`, `scripts/`, `.githooks/` and `MAINTAINING.md`. They run this site and the template's upkeep, so leave them out.
-
-Licensed [MIT](https://github.com/Asskildt/vibe-coding-template/blob/main/LICENSE).
 
 Built at [asskildt.eu](https://asskildt.eu/) / [GitHub](https://github.com/Asskildt/vibe-coding-template) / MIT / 2026

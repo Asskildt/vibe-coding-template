@@ -14,7 +14,7 @@
   <meta property="og:url" content="https://vibe.asskildt.eu/">
   <meta property="og:title" content="Plan before you vibe-code | Vibe Coding Template">
   <meta property="og:description"
-    content="An AGENTS.md template and a short planning chain. Give your coding agent real context to work from, and settle the decisions worth making before the first line of code.">
+    content="An AGENTS.md template and a short planning chain. Give your coding agent real context, and settle the decisions that matter before the first line of code.">
   <meta property="og:image" content="https://vibe.asskildt.eu/og-image.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
@@ -46,6 +46,7 @@
 
   <!-- No-flash theme: apply the stored (or system) theme before first paint. -->
   <script>
+    document.documentElement.classList.add('js');
     (function () {
       var c = localStorage.getItem('theme') || 'system';
       var t = c === 'system'
@@ -84,7 +85,7 @@
   <header class="hero">
     <div class="hero-inner">
       <div class="eyebrow">
-        <img src="favicon.svg" alt="Vibe Coding Template logo" width="26" height="26">
+        <img src="favicon.svg" alt="" width="26" height="26">
         <span>Vibe Coding Template</span>
       </div>
       <h1>Plan before you vibe-code</h1>
@@ -117,7 +118,7 @@
           <button class="copy" type="button" data-copy="p-new" aria-describedby="l-new">Copy prompt</button>
         </div>
         <div class="prompt-body">
-          <pre id="p-new">I want to start a new project (roughly: what it is). Use github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, then read AGENTS.md and docs/planning/README.md. Before any code, ask me what you need to understand the project: the goal, who it's for, the constraints. Decide with me whether it needs the planning chain (it has a skip-it threshold). Walk me through the planning one step at a time instead of guessing, then fill in the AGENTS.md placeholders. Don't start building until we've agreed on the plan.
+          <pre id="p-new">I want to start a new project (roughly: what it is). Use https://github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, but leave out web/, scripts/, .githooks/ and MAINTAINING.md. If you leave out any docs files, delete their lines in "Read on Demand" in AGENTS.md. Then read AGENTS.md and docs/planning/README.md. Before any code, ask me what you need to understand the project: the goal, who it's for, the constraints. Decide with me whether it needs the planning chain (it has a skip-it threshold). Walk me through the planning one step at a time instead of guessing, then fill in the AGENTS.md placeholders. Don't start building until we've agreed on the plan.
 Report problems first, each with where it is. If something is unclear, ask me instead of guessing.
 Show me what you plan to change before you change it.</pre>
         </div>
@@ -345,7 +346,7 @@ Report: Where my practice differs from the defaults and which differences are wo
             <h4>Keep docs current</h4>
             <pre id="area-keep-docs-current">Read: AGENTS.md, Working Rule 8 ("Keep docs in sync"). docs/architecture.md, docs/domain.md, docs/data-model.md, docs/api-reference.md and docs/deployment.md.
 Do: Compare each of those files with the code it describes, and propose the updates that are missing. Update the matching file in the same session as any change to an endpoint, a page or a domain flow.
-Check: Each changed endpoint, page or flow has a doc change in the same change. The "Last updated" date has moved. Braced placeholders are replaced where the answer is known.
+Check: Each changed endpoint, page or flow has a doc change in the same change. The "Last updated" date has moved, if the file has one. Braced placeholders are replaced where the answer is known.
 Report: Each statement the code contradicts and each part of the code no doc mentions, then the doc files you updated and what changed in each.</pre>
           </div>
         </section>
@@ -382,6 +383,187 @@ Report: Where a rule would do the job, where free text or computed numbers appea
         <li>Rules for features that call a language model (<code>docs/ai-features.md</code>)</li>
       </ul>
       <p>The writing and design rules also work outside code, in documents and slides.</p>
+      <p>This is the template's own <code>AGENTS.md</code>, the file every agent reads first. It holds
+        the rules for every task and points to the other files.</p>
+      <div class="prompt agents">
+        <div class="prompt-head">
+          <span class="prompt-label" id="l-agents">AGENTS.md</span>
+          <button class="copy" type="button" data-copy="p-agents" aria-describedby="l-agents">Ask your agent to read it</button>
+        </div>
+        <div class="prompt-body">
+<!-- agents-preview:start -->
+<pre id="agents-preview"># AI Agent Guide: Template
+
+## Project Overview
+
+**What are we building?** {One or two sentences: what the project is, who it's for, what makes it distinct.}
+
+- **Stack:** {e.g. Hono + TypeScript backend, Drizzle ORM, PostgreSQL. Vue 3 + Nuxt frontend.}
+- **Goal:** {The one thing the project has to get right.}
+- **Tiers:** {Structure A | B | C} (`docs/structure.md`), {Design 1 | 2 | 3 | no UI} (`docs/design/README.md`). The two scales are independent.
+- **Status:** {Planning | early development | in production.} Be explicit whether `docs/` is *design* or *documentation of existing behavior*, so no one mistakes a plan for a fact.
+
+---
+
+## Working Rules
+
+These apply to every task.
+
+1. **Never commit without an explicit request.** `git status` and `git diff` are fine. `git add` and `git commit` require the user to ask. When a task is done, ask: "Want me to create a commit for this?" and suggest a message. A task that explicitly asks for a commit or a PR covers it: commit and open the PR within that task.
+2. **Stop instead of hammering.** After two or three failed attempts at the *same* error, stop patching and diagnose the root cause. Still unsure: describe the problem and what you tried, and hand back to the user. **If you repeat the same mistake (a forgotten pattern, a broken convention), propose a docs update (`docs/` or this file), not just a fix. It is usually missing context.**
+3. **Ask, don't guess.** If a decision isn't covered by existing docs or patterns, ask rather than improvise. Never guess at domain logic, numbers, or legal requirements. If you are stuck or must guess the intent, stop and ask a concrete question with the options you see. Don't work around the problem to make the task pass.
+4. **Simplicity first.** Build clean, separated modules at the lowest complexity that works. Don't introduce a generic abstraction before three concrete cases have shown what it must handle. See "Code: Proportional Diffs".
+5. **Cohesive files.** Split a file when it gains something real: a separate responsibility, reuse, or logic that can be tested alone. Line count is a signal to look, not a reason to split. Around 300 lines is a rule of thumb for looking harder. Tiny files without a responsibility of their own, and a split that makes the total clearly bigger, are signs of a wrong split. Weigh it against folder width (`docs/structure.md`). Generated files, lockfiles, migrations and fixtures are exempt.
+6. **Don't over-comment.** Code reflects the current state, not history. Write comments only to explain *why* when it isn't obvious, not what the code does or "changed from X".
+7. **Don't add dependencies without clearing it first.** New libraries, frameworks, or heavy tooling get discussed first. Keep the stack small. And verify that a package, library, or API name actually exists (via the lockfile, official docs, or a quick search) before using it, language models sometimes invent plausible names that don't exist.
+8. **Keep docs in sync.** Any change that touches an API endpoint, a page, or a domain flow updates the corresponding documentation in the *same* work session. Documentation is code, not an afterthought.
+9. **English code, Norwegian domain.** Variables, functions, and comments in English. User-facing text and domain discussion in Norwegian. {Adjust if the project is fully Norwegian or fully English.}
+10. **Replace means delete.** When you replace something, delete the old version in the same change, including its tests and unused helper files. Don't leave dead code around "just in case". Git remembers what was there.
+11. **Suggest, don't perform, the irreversible.** For actions that are hard to reverse or have broad impact (deleting data, production changes, migrations against real data), the default is to suggest and ask for confirmation, not to execute. Local, reversible changes (editing files, running tests) can be done freely.
+12. **Branch workflow:** {Describe what applies, does the agent work directly on the working branch, or create feature branches? Never push to `main`/production without an explicit request. Merge strategy: [merge commit | squash | rebase]. Commit messages: [Git-project style | Conventional Commits]. Suggested defaults: `docs/ai-workflow.md`, "Git for agents" and "Collaboration". Delete this line if the project is simple enough that it doesn't matter.}
+13. **Short file, details in their own files.** Every line loads in every session, and long instruction files are followed less reliably. This file holds the overview and the rules that apply everywhere. Deep detail lives under `docs/`. Move out sections only some tasks need and leave a pointer that says when to read them. Delete a section rather than keep it "just in case".
+14. **An agent never approves or merges its own work.** A person or a separate review does that. Roles: `docs/ai-workflow.md`, "Roles".
+
+---
+
+## Setup Commands
+
+```bash
+{npm install}          # Install dependencies
+{npm run dev}          # Dev server
+{npm run build}        # Production build
+{npm run test:run}     # Test suite, single run (not watch)
+{npm run lint}         # Linting
+{npx tsc --noEmit}     # Type check
+```
+
+{Environment variables in `.env`, see `.env.example`. List the critical ones here.}
+
+---
+
+## Directory Structure
+
+{Show the actual structure with one line of explanation per folder. Keep it readable on one screen. An example layout: `docs/structure.md`.}
+
+**Principle:** Each folder and file has one area of responsibility. New code goes in the right
+module, not wherever is easiest. Easy to navigate for a person and an agent from names alone.
+Details and checks: `docs/structure.md`.
+
+- **Dependency direction** (when the project has `core/` and `modules/`). `core/` never imports from `modules/`. A module imports another module only through its public export (one index file), never its internal files. No import cycles.
+- **Folder width.** At 10 or more files at the same level, consider grouping into subfolders by responsibility, not by type (no `utils/` or `helpers/`).
+- **Enforcement scales with structure tier** (A to C in `docs/structure.md`): review, then lint rules, then CI boundary checks. Recommendations, not requirements.
+
+---
+
+## Code: Proportional Diffs
+
+- **Diff size follows the task.** A bug fix touches the bug.
+- **No drive-by changes.** Don't reformat, rename or "improve" lines outside the task.
+- **No speculative code.** No options, parameters, fallbacks or abstractions for needs that don't exist yet.
+- **No defense against impossible states.** If types or validation rule it out, don't check again.
+- **Catch only what you can handle.** No try/catch that just logs and rethrows.
+- **Reuse before writing, in this order:** what the project and platform already have, then configuration, then generation (`docs/foundations.md`, "API contract"), then an established library (cleared under rule 7), then your own code. Never write your own OAuth, JWT validation, encryption or password hashing.
+- **Use the project's existing CI/CD pipelines and infrastructure modules** instead of writing new ones.
+- **No unrequested artifacts:** summary `.md` files, demo scripts, extra READMEs.
+
+---
+
+## Read on Demand
+
+Rule 13's index. Read the file when the task matches:
+
+- Planning a new project: `docs/planning/README.md`, then `00-brief.md` to `05-deploy-strategy.md` in order.
+- Writing or reviewing code: `docs/code-style.md`.
+- Writing tests, running checks, or reporting a task as done: `docs/testing.md`.
+- Code that hits a database, renders lists, or defines API responses and errors: `docs/backend.md`.
+- Configuration, logging, an API endpoint or frontend data fetching: `docs/foundations.md`.
+- Creating files, folders or cross-module imports: `docs/structure.md`. Adopting the template in an existing project: `docs/adopting.md`. Firebase or Supabase: `docs/security.md`.
+- Building or changing UI: `docs/design/README.md`, then the file for the task (`tokens.md`, `components.md`, `layouts.md`, `accessibility.md`, and `seo.md` for public pages).
+- Text that users or visitors read (UI copy, error messages, generated content, a public README): `docs/design/ai-tells.md`.
+- Adopting a new standard, format or tool: `docs/standards/README.md` and `docs/standards/watchlist.md`. Optional.
+- Changing the database schema: `.agents/examples/migrate-database.md`. Only with a database. It is a skeleton for a skill: fill it in, or delete it together with this line.
+- A feature that calls a language model: `docs/ai-features.md`. Only if the project has one.
+- A number, date, quote or named institution in a doc or on the site: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
+- Delegating work, choosing a model or splitting work across agents: `docs/ai-workflow.md`.
+- Onboarding people to the project (run locally, propose a change, who approves): `CONTRIBUTING.md`, a template for people. Agents follow this file.
+- Project knowledge, kept current: `docs/architecture.md`, `docs/domain.md`, `docs/data-model.md`, `docs/api-reference.md`, `docs/deployment.md`.
+- Why a choice was made: `docs/decisions/`. An ADR you wrote is `Proposed` until a person has read it. Ideas not taken in now: `docs/ideas.md`.
+- Skills and examples (tool support varies): `.agents/README.md`, `.agents/skills/`, `.agents/examples/`.
+
+---
+
+## Writing: Precision Over Volume
+
+Applies to all text you write: replies, docs, commit messages, PR text, comments, UI copy. The
+goal is text people read to the end.
+
+- **Answer first.** Result or conclusion in the first sentence; background after, only if needed.
+- **Say each point once.** Cut sentences that announce ("Here is ..."), restate, or summarize what was just said.
+- **Concrete over general.** A number, name, path or example: not "faster", but "800 ms → 120 ms".
+- **Assessments: problems first, plainly.** No praise padding around the findings.
+- **Stop when done.** No closing summary, no "let me know if ...", no offers of further variants. The commit question in rule 1 is the one exception. Don't narrate process or list your changes unless asked.
+- **Length and structure follow content.** A short question gets a short answer. No fixed template; scannable headings only in longer docs.
+- **Editing someone else's text: change only what was asked.** A language wash fixes errors and keeps the author's words, rhythm and quirks. It is not a rewrite.
+- **Cut pass before finishing.** Reread the diff and the text, and delete what the task or the reader doesn't need.
+
+---
+
+## Security
+
+- **Auth:** explicit. A dev bypass requires a named flag that cannot be combined with production.
+- **Tenant/user isolation** (projects with a database): every `update`/`delete`/`findFirst` against a table with an owner ID has it in the `where`, even when the ID comes from an earlier scoped read. That makes the rule greppable. Prefer RLS at the database level where the platform supports it. With Firebase or Supabase, see `docs/security.md`.
+- **Secrets:** environment variables only, never in code. Don't echo secret values in responses.
+- **Local agent credentials:** token or credential files for agents (e.g. a dev token file) are gitignored before first use.
+- **CORS** (projects with a backend): allow-list, never wildcard in production.
+- **Input:** sanitize and validate everything from outside. Parameterized queries, never string interpolation in SQL.
+
+---
+
+## Files: Free to Edit vs Sign-Off Required
+
+Rule 11 covers irreversible *actions*; this covers protected *artifacts*: settled decisions such as
+a signed-off design spec, an approved logo, legal or contractual text. Edit them only after asking.
+List the real ones so the boundary is greppable, not guessed.
+
+**Needs sign-off before editing:**
+
+- {`docs/design/`: the approved design spec and tokens}
+- {`assets/logo.svg`: approved logo (a color swap via CSS vars is fine; the mark's form is not)}
+- {legal / contractual / compliance copy}
+
+**Free to edit:**
+
+- {source under `src/`: following the rules above}
+- {`docs/**`: documentation and procedures}
+- {tests, config, templates}
+
+---
+
+## Traps
+
+&gt; Things that cost hours if you don't know about them. Fill in the real ones as they surface:
+&gt; a problem that's known but not written down disappears. Write the concrete consequence, not
+&gt; just the rule.
+
+- {Example: "Raw SQL must live in `drizzle/`, otherwise the migration never runs, with no error."}
+
+---
+
+## Known Limitations
+
+&gt; Technical debt that exists in the code, with the reason it stands. Add an item when you
+&gt; discover one. Delete it when it is fixed (rule 10).
+
+- {Example: "No real auth yet. The dev bypass applies until JWT is wired in."}</pre>
+<!-- agents-preview:end -->
+        </div>
+        <button class="prompt-expand" type="button" aria-expanded="false" aria-controls="agents-preview" aria-describedby="l-agents">Expand</button>
+      </div>
+      <div hidden>
+        <pre id="p-agents">Read the AGENTS.md of vibe-coding-template as plain text: https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/AGENTS.md. If you can't open it, tell me instead of guessing. For the rest of the template, read https://raw.githubusercontent.com/Asskildt/vibe-coding-template/main/README.md. If I have a project, look at it and tell me briefly what the template would give it and what would not fit. If my project has its own AGENTS.md, compare the two and keep what works. Change nothing.
+Report problems first, each with where it is. If something is unclear, ask me instead of guessing.</pre>
+      </div>
+      <p><a href="https://github.com/Asskildt/vibe-coding-template/blob/main/AGENTS.md">Read the whole file on GitHub</a></p>
     </section>
 
     <section>
@@ -419,25 +601,6 @@ Report: Where a rule would do the job, where free text or computed numbers appea
       </ol>
     </section>
 
-    <section>
-      <h2>Get it</h2>
-      <ol class="steps">
-        <li><strong>Get the template.</strong> Clone or download it from GitHub.</li>
-        <li><strong>Copy the files into your project.</strong></li>
-        <li><strong>Start.</strong> Open <code>docs/planning/README.md</code> for a new project or
-          <code>docs/adopting.md</code> for an existing one. Or use the prompts at the top.</li>
-      </ol>
-      <p><a class="cta" href="https://github.com/Asskildt/vibe-coding-template">View on GitHub
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M7 17 17 7M8 7h9v9" />
-          </svg></a></p>
-      <p class="note"><strong>You don't need these files:</strong> <code>web/</code>,
-        <code>scripts/</code>, <code>.githooks/</code> and <code>MAINTAINING.md</code>. They run
-        this site and the template's upkeep, so leave them out.</p>
-      <p class="license">Licensed <a
-          href="https://github.com/Asskildt/vibe-coding-template/blob/main/LICENSE">MIT</a>.</p>
-    </section>
   </main>
 
   <footer>
@@ -445,12 +608,12 @@ Report: Where a rule would do the job, where free text or computed numbers appea
       <p class="mono">Built at <a href="https://asskildt.eu/">asskildt.eu</a> &nbsp;/&nbsp;
         <a href="https://github.com/Asskildt/vibe-coding-template">GitHub</a> &nbsp;/&nbsp; MIT
         &nbsp;/&nbsp; 2026</p>
-      <button class="theme-toggle" type="button" aria-label="Switch color theme" title="Switch theme">
+      <button class="theme-toggle" type="button" title="Switch theme">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="14" height="14" aria-hidden="true">
           <path fill="currentColor"
             d="M256 160c-52.9 0-96 43.1-96 96s43.1 96 96 96 96-43.1 96-96-43.1-96-96-96zm246.4 80.5l-94.7-47.3 33.5-100.4c4.5-13.6-8.4-26.5-21.9-21.9l-100.4 33.5-47.4-94.8c-6.4-12.8-24.6-12.8-31 0l-47.3 94.7L92.7 70.8c-13.6-4.5-26.5 8.4-21.9 21.9l33.5 100.4-94.8 47.4c-12.8 6.4-12.8 24.6 0 31l94.7 47.3-33.5 100.5c-4.5 13.6 8.4 26.5 21.9 21.9l100.4-33.5 47.4 94.8c6.4 12.8 24.6 12.8 31 0l47.3-94.7 100.5 33.5c13.6 4.5 26.5-8.4 21.9-21.9l-33.5-100.4 94.8-47.4c12.8-6.4 12.8-24.6 0-31zm-155.9 106c-49.9 49.9-131.1 49.9-181 0-49.9-49.9-49.9-131.1 0-181 49.9-49.9 131.1-49.9 181 0 49.9 49.9 49.9 131.1 0 181z" />
         </svg>
-        <span class="theme-label">System</span>
+        <span class="visually-hidden">Theme: </span><span class="theme-label">System</span>
       </button>
     </div>
   </footer>

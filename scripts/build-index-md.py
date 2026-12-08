@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Generate web/index.md from web/index.html (stdlib only).
+"""Generate web/index.md from web/index.html (stdlib only). Also copies AGENTS.md into the
+preview in web/index.html, between the agents-preview markers.
 
 Usage:
-  python3 scripts/build-index-md.py          write web/index.md
-  python3 scripts/build-index-md.py --check  exit 1 if web/index.md is out of date, if a prompt
+  python3 scripts/build-index-md.py          write web/index.html (preview) and web/index.md
+  python3 scripts/build-index-md.py --check  exit 1 if either is out of date, if a prompt
                                              names a file or quoted heading that doesn't exist, or
                                              if a path in web/llms.txt doesn't exist
 """
@@ -16,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "web" / "index.html"
 OUT = ROOT / "web" / "index.md"
+AGENTS = ROOT / "AGENTS.md"
 
 HEADER = "<!-- Generated from index.html by scripts/build-index-md.py. Do not edit by hand. -->"
 SKIP_TAGS = {"head", "script", "style", "svg", "button"}
@@ -40,6 +42,7 @@ class Converter(HTMLParser):
         self.links = []
         self.in_pre = False
         self.pre_text = ""
+        self.pre_skip = False
         self.label = None
         self.repo_link = None
 
@@ -94,19 +97,23 @@ class Converter(HTMLParser):
             self.label = []
         elif tag == "pre":
             self.in_pre = True
+            self.pre_skip = a.get("id") == "agents-preview"
             self.pre_text = ""
         elif tag == "a":
+            self.cta_block = False
             if "cta" in classes:
                 if self.in_class("hero"):
                     self.repo_link = a.get("href", "")
                     self.skip_depth = 1
                     return
-                self.start_block()
+                if self.buf is None:
+                    self.cta_block = True
+                    self.start_block()
             self.links.append(a.get("href", ""))
             self.put("[")
         elif tag == "code":
             self.put("`")
-        elif tag == "strong":
+        elif tag in ("strong", "dt"):
             self.put("**")
 
     def handle_endtag(self, tag):
@@ -131,15 +138,18 @@ class Converter(HTMLParser):
             fence = "```"
             while fence in text:
                 fence += "`"
-            self.blocks.append(f"{fence}text\n{text}\n{fence}")
+            if not self.pre_skip:  # the AGENTS.md preview stays out of index.md
+                self.blocks.append(f"{fence}text\n{text}\n{fence}")
         elif tag == "a":
             href = self.links.pop()
             self.put(f"]({href})")
             self.buf = [re.sub(r"\s+\]\(", "](", "".join(self.buf))] if self.buf else self.buf
-            if "cta" in classes:
+            if self.cta_block:
                 self.end_block()
         elif tag == "code":
             self.put("`")
+        elif tag == "dt":
+            self.put(":** ")
         elif tag == "strong":
             # Grid items read "**Label:** text".
             self.put(":** " if self.in_class("item") else "**")
@@ -169,6 +179,8 @@ def check_prompts():
     """Return problems: missing files and quoted headings not found in the prompt's files."""
     problems = []
     for pid, raw in re.findall(r'<pre id="([^"]+)">(.*?)</pre>', SRC.read_text(encoding="utf-8"), re.S):
+        if pid == "agents-preview":
+            continue
         text = html.unescape(raw)
         paths = RAW_URL.findall(text)
         text = RAW_URL.sub(" ", text)
@@ -197,23 +209,39 @@ def check_llms():
     """Return problems: paths listed in web/llms.txt that don't exist in the repo."""
     paths = LLMS_PATH.findall(LLMS.read_text(encoding="utf-8"))
     return [f"llms.txt: file not found: {p}" for p in paths if not (ROOT / p).is_file()]
-def build():
+PREVIEW = re.compile(r"(<!-- agents-preview:start -->\n).*?(\n<!-- agents-preview:end -->)", re.S)
+def render_html():
+    """Return web/index.html with the AGENTS.md preview filled in. The block at the top that is
+    meant to be deleted in a new project is left out."""
+    text = AGENTS.read_text(encoding="utf-8")
+    text = re.sub(r"\n(?:>.*\n)+\s*(?:---\n)?\s*", "\n", text, count=1).strip("\n")
+    pre = f'<pre id="agents-preview">{html.escape(text, quote=False)}</pre>'
+    source = SRC.read_text(encoding="utf-8")
+    if not PREVIEW.search(source):
+        raise SystemExit("web/index.html has no agents-preview markers")
+    return PREVIEW.sub(lambda m: m.group(1) + pre + m.group(2), source)
+def build(source):
     conv = Converter()
-    conv.feed(SRC.read_text(encoding="utf-8"))
+    conv.feed(source)
     conv.close()
     head = [HEADER, f"Canonical page: {conv.canonical}"]
     return "\n\n".join(head + conv.blocks) + "\n"
 
 
 def main():
-    content = build()
+    source = render_html()
+    content = build(source)
     if "--check" in sys.argv[1:]:
         current = OUT.read_bytes().decode("utf-8") if OUT.exists() else None
         problems = check_prompts() + check_llms()
+        if SRC.read_bytes().decode("utf-8") != source:
+            problems.append("The AGENTS.md preview in web/index.html is out of date. Run: python3 scripts/build-index-md.py")
         if current != content:
             problems.append("web/index.md is out of date. Run: python3 scripts/build-index-md.py")
         print("\n".join(problems))
         return 1 if problems else 0
+    with open(SRC, "w", encoding="utf-8", newline="\n") as f:
+        f.write(source)
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write(content)
     return 0

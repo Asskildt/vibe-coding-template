@@ -6,7 +6,7 @@ The HTML page at https://vibe.asskildt.eu/ is canonical. The markdown version ha
 
 ## Page
 
-- [Landing page (markdown)](https://vibe.asskildt.eu/index.md): The page text, the two starting prompts and every part of the prompt builder: intro, closing, and for each theme a whole-theme part and its areas, each with a build and a review variant
+- [Landing page (markdown)](https://vibe.asskildt.eu/index.md): The page text, the two starting prompts and every part of the prompt builder: intro, closing, and for each theme a whole-theme part and its areas
 
 ## Template files
 

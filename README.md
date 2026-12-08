@@ -33,9 +33,9 @@ reads the conventions at the source.
 ```text
 I want to start a new project (roughly: what it is). Use
 github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, but leave out
-web/, scripts/, .githooks/ and MAINTAINING.md, and delete their lines in "Read on Demand"
-in AGENTS.md. Then read AGENTS.md and docs/planning/README.md. Before any code, ask me what you need to understand
-the project: the goal, who it's for, the constraints. Decide with me whether it needs the
+web/, scripts/, .githooks/ and MAINTAINING.md. If you leave out any docs files, delete
+their lines in "Read on Demand" in AGENTS.md. Then read AGENTS.md and docs/planning/README.md.
+Before any code, ask me what you need to understand the project: the goal, who it's for, the constraints. Decide with me whether it needs the
 planning chain (it has a skip-it threshold). Walk me through the planning one step at a time
 instead of guessing, then fill in the AGENTS.md placeholders. Don't start building until
 we've agreed on the plan.
@@ -50,10 +50,10 @@ combined prompt.
 
 ## How to use it
 1. **Copy the files** into your new project (or use this repo as a GitHub template).
-2. **Leave out what belongs to this repo.** When you leave out or delete a file or folder, also
-   delete its line in "Read on Demand" in `AGENTS.md`:
+2. **Leave out what belongs to this repo.**
    - `web/`, `scripts/`, `.githooks/` and `MAINTAINING.md`: the landing page and its tooling.
-   - `docs/standards/`: optional. Keep it if you want a routine for adopting standards.
+   - `docs/standards/`: optional. Keep it if you want a routine for adopting standards. If you
+     leave it out, delete its line in "Read on Demand" in `AGENTS.md`.
    - `.gitignore`: the `.agents/` rules fit this repo. If your project uses `.agents/` for other
      things, adjust them.
 3. **Decide if you need the planning chain.** Read
