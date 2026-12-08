@@ -69,3 +69,13 @@ The template's own parked ideas, in the format of `docs/ideas.md`.
 - **Date:** 2026-12-07
 - **Why not now:** `code-style.md` says the examples assume a TypeScript stack, and examples in several languages would add text to every project.
 - **Becomes relevant when:** A project on another stack finds the rules hard to translate.
+### Local instruction file per repo
+- **Idea and source:** A personal, uncommitted instruction file per repo, for example `AGENTS.local.md`, next to a global file in the home folder and the repo's `AGENTS.md`. Source: Løkensgard, "A Chief of Staff, a Swarm of Agents and Me", Intility Engineering, <https://engineering.intility.com/article/a-chief-of-staff-a-swarm-of-agents-and-me.md>. Research in `.agents/tasks/intility/research.md`.
+- **Date:** 2026-12-08
+- **Why not now:** Only Claude Code documents a local file (`CLAUDE.local.md`). No primary source documents `AGENTS.local.md`, and it is one person's practice.
+- **Becomes relevant when:** A tool beyond Claude Code documents a local file, or `AGENTS.local.md` is documented in the agents.md specification.
+### Cleanup skills
+- **Idea and source:** One skill that finds tests that are not needed or cover the same thing. One that deletes comments that only repeat the code, moves decisions to ADRs and turns TODOs into issues. Source: the same article.
+- **Date:** 2026-12-08
+- **Why not now:** The template has not used them itself.
+- **Becomes relevant when:** They have been tried in a project.

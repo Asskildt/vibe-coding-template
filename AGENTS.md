@@ -28,7 +28,7 @@ These apply to every task.
 
 1. **Never commit without an explicit request.** `git status` and `git diff` are fine. `git add` and `git commit` require the user to ask. When a task is done, ask: "Want me to create a commit for this?" and suggest a message. A task that explicitly asks for a commit or a PR covers it: commit and open the PR within that task.
 2. **Stop instead of hammering.** After two or three failed attempts at the *same* error, stop patching and diagnose the root cause. Still unsure: describe the problem and what you tried, and hand back to the user. **If you repeat the same mistake (a forgotten pattern, a broken convention), propose a docs update (`docs/` or this file), not just a fix. It is usually missing context.**
-3. **Ask, don't guess.** If a decision isn't covered by existing docs or patterns, ask rather than improvise. Never guess at domain logic, numbers, or legal requirements.
+3. **Ask, don't guess.** If a decision isn't covered by existing docs or patterns, ask rather than improvise. Never guess at domain logic, numbers, or legal requirements. If you are stuck or must guess the intent, stop and ask a concrete question with the options you see. Don't work around the problem to make the task pass.
 4. **Simplicity first.** Build clean, separated modules at the lowest complexity that works. Don't introduce a generic abstraction before three concrete cases have shown what it must handle. See "Code: Proportional Diffs".
 5. **Cohesive files.** Split a file when it gains something real: a separate responsibility, reuse, or logic that can be tested alone. Line count is a signal to look, not a reason to split. Around 300 lines is a rule of thumb for looking harder. Tiny files without a responsibility of their own, and a split that makes the total clearly bigger, are signs of a wrong split. Weigh it against folder width (`docs/structure.md`). Generated files, lockfiles, migrations and fixtures are exempt.
 6. **Don't over-comment.** Code reflects the current state, not history. Write comments only to explain *why* when it isn't obvious, not what the code does or "changed from X".
@@ -104,7 +104,7 @@ Rule 13's index. Read the file when the task matches:
 - Delegating work, choosing a model or splitting work across agents: `docs/ai-workflow.md`.
 - Onboarding people to the project (run locally, propose a change, who approves): `CONTRIBUTING.md`, a template for people. Agents follow this file.
 - Project knowledge, kept current: `docs/architecture.md`, `docs/domain.md`, `docs/data-model.md`, `docs/api-reference.md`, `docs/deployment.md`.
-- Why a choice was made: `docs/decisions/`. Ideas not taken in now: `docs/ideas.md`.
+- Why a choice was made: `docs/decisions/`. An ADR you wrote is `Proposed` until a person has read it. Ideas not taken in now: `docs/ideas.md`.
 - Skills and examples (tool support varies): `.agents/README.md`, `.agents/skills/`, `.agents/examples/`.
 
 ---
