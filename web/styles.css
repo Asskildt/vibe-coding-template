@@ -347,6 +347,157 @@ code {
   color: var(--teal);
 }
 
+/* Prompt builder: one compact row per theme, areas open on demand, one combined preview. */
+.builder-ui {
+  margin: 1.25rem 0;
+}
+.mode-set {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.5rem;
+  margin: 0 0 0.25rem;
+  padding: 0 0 0.25rem;
+  border: 0;
+}
+.mode-set legend {
+  float: left;
+  margin-right: 1.5rem;
+  padding: 0;
+  font-weight: 600;
+}
+.theme-set {
+  padding: 0.15rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.theme-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+.theme-row .check {
+  flex: none;
+  font-weight: 600;
+}
+.theme-blurb {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.area-toggle {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--line-soft);
+  background: none;
+  font: inherit;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+}
+.area-toggle:hover {
+  border-color: var(--line);
+  color: var(--ink);
+}
+.area-chevron {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translate(-1px, -1px);
+}
+.area-toggle[aria-expanded="true"] .area-chevron {
+  transform: rotate(-135deg);
+}
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+.check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin: 0;
+  accent-color: var(--teal-accent);
+}
+.area-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  padding: 0.25rem 0 0.25rem 1.55rem;
+}
+.area-list[hidden] {
+  display: none;
+}
+.builder-count {
+  margin: 0.75rem 0;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.builder-preview {
+  border: 1px solid var(--line);
+}
+.builder-preview .prompt-head {
+  min-height: 2.6rem;
+}
+.builder-output,
+.builder-source pre {
+  margin: 0;
+  padding: 0.9rem 0.95rem;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--ink);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+.builder-output {
+  max-height: 24rem;
+  overflow: auto;
+}
+.builder-output.empty {
+  color: var(--muted);
+}
+.copy:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.copy:disabled:hover {
+  border-color: var(--line-soft);
+  color: var(--muted);
+}
+.builder-source .theme {
+  border-top: 1px solid var(--line-soft);
+  padding: 0.5rem 0;
+}
+.builder-source h4 {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
 /* Chain — square index markers, monospace. */
 ol.chain {
   margin: 1.4rem 0;
@@ -438,6 +589,9 @@ footer a {
 
 /* Mobile — tighten spacing, let the grid collapse to one column. */
 @media (max-width: 600px) {
+  .theme-blurb {
+    display: none;
+  }
   .hero-inner {
     padding: 2.5rem 1.25rem 2.25rem;
   }
@@ -462,7 +616,10 @@ footer a {
 /* Keyboard focus — a sharp visible ring, matching the design. Keyboard-only
    users need this the way the CTA needs a hover state. */
 a:focus-visible,
-button:focus-visible {
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+.builder-output:focus-visible {
   outline: 2px solid var(--teal);
   outline-offset: 2px;
 }

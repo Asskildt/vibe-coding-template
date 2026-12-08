@@ -42,6 +42,10 @@ we've agreed on the plan.
 
 **Existing project:** copy the "Existing project" prompt from the [landing page](https://vibe.asskildt.eu).
 It points your agent at `docs/adopting.md`.
+
+Want other parts of the template, such as the writing rules or the testing rules? Pick a whole theme
+or single areas in the [prompt builder](https://vibe.asskildt.eu/#prompt-builder), choose build or
+review, and copy one combined prompt.
 ## How to use it
 1. **Copy the files** into your new project (or use this repo as a GitHub template).
 2. **Delete or replace what belongs to this repo.** When you delete a file or folder, also delete its
