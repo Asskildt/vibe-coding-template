@@ -145,10 +145,18 @@ A suggested default for rule 12 in `AGENTS.md`. Replace it if the project works 
 - **One worktree per parallel task.** Each agent task that runs in parallel gets its own git worktree, so it doesn't disturb a person working in the main folder.
 - **Dependent tasks build on each other.** Branch the second task from the first and merge in order.
 - **A person or a separate review merges.** The agent that wrote the change never merges it (rule 14).
-- **Rebase after each merge.** The tasks still open rebase on the new `main` before they continue.
+- **Catch up after each merge.** The tasks still open bring in the new `main` before they continue, by the project's merge strategy (rule 12). Rebase only branches no one else has fetched.
 - **Hands off other worktrees.** An agent never moves or deletes a worktree it didn't create.
 - **Core changes for an experiment go first.** Make them as a separate change with its own tests, so they stand if the experiment is deleted. The experiment builds on it in its own commits or branch.
-- The PR template has a checkbox for "rebased on the latest `main`".
+- The PR template has a checkbox for "rebased on the latest `main`". It applies only to projects that rebase.
+## Collaboration
+Defaults for rule 12. The project fills in the choices.
+- **One logical change per commit and per PR.**
+- **One commit-message pattern, written in rule 12.** Either Git's own style (imperative summary, blank line, then why; [SubmittingPatches](https://git-scm.com/docs/SubmittingPatches)) or [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Neither is required. Conventional Commits pays off when a changelog and version bumps are generated from the messages.
+- **One branch per task.** `main` changes only through a PR, or when someone explicitly asks.
+- **Merge strategy is written in rule 12.** Rebase only branches no one else has fetched.
+- **Conflicts.** The agent resolves conflicts in files it changed itself. If the conflict involves someone else's changes, it stops and asks.
+- **Teams.** Protect `main` (require a PR and passing status checks, [GitHub docs](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)). The person who asked the agent for the change does not approve it; someone else does. This is a team rule: GitHub's setting "require approval of the most recent reviewable push" covers who pushed last, not who gave the instruction. Where several people own different parts, a `CODEOWNERS` file maps paths to the people who are asked to review them ([GitHub docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners)).
 
 ## Verification threshold
 

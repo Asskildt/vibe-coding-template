@@ -32,4 +32,6 @@ Don't reshape the project in one pass. Work in small steps, each one reviewable 
    Use the project's existing tooling, or a small script, before adding a dependency (rule 7).
 
 
+8. **Fill in rule 12 and `CONTRIBUTING.md`.** Write the branch workflow, merge strategy and commit-message pattern in rule 12, then fill in the `CONTRIBUTING.md` template.
+
 For UI values, see "Migrating an existing UI" in `docs/design/tokens.md`.

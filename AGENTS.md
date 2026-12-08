@@ -37,7 +37,7 @@ These apply to every task.
 9. **English code, Norwegian domain.** Variables, functions, and comments in English. User-facing text and domain discussion in Norwegian. {Adjust if the project is fully Norwegian or fully English.}
 10. **Replace means delete.** When you replace something, delete the old version in the same change, including its tests and unused helper files. Don't leave dead code around "just in case". Git remembers what was there.
 11. **Suggest, don't perform, the irreversible.** For actions that are hard to reverse or have broad impact (deleting data, production changes, migrations against real data), the default is to suggest and ask for confirmation, not to execute. Local, reversible changes (editing files, running tests) can be done freely.
-12. **Branch workflow:** {Describe what applies, does the agent work directly on the working branch, or create feature branches? Never push to `main`/production without an explicit request. Suggested default for parallel agent tasks: `docs/ai-workflow.md`, "Git for agents". Delete this line if the project is simple enough that it doesn't matter.}
+12. **Branch workflow:** {Describe what applies, does the agent work directly on the working branch, or create feature branches? Never push to `main`/production without an explicit request. Merge strategy: [merge commit | squash | rebase]. Commit messages: [Git-project style | Conventional Commits]. Suggested defaults: `docs/ai-workflow.md`, "Git for agents" and "Collaboration". Delete this line if the project is simple enough that it doesn't matter.}
 13. **Short file, details in their own files.** Every line loads in every session, and long instruction files are followed less reliably. This file holds the overview and the rules that apply everywhere. Deep detail lives under `docs/`. Move out sections only some tasks need and leave a pointer that says when to read them. Delete a section rather than keep it "just in case".
 14. **An agent never approves or merges its own work.** A person or a separate review does that. Roles: `docs/ai-workflow.md`, "Roles".
 
@@ -102,6 +102,7 @@ Rule 13's index. Read the file when the task matches:
 - A feature that calls a language model: `docs/ai-features.md`. Only if the project has one.
 - A number, date, quote or named institution in a doc or on the site: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
 - Delegating work, choosing a model or splitting work across agents: `docs/ai-workflow.md`.
+- Onboarding people to the project (run locally, propose a change, who approves): `CONTRIBUTING.md`, a template for people. Agents follow this file.
 - Project knowledge, kept current: `docs/architecture.md`, `docs/domain.md`, `docs/data-model.md`, `docs/api-reference.md`, `docs/deployment.md`.
 - Why a choice was made: `docs/decisions/`. Ideas not taken in now: `docs/ideas.md`.
 - Skills and examples (tool support varies): `.agents/README.md`, `.agents/skills/`, `.agents/examples/`.

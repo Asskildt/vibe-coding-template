@@ -4,13 +4,13 @@
 
 ## How to verify
 
-{The command(s) or steps a reviewer runs to confirm it works. "It looks right" is not verification.}
+{The command(s) or steps a reviewer runs to confirm it works. State which parts an agent wrote and how each was verified. "It looks right" is not verification.}
 
 ## Definition of Done
 
 All items in `docs/testing.md` ("Definition of Done") hold before merge. PR-only items:
 
-- [ ] Rebased on the latest `main`
+- [ ] Rebased on the latest `main` (only in projects that rebase)
 - [ ] Refactoring only: net lines without tests and translations: {+/- N}. An increase is explained in the notes.
 
 ## Check visually

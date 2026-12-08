@@ -6,8 +6,8 @@
 > the template deliberately keeps out of committed infrastructure. Answer the questions below for
 > *this* project, then record the outcome as an ADR in `docs/decisions/`.
 >
-> This extends rule 12 in `AGENTS.md` (branch workflow): that rule covers how you branch
-> internally; this file covers *where the code actually lands* when it deploys.
+> This extends rule 12 in `AGENTS.md` (branch workflow, merge strategy, commit messages): that rule
+> covers how work gets into `main`; this file covers *where the code actually lands* when it deploys.
 >
 > Once the project deploys, the living description (what actually runs) goes in
 > [`../deployment.md`](../deployment.md).
@@ -20,9 +20,24 @@
 1. **Containerized or platform-native?** Some platforms (e.g. Vercel, Railway) build straight from
    the repo with no Dockerfile of your own; others expect a container. Don't add a Dockerfile you
    don't need, but know which model your target uses before you commit to it.
-2. **Which branch triggers which environment?** The common shape is `main` → production, and
-   `dev`/feature branches → preview/staging. Write down the mapping so it's not folklore. This is
-   the deploy-side of rule 12.
+2. **Which branch triggers which environment?** Pick one of three patterns and write down the
+   mapping so it's not folklore. This is the deploy-side of rule 12. The "fits when" lines are
+   judgment, not sourced facts.
+   - **`main` deploys to production, each PR gets a preview.** Fits a small app that iterates fast.
+     Vercel works this way by default ([docs](https://vercel.com/docs/deployments/environments)).
+     Railway offers temporary PR environments, switched on under Project Settings, Environments
+     ([docs](https://docs.railway.com/guides/environments)).
+   - **A staging branch or environment, then a separate production branch or promotion.** Fits when
+     you want to test a release before users see it. Railway's own example is a persistent
+     `staging` environment that auto-deploys from a `staging` branch, with its own variables
+     ([docs](https://docs.railway.com/guides/environments)). Railway deploys the branch you set as
+     trigger in Service Settings ([docs](https://docs.railway.com/guides/github-autodeploys)). Its
+     "Wait for CI" setting holds a deploy until the GitHub Actions run on the commit has passed,
+     and needs a workflow with an `on: push` trigger for that branch (same page). Vercel can
+     instead promote a staged deployment without rebuilding.
+   - **Deploy on a tag or release.** Fits versioned releases such as libraries. You write the
+     workflow yourself, triggered by `push` with `tags:` or by `release` of type `published`
+     ([GitHub docs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows)).
 3. **How many environments do you actually need?** dev / staging / prod, or is staging overkill for
    a project this size? More environments cost real maintenance; add them when there's a reason, not
    by default (simplicity first).

@@ -17,7 +17,7 @@ any code exists, scaled so a weekend script can skip it entirely.
   backend and structure rules, a design system in three tiers, and how to work with agents.
 - **`.agents/`:** reusable context: `skills/` and `examples/`.
 - **`.github/PULL_REQUEST_TEMPLATE.md`:** a PR checklist that keeps docs in sync.
-There is no `CONTRIBUTING.md`. A team with outside contributors can add one.
+- **`CONTRIBUTING.md`:** a template for people, filled in like the rest. It is not this repo's own contributing guide.
 The layout follows six context types (Instructions, Knowledge, Memory, Examples, Tools, Guardrails).
 Tools and Guardrails live mostly outside the folder tree (MCP config, hooks). The mapping and its
 source are recorded in
