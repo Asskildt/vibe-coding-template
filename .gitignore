@@ -9,6 +9,11 @@ Thumbs.db
 # Dependencies (in case the template gets tooling later)
 node_modules/
 
+# Environment files and agent worktrees
+.env
+.env.*
+!.env.example
+.worktrees/
 # Logs
 *.log
 

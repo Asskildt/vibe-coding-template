@@ -33,8 +33,10 @@ reads the conventions at the source.
 ```text
 I want to start a new project (roughly: what it is). Use
 github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, but leave out
-web/, scripts/, .githooks/ and MAINTAINING.md. If you leave out any docs files, delete
-their lines in "Read on Demand" in AGENTS.md. Then read AGENTS.md and docs/planning/README.md.
+web/, scripts/, .githooks/ and MAINTAINING.md, and write a new LICENSE and README.md for
+my project instead of copying the template's (its LICENSE is MIT-0 in the author's name). If
+you leave out any docs files, grep for each file name and remove every reference to it, not
+only the line in "Read on Demand" in AGENTS.md. Then read AGENTS.md and docs/planning/README.md.
 Before any code, ask me what you need to understand the project: the goal, who it's for, the constraints. Decide with me whether it needs the
 planning chain (it has a skip-it threshold). Walk me through the planning one step at a time
 instead of guessing, then fill in the AGENTS.md placeholders. Don't start building until
@@ -52,8 +54,11 @@ combined prompt.
 1. **Copy the files** into your new project (or use this repo as a GitHub template).
 2. **Leave out what belongs to this repo.**
    - `web/`, `scripts/`, `.githooks/` and `MAINTAINING.md`: the landing page and its tooling.
+   - `LICENSE` and this `README.md`: rewrite them for your project or omit them. The `LICENSE`
+     here is MIT-0 in the author's name.
    - `docs/standards/`: optional. Keep it if you want a routine for adopting standards. If you
-     leave it out, delete its line in "Read on Demand" in `AGENTS.md`.
+     leave it out, grep for its file names and remove every reference, including its line in
+     "Read on Demand" in `AGENTS.md`.
    - `.gitignore`: the `.agents/` rules fit this repo. If your project uses `.agents/` for other
      things, adjust them.
 3. **Decide if you need the planning chain.** Read

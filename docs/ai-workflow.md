@@ -132,6 +132,7 @@ Without subagents or workflows: run each step in its own session with a written 
   behaves, which turns out to be the opposite of its current documentation. Without a review step,
   that error gets copied into every file the next step writes. Research needs a check too, not
   just code.
+- **Keep lasting research in `docs/`.** `.agents/tasks/` is gitignored. Move research meant to last to `docs/` (for example `docs/research/`), and never reference it from committed docs while it is in `.agents/tasks/`.
 - **Parallel only when independent.** Branches that touch the same files conflict. Split by file
   or module, or run them in sequence. Derived and collecting files (changelogs, hashes, lockfiles,
   golden files, indexes) count as the same file even when the topic files differ. Use separate

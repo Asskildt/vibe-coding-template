@@ -132,6 +132,7 @@ goal is text people read to the end.
 - **Secrets:** environment variables only, never in code. Don't echo secret values in responses.
 - **Local agent credentials:** token or credential files for agents (e.g. a dev token file) are gitignored before first use.
 - **CORS** (projects with a backend): allow-list, never wildcard in production.
+- **Dependencies:** commit the lockfile and install from it in CI (`npm ci`). Turn on Dependabot security updates. Delay version updates with a cooldown or minimum release age (Dependabot `cooldown`, pnpm `minimumReleaseAge`, npm `min-release-age`), because supply-chain attacks often ship as a fresh version of a known package. Review Dependabot PRs like any PR and never auto-merge them.
 - **Input:** sanitize and validate everything from outside. Parameterized queries, never string interpolation in SQL.
 
 ---
@@ -141,6 +142,8 @@ goal is text people read to the end.
 Rule 11 covers irreversible *actions*; this covers protected *artifacts*: settled decisions such as
 a signed-off design spec, an approved logo, legal or contractual text. Edit them only after asking.
 List the real ones so the boundary is greppable, not guessed.
+
+**Ask before reading:** real or personal data in the working folder (national ID numbers, health exports, customer files). Keep it in a gitignored folder with a committed description of its contents, not the data. Agents ask before opening anything there.
 
 **Needs sign-off before editing:**
 

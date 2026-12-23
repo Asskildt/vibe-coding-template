@@ -36,6 +36,9 @@ version.}
 regulation, an existing system it must talk to. These shape the stack decision, so surface them
 here.}
 
+## Does the project process personal or sensitive data?
+{Yes or no. If yes: what kind, and who may read what.}
+
 ---
 
 Next: **[01-stack-decision.md](01-stack-decision.md)**: now that the goal is clear, choose how to

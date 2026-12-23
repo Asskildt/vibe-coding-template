@@ -64,7 +64,7 @@ for each entity?}
 
 ## Key boundaries that must hold
 
-{The seams the whole design leans on. If these blur, the design falls apart. Example: "the service
+{The seams the whole design leans on, including trust boundaries: where data crosses from one trust level to another (user to server, server to third party, human to agent). If these blur, the design falls apart. Example: "the service
 layer owns all DB access; routes never touch the DB directly." These become the rules the agent
 enforces later.}
 

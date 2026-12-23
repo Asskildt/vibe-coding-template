@@ -118,7 +118,7 @@
           <button class="copy" type="button" data-copy="p-new" aria-describedby="l-new">Copy prompt</button>
         </div>
         <div class="prompt-body">
-          <pre id="p-new">I want to start a new project (roughly: what it is). Use https://github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, but leave out web/, scripts/, .githooks/ and MAINTAINING.md. If you leave out any docs files, delete their lines in "Read on Demand" in AGENTS.md. Then read AGENTS.md and docs/planning/README.md. Before any code, ask me what you need to understand the project: the goal, who it's for, the constraints. Decide with me whether it needs the planning chain (it has a skip-it threshold). Walk me through the planning one step at a time instead of guessing, then fill in the AGENTS.md placeholders. Don't start building until we've agreed on the plan.
+          <pre id="p-new">I want to start a new project (roughly: what it is). Use https://github.com/Asskildt/vibe-coding-template as the framework. Copy its files in, but leave out web/, scripts/, .githooks/ and MAINTAINING.md, and write a new LICENSE and README.md for my project instead of copying the template's (its LICENSE is MIT-0 in the author's name). If you leave out any docs files, grep for each file name and remove every reference to it, not only the line in "Read on Demand" in AGENTS.md. Then read AGENTS.md and docs/planning/README.md. Before any code, ask me what you need to understand the project: the goal, who it's for, the constraints. Decide with me whether it needs the planning chain (it has a skip-it threshold). Walk me through the planning one step at a time instead of guessing, then fill in the AGENTS.md placeholders. Don't start building until we've agreed on the plan.
 Report problems first, each with where it is. If something is unclear, ask me instead of guessing.
 Show me what you plan to change before you change it.</pre>
         </div>
@@ -515,6 +515,7 @@ goal is text people read to the end.
 - **Secrets:** environment variables only, never in code. Don't echo secret values in responses.
 - **Local agent credentials:** token or credential files for agents (e.g. a dev token file) are gitignored before first use.
 - **CORS** (projects with a backend): allow-list, never wildcard in production.
+- **Dependencies:** commit the lockfile and install from it in CI (`npm ci`). Turn on Dependabot security updates. Delay version updates with a cooldown or minimum release age (Dependabot `cooldown`, pnpm `minimumReleaseAge`, npm `min-release-age`), because supply-chain attacks often ship as a fresh version of a known package. Review Dependabot PRs like any PR and never auto-merge them.
 - **Input:** sanitize and validate everything from outside. Parameterized queries, never string interpolation in SQL.
 
 ---
@@ -524,6 +525,8 @@ goal is text people read to the end.
 Rule 11 covers irreversible *actions*; this covers protected *artifacts*: settled decisions such as
 a signed-off design spec, an approved logo, legal or contractual text. Edit them only after asking.
 List the real ones so the boundary is greppable, not guessed.
+
+**Ask before reading:** real or personal data in the working folder (national ID numbers, health exports, customer files). Keep it in a gitignored folder with a committed description of its contents, not the data. Agents ask before opening anything there.
 
 **Needs sign-off before editing:**
 
