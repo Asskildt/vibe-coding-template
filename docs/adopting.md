@@ -1,8 +1,8 @@
 # Adopting the template in an existing project
 
-> Read when you bring this template into a project that already has code. For a new project,
-> follow "How to use it" in `README.md` instead. The prompt "Existing project" on the landing page
-> points here.
+> Read when you bring this template into a project that already has code, or when you derive a
+> global instruction file from it. For a new project, follow "How to use it" in `README.md`
+> instead. The prompt "Existing project" on the landing page points here.
 
 Don't reshape the project in one pass. Work in small steps, each one reviewable and reversible.
 
@@ -35,3 +35,18 @@ Don't reshape the project in one pass. Work in small steps, each one reviewable 
 8. **Fill in rule 12 and `CONTRIBUTING.md`.** Write the branch workflow, merge strategy and commit-message pattern in rule 12, then fill in the `CONTRIBUTING.md` template.
 
 For UI values, see "Migrating an existing UI" in `docs/design/tokens.md`.
+
+## Using the template for a global instruction file
+
+A user-level file that applies to every session (not one project) is a subset of `AGENTS.md`.
+Copy the text of the rules below into the global file, and only those, since the rest depends on
+a project. Paths to this repo don't resolve from outside it, and the file loads in sessions where
+the repo is absent. Re-sync when the template changes.
+
+- Writing rules: "Writing: Precision Over Volume" in `AGENTS.md`.
+- Claims and certainty: the grading and steps 1 to 7 in `.agents/skills/verify-sources/SKILL.md`.
+- Working Rules 2, 3, 4, 7, 10 and 14 in `AGENTS.md`.
+- Basic UI rules: the accessibility floor (`docs/design/accessibility.md`) and the "Avoid AI signals in user-facing text" section of `docs/design/ai-tells.md`. The rest of `ai-tells.md` is project-specific.
+
+Everything else (stack, structure, setup commands, branch workflow, sign-off files, traps) is
+project-specific and belongs in a project's own `AGENTS.md`.

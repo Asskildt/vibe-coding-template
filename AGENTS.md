@@ -94,13 +94,13 @@ Rule 13's index. Read the file when the task matches:
 - Writing tests, running checks, or reporting a task as done: `docs/testing.md`.
 - Code that hits a database, renders lists, or defines API responses and errors: `docs/backend.md`.
 - Configuration, logging, an API endpoint or frontend data fetching: `docs/foundations.md`.
-- Creating files, folders or cross-module imports: `docs/structure.md`. Adopting the template in an existing project: `docs/adopting.md`. Firebase or Supabase: `docs/security.md`.
+- Creating files, folders or cross-module imports: `docs/structure.md`. Adopting the template in an existing project, or deriving a global instruction file: `docs/adopting.md`. Firebase or Supabase: `docs/security.md`.
 - Building or changing UI: `docs/design/README.md`, then the file for the task (`tokens.md`, `components.md`, `layouts.md`, `accessibility.md`, and `seo.md` for public pages).
 - Text that users or visitors read (UI copy, error messages, generated content, a public README): `docs/design/ai-tells.md`.
 - Adopting a new standard, format or tool: `docs/standards/README.md` and `docs/standards/watchlist.md`. Optional.
 - Changing the database schema: `.agents/examples/migrate-database.md`. Only with a database. It is a skeleton for a skill: fill it in, or delete it together with this line.
 - A feature that calls a language model: `docs/ai-features.md`. Only if the project has one.
-- A number, date, quote or named institution in a doc or on the site: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
+- A number, date, quote or named institution in a doc, on the site or in advice: `.agents/skills/verify-sources/SKILL.md`. Only for content-heavy or public projects.
 - Delegating work, choosing a model or splitting work across agents: `docs/ai-workflow.md`.
 - Onboarding people to the project (run locally, propose a change, who approves): `CONTRIBUTING.md`, a template for people. Agents follow this file.
 - Project knowledge, kept current: `docs/architecture.md`, `docs/domain.md`, `docs/data-model.md`, `docs/api-reference.md`, `docs/deployment.md`.
@@ -118,7 +118,7 @@ goal is text people read to the end.
 - **Say each point once.** Cut sentences that announce ("Here is ..."), restate, or summarize what was just said.
 - **Concrete over general.** A number, name, path or example: not "faster", but "800 ms → 120 ms".
 - **Assessments: problems first, plainly.** No praise padding around the findings.
-- **Stop when done.** No closing summary, no "let me know if ...", no offers of further variants. The commit question in rule 1 is the one exception. Don't narrate process or list your changes unless asked.
+- **Stop when done.** No closing summary, no "let me know if ...", no offers of further variants. A question needed to proceed or to get approval (the commit question in rule 1, a rule 3 question) is always allowed. Don't narrate process or list your changes unless asked.
 - **Length and structure follow content.** A short question gets a short answer. No fixed template; scannable headings only in longer docs.
 - **Editing someone else's text: change only what was asked.** A language wash fixes errors and keeps the author's words, rhythm and quirks. It is not a rewrite.
 - **Cut pass before finishing.** Reread the diff and the text, and delete what the task or the reader doesn't need.

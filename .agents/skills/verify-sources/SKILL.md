@@ -1,25 +1,27 @@
 ---
 name: verify-sources
-description: Verify sources for factual claims. Use before any number, statistic, quote, date or named institution goes on the site or into a doc, in content-heavy or public projects.
+description: Verify sources for factual claims. Use before any number, statistic, quote, date or named institution goes on the site, into a doc or into analysis or advice, in content-heavy or public projects.
 ---
 
 # Skill: verify sources for factual claims
 
-> For content-heavy or public projects that publish claims humans are meant to trust: numbers,
+> For content-heavy or public projects that publish claims or give advice humans are meant to trust: numbers,
 > statistics, quotes, dates, named institutions. Delete this skill for pure tools/apps with no
 > editorial content.
 
 ## When to use
 
-Before any claim with a number, an institution, a date, or a quote goes on the site or into a doc.
+Before any claim with a number, an institution, a date, or a quote goes on the site, into a doc or into analysis or advice.
 
 ## Steps
 
 1. Find the source. Read it directly, by fetching the page or through a search with a hit in the source text
    itself, not in an AI-generated summary of the source.
 2. Check that the source actually says what the claim says, with the same numbers and wording.
-3. If the claim is plausible but not verifiable within reasonable time, leave it out rather than
-   include it "to be thorough".
+3. Grade each claim: **verified** (confirmed against a source you read), **from the user's material**
+   (known from material the user provided), or **assumed** (plausible, not confirmed). Published or
+   public content leaves out assumed claims rather than including them "to be thorough". Internal
+   analysis and advice that is not published may keep them, marked "assumed".
 4. If the source contradicts your expectation, change the claim, not the source.
 5. If a point can't be resolved, list the sources you checked, with dates. No hit is not proof that
    something doesn't exist.
@@ -40,4 +42,4 @@ Before any claim with a number, an institution, a date, or a quote goes on the s
 ## Verify
 
 - Every number, date, quote and institution in the change has a source you read.
-- Claims you couldn't verify are removed, not softened.
+- In published content, claims you couldn't verify are removed, not softened. In internal text, unverified claims are marked "assumed".
